@@ -62,6 +62,8 @@ def chem(s):
 
 
 def mol_html(name, big=False):
+    if name.strip() == "?":
+        return "<span class='qmark'>?</span>"
     i = mol_idx(name)
     if i is None:
         return f"<span class='miss'>[{html.escape(name)}]</span>"

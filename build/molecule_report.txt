@@ -72,6 +72,7 @@
 2-hydroxybutanoic-acid                        C4H8O3         C=4   CCC(O)C(=O)O
 2-hydroxymethyl-THP                           C6H12O2        C=6   OCC1CCCCO1
 2-hydroxymethylcyclohexanone                  C7H12O2        C=7   O=C1CCCCC1CO
+2-iodopentanoic-acid                          C5H9IO2        C=5   CCCC(I)C(=O)O
 2-methoxy-THF                                 C5H10O2        C=5   COC1CCCO1
 2-methoxy-THP                                 C6H12O2        C=6   COC1CCCCO1
 2-methoxyethanol                              C3H8O2         C=3   COCCO
@@ -261,7 +262,6 @@ benzyl-acetate                                C9H10O2        C=9   CC(=O)OCc1ccc
 benzyl-alcohol                                C7H8O          C=7   OCc1ccccc1
 benzyl-alkoxide                               C7H7O-         C=7   [O-]Cc1ccccc1
 benzyl-bromide                                C7H7Br         C=7   BrCc1ccccc1
-beta-iodo-hexanoic                            C6H11IO2       C=6   CCCC(I)CC(=O)O
 bromobenzene                                  C6H5Br         C=6   Brc1ccccc1
 bromocyclohexane                              C6H11Br        C=6   BrC1CCCCC1
 bromoethane                                   C2H5Br         C=2   CCBr

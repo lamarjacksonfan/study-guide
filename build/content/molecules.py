@@ -371,6 +371,7 @@ M = {
     "3-iodo-2-? (beta)": "CCC(I)CC(=O)O",
     "2-propyl-3-iodo-": "CCCC(I)C(=O)O",
     "beta-iodo-hexanoic": "CCCC(I)CC(=O)O",
+    "2-iodopentanoic-acid": "CCCC(I)C(=O)O",
     "p-nitrobenzoic-acid": "O=C(O)c1ccc([N+](=O)[O-])cc1",
     "m-nitrobenzoic-acid": "O=C(O)c1cccc([N+](=O)[O-])c1",
     "p-chlorobenzoic-acid": "O=C(O)c1ccc(Cl)cc1",
@@ -751,4 +752,12 @@ M.update({
     "4-bromobenzaldehyde-acetal": "Brc1ccc(C2OCCO2)cc1",
     "acetal-ArMgBr": "Br[Mg]c1ccc(C2OCCO2)cc1",
     "p-toluic-acid": "Cc1ccc(C(=O)O)cc1",
+})
+
+M.update({
+    "isobutyl-cyclohexanecarboxylate": "CC(C)COC(=O)C1CCCCC1",
+    "terephthalaldehyde-bishydrazone": "NN=Cc1ccc(C=NN)cc1",
+    "terephthalaldehyde-bis-hydrazino-alcohol": "NNC(O)c1ccc(C(O)NN)cc1",
+    "hydroquinone": "Oc1ccc(O)cc1",
+    "terephthalamide": "NC(=O)c1ccc(C(N)=O)cc1",
 })
