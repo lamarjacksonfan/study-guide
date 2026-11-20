@@ -373,11 +373,11 @@ function itemKind(it) {
 }
 VIEWS.mocks = () => {
   if (V.mock) return mockView();
-  return `<header class="stack"><span class="eyebrow">Mode F · Phase 13</span><h1>Mock exams</h1><p class="lede">Three original exams. No hints or topic labels until you submit. Multiple choice is auto-graded; written parts are scored with a rubric after submission.</p></header>
+  return `<header class="stack"><span class="eyebrow">Mode F · Phase 13</span><h1>Mock exams</h1><p class="lede">Seven original exams. No hints or topic labels until you submit. Multiple choice is auto-graded; written parts are scored with a rubric after submission.</p></header>
   <div class="grid">${D.mocks.map(m => { const past = S.mocks.filter(x => x.id === m.id); const best = past.length ? Math.max(...past.map(x => x.pct)) : null; return `<div class="panel"><h3>${esc(m.title)}</h3>
     <p class="note">${m.items.length} items · ${m.total} pts${m.outof !== m.total ? ` (graded out of ${m.outof})` : ""} · ${m.minutes} min</p>
     ${best != null ? `<span class="tag ac">Best: ${best}%</span>` : ""}<div><button class="btn pri" data-act="mock-start" data-id="${m.id}">Start timed exam</button></div></div>`; }).join("")}</div>
-  <div class="callout"><b>Why two styles?</b> Mocks 1–2 copy the Form B layout (5-pt MC, two 10-pt mechanisms, 7 products × 2, a 13-pt synthesis, a 15-pt spectroscopy problem, 112 pts graded out of 100). Mock 3 copies the Sec 001 layout (no-partial-credit product block, roadmap, short mechanism, two syntheses).</div>
+  <div class="callout"><b>Why two styles?</b> Mocks 1, 2, 4, 5 and 6 copy the Form B layout (5-pt MC, two 10-pt mechanisms, 7 products × 2, a 13-pt synthesis, a 15-pt spectroscopy problem, 112 pts graded out of 100). Mocks 3 and 7 copy the Sec 001 layout (no-partial-credit product block, roadmap, short mechanism, two syntheses).</div>
   ${S.mocks.length ? `<section class="sect"><h2>History</h2><div class="tbl"><table><tr><th>Date</th><th>Exam</th><th>Score</th><th>MC</th><th>Written (self)</th></tr>${S.mocks.slice().reverse().map(x => `<tr><td class="num">${new Date(x.t).toLocaleDateString()}</td><td>${esc(D.mocks.find(m => m.id === x.id)?.title)}</td><td class="num">${x.pct}%</td><td class="num">${x.mc}</td><td class="num">${x.wr}</td></tr>`).join("")}</table></div></section>` : ""}`;
 };
 let mockTick = null;

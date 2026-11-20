@@ -9,7 +9,7 @@ An interactive exam-prep system built from the uploaded course materials: filled
   - `content/lessons_ch19.py`, `content/lessons_ch20.py`: 27 lessons in the 9-part format.
   - `content/questions.py`: 124 practice items (MC, mechanisms, syntheses, spectroscopy).
   - `content/atlas.py`: 61-reaction atlas and the reagent reference.
-  - `content/exams.py`: past-exam analysis, 3 mock exams, comparison sheet, checklist.
+  - `content/exams.py`: past-exam analysis, 7 mock exams, comparison sheet, checklist.
   - `render.py`: RDKit to SVG.
   - `build.py`: validates every molecule reference and writes `dist/`. It also writes `molecule_report.txt` (formula and carbon count for each structure).
 

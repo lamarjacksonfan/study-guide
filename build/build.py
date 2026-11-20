@@ -132,7 +132,7 @@ def answer_html(ans):
         return steps_html(l["mech"], l.get("mech_title", ""))
     if ans.startswith("STEPS:"):
         steps = []
-        for chunk in ans[6:].split(";"):
+        for chunk in re.split(r";(?=[^;|]*\|)", ans[6:]):
             if "|" in chunk:
                 s, c = chunk.split("|", 1)
                 steps.append((s, c))
