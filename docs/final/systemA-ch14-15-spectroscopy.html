@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectroscopy Study Guide — IR, MS &amp; NMR (Klein Ch. 14–15)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAEEF1;
+  --surface:#FFFFFF;
+  --surface-2:#F3F6F8;
+  --ink:#14212C;
+  --muted:#59707F;
+  --rule:#CFDAE1;
+  --ir:#A8500B;         /* infrared */
+  --ir-wash:#FBEEE2;
+  --ms:#6E3A93;         /* mass spec */
+  --ms-wash:#F1EAF7;
+  --nmr:#0B6B69;        /* radio waves / NMR */
+  --nmr-wash:#E3F2F1;
+  --warn:#9A2C2C;
+  --warn-wash:#FBEAEA;
+  --ok:#1F6B3B;
+  --ok-wash:#E6F3EA;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1519;
+    --surface:#151F25;
+    --surface-2:#1B262D;
+    --ink:#E4EDF1;
+    --muted:#9BB0BC;
+    --rule:#2C3C45;
+    --ir:#E8A96A;  --ir-wash:#2A1E14;
+    --ms:#C39BE6;  --ms-wash:#221A2C;
+    --nmr:#5FCFC9; --nmr-wash:#0F2A2A;
+    --warn:#F0A0A0; --warn-wash:#2C1818;
+    --ok:#8FD6A8;   --ok-wash:#142519;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1519; --surface:#151F25; --surface-2:#1B262D;
+  --ink:#E4EDF1; --muted:#9BB0BC; --rule:#2C3C45;
+  --ir:#E8A96A;  --ir-wash:#2A1E14;
+  --ms:#C39BE6;  --ms-wash:#221A2C;
+  --nmr:#5FCFC9; --nmr-wash:#0F2A2A;
+  --warn:#F0A0A0; --warn-wash:#2C1818;
+  --ok:#8FD6A8;   --ok-wash:#142519;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16.5px;line-height:1.6;
+  font-variant-numeric:tabular-nums;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px 90px}
+h1,h2,h3{font-family:Spectral,Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,7vw,46px);letter-spacing:-0.01em}
+h2{font-size:clamp(23px,5vw,30px)}
+h3{font-size:19px;font-family:"IBM Plex Sans",sans-serif;font-weight:600;letter-spacing:-0.005em}
+p{margin:.7em 0}
+a{color:inherit}
+
+/* Hero */
+header.hero{padding:44px 0 26px}
+.kicker{font-size:14px;color:var(--muted);margin:0 0 10px}
+.hero p.lede{font-size:17px;color:var(--muted);max-width:60ch}
+.axes{width:100%;height:auto;margin:26px 0 6px;display:block}
+
+/* Sections */
+section{
+  background:var(--surface);border:1px solid var(--rule);border-radius:10px;
+  padding:22px 20px;margin:26px 0;border-left:5px solid var(--accent,var(--rule));
+}
+section.ir{--accent:var(--ir)}
+section.ms{--accent:var(--ms)}
+section.nmr{--accent:var(--nmr)}
+section > h2{color:var(--accent,var(--ink))}
+.tag{
+  display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent);
+  background:var(--wash,var(--surface-2));border-radius:999px;padding:3px 10px;margin-bottom:10px;
+}
+section.ir .tag{--wash:var(--ir-wash)}
+section.ms .tag{--wash:var(--ms-wash)}
+section.nmr .tag{--wash:var(--nmr-wash)}
+
+/* Cards + callouts */
+.card{background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;margin:14px 0}
+.card h3{margin-bottom:4px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin:14px 0}
+.grid .card{margin:0}
+.note{border-left:3px solid var(--accent,var(--nmr));background:var(--surface-2);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.note strong{color:var(--accent)}
+.pitfall{border-left:3px solid var(--warn);background:var(--warn-wash);padding:12px 14px;border-radius:0 8px 8px 0;margin:14px 0}
+.pitfall strong{color:var(--warn)}
+.formula{
+  background:var(--surface-2);border:1px dashed var(--rule);border-radius:8px;
+  padding:12px 14px;margin:14px 0;font-size:17px;text-align:center;
+}
+ul,ol{margin:.6em 0;padding-left:1.25em}
+li{margin:.3em 0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13.5px;color:var(--muted);background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:none}
+.num{white-space:nowrap}
+mark{background:var(--nmr-wash);color:inherit;padding:0 3px;border-radius:3px}
+.sub{font-size:14.5px;color:var(--muted)}
+
+/* Quiz */
+#quiz{border-left-color:var(--ink)}
+.qbar{
+  position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--rule);
+  margin:-22px -20px 16px;padding:12px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  border-radius:8px 8px 0 0;
+}
+.score{font-weight:600}
+button{
+  font:inherit;font-size:15px;font-weight:500;cursor:pointer;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--rule);border-radius:7px;padding:7px 13px;
+}
+button:focus-visible,.opt:focus-visible{outline:2px solid var(--nmr);outline-offset:2px}
+.qblock{border-top:1px solid var(--rule);padding:16px 0 4px}
+.qhead{display:flex;gap:10px;align-items:baseline}
+.qnum{font-weight:700;color:var(--muted);font-size:14px;min-width:30px}
+.qtext{font-weight:500;margin:0}
+.opts{list-style:none;margin:10px 0 0;padding:0 0 0 40px}
+.opt{
+  display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--rule);
+  border-radius:8px;padding:9px 12px;margin:6px 0;font-size:15.5px;line-height:1.45;
+}
+.opt .lab{font-weight:600;color:var(--muted);margin-right:8px}
+.opt.right{background:var(--ok-wash);border-color:var(--ok)}
+.opt.right .lab{color:var(--ok)}
+.opt.wrong{background:var(--warn-wash);border-color:var(--warn)}
+.opt.wrong .lab{color:var(--warn)}
+.opt[disabled]{cursor:default;opacity:1}
+.why{margin:8px 0 0 40px;font-size:15px;color:var(--muted);border-left:3px solid var(--rule);padding-left:12px}
+.why b{color:var(--ink)}
+.qgroup{font-family:Spectral,Georgia,serif;font-size:20px;margin:26px 0 2px;padding-top:18px;border-top:2px solid var(--rule)}
+.qgroup:first-of-type{border-top:none;padding-top:0}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:10px 0 0}
+@media (prefers-reduced-motion:no-preference){.opt{transition:background .15s ease,border-color .15s ease}}
+@media (max-width:480px){
+  .opts,.why{padding-left:0;margin-left:0}
+  .why{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">Klein, Organic Chemistry 4e · Chapters 14 &amp; 15</p>
+  <h1>Reading a molecule off three axes</h1>
+  <p class="lede">IR tells you which functional groups are present. Mass spec tells you the formula and molecular weight. NMR tells you how every carbon and hydrogen is arranged. Everything below is keyed to those three readouts, followed by a 40-question practice test with a full answer key.</p>
+
+  <svg class="axes" viewBox="0 0 700 250" role="img" aria-label="Three spectroscopy axes: IR wavenumber, mass-to-charge ratio, and proton NMR chemical shift">
+    <g font-family="IBM Plex Sans, sans-serif" font-size="12" fill="currentColor">
+      <!-- IR -->
+      <text x="0" y="16" font-size="13" font-weight="600" fill="var(--ir, #A8500B)">IR · wavenumber (cm⁻¹)</text>
+      <line x1="0" y1="42" x2="700" y2="42" stroke="var(--rule, #CFDAE1)" stroke-width="1.5"/>
+      <g stroke="var(--ir, #A8500B)" stroke-width="2">
+        <line x1="40" y1="42" x2="40" y2="20"/><line x1="120" y1="42" x2="120" y2="26"/>
+        <line x1="300" y1="42" x2="300" y2="24"/><line x1="470" y1="42" x2="470" y2="18"/>
+      </g>
+      <g fill="var(--muted, #59707F)" font-size="10.5">
+        <text x="24" y="58">4000</text><text x="112" y="58">3300</text>
+        <text x="288" y="58">2200</text><text x="456" y="58">1700</text><text x="660" y="58">400</text>
+      </g>
+      <text x="26" y="72" font-size="10.5" fill="var(--ir, #A8500B)">O–H, N–H, C–H</text>
+      <text x="270" y="72" font-size="10.5" fill="var(--ir, #A8500B)">C≡C, C≡N</text>
+      <text x="440" y="72" font-size="10.5" fill="var(--ir, #A8500B)">C=O, C=C</text>
+
+      <!-- MS -->
+      <text x="0" y="116" font-size="13" font-weight="600" fill="var(--ms, #6E3A93)">MS · m/z</text>
+      <line x1="0" y1="142" x2="700" y2="142" stroke="var(--rule, #CFDAE1)" stroke-width="1.5"/>
+      <g stroke="var(--ms, #6E3A93)" stroke-width="2">
+        <line x1="180" y1="142" x2="180" y2="112"/><line x1="300" y1="142" x2="300" y2="96"/>
+        <line x1="420" y1="142" x2="420" y2="124"/><line x1="560" y1="142" x2="560" y2="106"/>
+        <line x1="572" y1="142" x2="572" y2="132"/>
+      </g>
+      <g fill="var(--muted, #59707F)" font-size="10.5">
+        <text x="286" y="158">base peak</text><text x="536" y="158">M⁺•</text><text x="576" y="172">(M+1)⁺•</text>
+      </g>
+
+      <!-- NMR -->
+      <text x="0" y="214" font-size="13" font-weight="600" fill="var(--nmr, #0B6B69)">¹H NMR · chemical shift (ppm)</text>
+      <line x1="0" y1="240" x2="700" y2="240" stroke="var(--rule, #CFDAE1)" stroke-width="1.5"/>
+      <g stroke="var(--nmr, #0B6B69)" stroke-width="2">
+        <line x1="60" y1="240" x2="60" y2="214"/><line x1="230" y1="240" x2="230" y2="222"/>
+        <line x1="470" y1="240" x2="470" y2="206"/><line x1="660" y1="240" x2="660" y2="218"/>
+      </g>
+      <g fill="var(--muted, #59707F)" font-size="10.5">
+        <text x="40" y="200">12 · acid</text><text x="204" y="208">9 · aldehyde</text>
+        <text x="452" y="196">7 · aryl</text><text x="612" y="204">0 · TMS</text>
+      </g>
+      <text x="0" y="256" font-size="10.5" fill="var(--muted, #59707F)">downfield / deshielded</text>
+      <text x="596" y="256" font-size="10.5" fill="var(--muted, #59707F)">upfield / shielded</text>
+    </g>
+  </svg>
+</header>
+
+<section class="ir">
+  <span class="tag">Chapter 14 · part 1</span>
+  <h2>Infrared spectroscopy</h2>
+  <p>IR light does not move electrons or flip nuclei — it makes bonds <strong>stretch and bend</strong>. A bond absorbs IR only at the frequency that matches its own vibration, so the spectrum is a list of the bond types in the molecule.</p>
+
+  <div class="card">
+    <h3>What the spectrum plots</h3>
+    <p style="margin-top:2px">Percent transmittance (y) against wavenumber in cm⁻¹ (x), running 4000 → 400 cm⁻¹. Absorptions point <em>down</em>, and are called absorption bands. Wavenumber is proportional to frequency and therefore to energy: <span class="num">ṽ = 1/λ</span>, so higher cm⁻¹ = higher energy.</p>
+  </div>
+
+  <h3>Every signal carries three pieces of information</h3>
+  <div class="grid">
+    <div class="card">
+      <h3>1 · Wavenumber</h3>
+      <p class="sub">Set by bond strength and atomic mass. Stronger bond → higher cm⁻¹. Heavier atoms → lower cm⁻¹.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Intensity</h3>
+      <p class="sub">Set by the change in dipole moment during the vibration, and by how many of that bond the molecule contains.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Shape</h3>
+      <p class="sub">Broad vs. narrow, one peak vs. two. Hydrogen bonding is what broadens O–H and N–H signals.</p>
+    </div>
+  </div>
+
+  <h3>Wavenumber: bond order, hybridization, conjugation</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Comparison</th><th>Trend</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>C≡C ~2200 &gt; C=C ~1650 &gt; C–C ~1200</td><td>higher bond order → higher cm⁻¹</td><td>more shared electrons = stiffer spring</td></tr>
+      <tr><td>C–H ~3000 &gt; C–D ~2200 &gt; C–Cl ~700</td><td>heavier partner → lower cm⁻¹</td><td>mass drags the vibration slower</td></tr>
+      <tr><td>sp C–H 3300 &gt; sp² C–H 3100 &gt; sp³ C–H 2850–2950</td><td>more s character → higher cm⁻¹</td><td>shorter, stronger C–H bond (also more acidic)</td></tr>
+      <tr><td>ketone 1720 → conjugated ketone ~1680</td><td>conjugation <em>lowers</em> C=O</td><td>resonance gives the C=O partial single-bond character</td></tr>
+      <tr><td>cyclohexanone 1715 → cyclopentanone 1750 → cyclobutanone 1780</td><td>ring strain <em>raises</em> C=O</td><td>smaller ring forces more s character into the C=O</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <strong>The 3000 line.</strong> Draw a vertical line at 3000 cm⁻¹ in the X–H region. Signals <em>just above</em> 3000 mean sp² or sp C–H (alkene, arene, or a sharp alkyne C–H at 3300). Signals <em>below</em> 3000 are ordinary sp³ C–H and appear in almost every organic compound, so they tell you very little.
+  </div>
+
+  <h3>Intensity: no dipole change, no signal</h3>
+  <p>A perfectly symmetrical bond vibrates without changing the molecular dipole moment, so it is <strong>IR inactive</strong>. The C=C of <em>trans</em>-3-hexene and the C≡C of a symmetrical internal alkyne give no band at all. Polar bonds such as C=O give very strong bands; C–H bonds are weakly polar but so numerous that they still show up strongly.</p>
+
+  <h3>Shape: O–H and N–H are the tell</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Group</th><th>Position</th><th>Shape</th></tr></thead>
+    <tbody>
+      <tr><td>Alcohol O–H</td><td class="num">3200–3600</td><td>broad and rounded (hydrogen bonding)</td></tr>
+      <tr><td>Carboxylic acid O–H</td><td class="num">2200–3600</td><td>extremely broad; swallows the C–H region</td></tr>
+      <tr><td>1° amine N–H</td><td class="num">3300–3500</td><td>two signals (symmetric + asymmetric stretch)</td></tr>
+      <tr><td>2° amine N–H</td><td class="num">3300–3500</td><td>one signal</td></tr>
+      <tr><td>3° amine</td><td>—</td><td>no N–H signal at all</td></tr>
+      <tr><td>Terminal alkyne C–H</td><td class="num">~3300</td><td>sharp and narrow — do not confuse with O–H</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Characteristic absorptions worth memorizing</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Bond</th><th>cm⁻¹</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>O–H alcohol</td><td class="num">3200–3600</td><td>strong, broad</td></tr>
+      <tr><td>O–H acid</td><td class="num">2200–3600</td><td>very broad, with C=O ~1710</td></tr>
+      <tr><td>N–H</td><td class="num">3300–3500</td><td>medium, narrower than O–H</td></tr>
+      <tr><td>C–H (sp / sp² / sp³)</td><td class="num">3300 / 3100 / 2850–2950</td><td>the 3000 line</td></tr>
+      <tr><td>C≡N nitrile</td><td class="num">2200–2300</td><td>sharp, medium-strong</td></tr>
+      <tr><td>C≡C alkyne</td><td class="num">2100–2200</td><td>weak; absent if symmetrical</td></tr>
+      <tr><td>C=O</td><td class="num">1650–1800</td><td>strong and sharp — the easiest band on the spectrum</td></tr>
+      <tr><td>C=C alkene / aromatic</td><td class="num">1600–1650 / 1450–1600</td><td>medium to weak</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>How to work an IR problem</h3>
+  <ol>
+    <li>Stay in the <strong>diagnostic region above 1500 cm⁻¹</strong>. Below 1500 is the fingerprint region: unique to a compound, but not read peak-by-peak.</li>
+    <li>Check <span class="num">1600–1850</span> for double bonds (is there a C=O?).</li>
+    <li>Check <span class="num">2100–2300</span> for triple bonds.</li>
+    <li>Check <span class="num">2700–4000</span> for X–H bonds, using the 3000 line.</li>
+    <li>For each signal, state wavenumber, intensity, and shape before naming a group.</li>
+  </ol>
+
+  <div class="pitfall">
+    <strong>Classic trap.</strong> A broad band near 3300 <em>plus</em> a strong band at 1710 is a carboxylic acid, not "an alcohol contaminated with a ketone." And the absence of a C=O is as informative as its presence — it rules out ketones, aldehydes, esters, amides, and acids in one stroke.
+  </div>
+</section>
+
+<section class="ms">
+  <span class="tag">Chapter 14 · part 2</span>
+  <h2>Mass spectrometry</h2>
+  <p>MS answers a different question: what is the molecular weight, and what is the molecular formula? The sample is vaporized, bombarded with electrons that knock one electron out, and the resulting ions are sorted by mass-to-charge ratio.</p>
+
+  <div class="card">
+    <h3>Only cations reach the detector</h3>
+    <p style="margin-top:2px">Ionization gives the <strong>molecular ion</strong> M⁺• — a radical cation whose m/z equals the molecular weight. When it fragments, it splits into a cation and a neutral radical. The cation is detected; the neutral fragment is invisible. Every peak you see is a cation.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card"><h3>M⁺• peak</h3><p class="sub">Highest-mass main peak (ignoring isotope peaks). Gives the molecular weight.</p></div>
+    <div class="card"><h3>Base peak</h3><p class="sub">Tallest peak, assigned 100% relative abundance. It is the most stable cation, and often is <em>not</em> M⁺•.</p></div>
+    <div class="card"><h3>Isotope peaks</h3><p class="sub">(M+1) from ¹³C; (M+2) from ³⁷Cl or ⁸¹Br.</p></div>
+  </div>
+
+  <h3>Isotope patterns — read these first</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Pattern</th><th>Means</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>(M+1) ≈ 1.1% of M per carbon</td><td>count the carbons</td><td>¹³C is 1.1% of natural carbon</td></tr>
+      <tr><td>M : (M+2) ≈ 3 : 1</td><td>one chlorine</td><td>³⁵Cl 75.8%, ³⁷Cl 24.2%</td></tr>
+      <tr><td>M : (M+2) ≈ 1 : 1</td><td>one bromine</td><td>⁷⁹Br 50.7%, ⁸¹Br 49.3%</td></tr>
+      <tr><td>M⁺• at an odd mass</td><td>an odd number of nitrogens</td><td>the nitrogen rule</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Fragmentation: the more stable cation wins</h3>
+  <p>A molecular ion cleaves to give the most stable carbocation available (3° &gt; 2° &gt; 1°, and resonance-stabilized beats all). That fragment becomes the tall peak.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Loss</th><th>Fragment lost</th><th>Suggests</th></tr></thead>
+    <tbody>
+      <tr><td class="num">M − 15</td><td>methyl radical</td><td>a CH₃ branch</td></tr>
+      <tr><td class="num">M − 29</td><td>ethyl radical</td><td>an ethyl group</td></tr>
+      <tr><td class="num">M − 43</td><td>propyl / isopropyl radical</td><td>a C₃ branch</td></tr>
+      <tr><td class="num">M − 57</td><td>butyl / tert-butyl radical</td><td>a C₄ branch</td></tr>
+      <tr><td class="num">M − 18</td><td>water (neutral molecule)</td><td>an alcohol</td></tr>
+      <tr><td class="num">M − even number</td><td>a neutral alkene</td><td>McLafferty rearrangement of a ketone or aldehyde</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <strong>Alpha cleavage.</strong> Alcohols, ethers and amines break the bond <em>next to</em> the heteroatom because the lone pair stabilizes the resulting cation as an oxonium or iminium ion. Alcohols also lose water (M − 18). Carbonyls instead favor the McLafferty rearrangement, which expels a neutral alkene — an even-numbered mass loss.
+  </div>
+
+  <h3>Three instrument variations</h3>
+  <ul>
+    <li><strong>High-resolution MS</strong> measures m/z to four decimals. Because ¹²C is defined as exactly 12.0000 and everything else is not (¹H = 1.0078, ¹⁴N = 14.0031, ¹⁶O = 15.9949), two formulas with the same nominal mass have different exact masses — so HRMS gives a unique molecular formula.</li>
+    <li><strong>GC–MS</strong> puts a gas chromatograph in front of the spectrometer: the GC separates a mixture and reports retention times, the MS identifies each component. Used for blood, urine, and other complex mixtures.</li>
+    <li><strong>Electrospray ionization (ESI)</strong> is a soft technique that ionizes from solution without vaporizing or shattering the analyte. Molecular ions survive largely intact, which is what makes large biomolecules analyzable.</li>
+  </ul>
+</section>
+
+<section class="ms">
+  <span class="tag">Chapter 14 · part 3</span>
+  <h2>Degrees of unsaturation (HDI)</h2>
+  <p>Once MS gives you a formula, HDI tells you how many rings and π bonds are hiding in it. One degree = one ring <em>or</em> one π bond.</p>
+
+  <div class="formula">HDI = ( 2C + 2 + N − H − X ) ⁄ 2</div>
+
+  <ul>
+    <li><strong>Halogen</strong> counts as a hydrogen — add it to the H side (that is the −X term).</li>
+    <li><strong>Oxygen</strong> is ignored entirely; it does not appear in the formula.</li>
+    <li><strong>Nitrogen</strong> raises the expected hydrogen count by one each (the +N term).</li>
+    <li>A saturated acyclic alkane is C<sub>n</sub>H<sub>2n+2</sub> and has HDI = 0.</li>
+    <li>HDI = 4 with a plausible carbon count is a strong hint for a benzene ring (3 π + 1 ring).</li>
+  </ul>
+
+  <div class="card">
+    <h3>Worked checks</h3>
+    <p class="sub" style="margin:4px 0">C₅H₁₀Br₂ → (10 + 2 + 0 − 10 − 2)/2 = <strong>0</strong> — no rings, no π bonds, so it is an open-chain dibromoalkane.<br>
+    C₆H₁₂O → (12 + 2 − 12)/2 = <strong>1</strong> — one ring or one C=O.<br>
+    C₇H₉N → (14 + 2 + 1 − 9)/2 = <strong>4</strong> — almost certainly an aromatic ring.</p>
+  </div>
+</section>
+
+<section class="nmr">
+  <span class="tag">Chapter 15 · part 1</span>
+  <h2>How NMR works</h2>
+  <p>Radio-frequency light interacting with the <em>nucleus</em>. It is the most information-dense technique in the course, because it maps the arrangement of every carbon and hydrogen.</p>
+
+  <div class="card">
+    <h3>Which nuclei are visible</h3>
+    <p style="margin-top:2px">A nucleus has net spin only if it has an odd number of protons and/or an odd number of neutrons. ¹H (1 proton) and ¹³C (6 p, 7 n) are NMR active. <mark>¹²C has 6 protons and 6 neutrons and gives no signal at all.</mark></p>
+  </div>
+
+  <ol>
+    <li>Spinning charge creates a <strong>magnetic moment</strong>. Without a field these point randomly.</li>
+    <li>In an external field B₀ they align with it (<strong>α state</strong>, lower energy) or against it (<strong>β state</strong>, higher energy).</li>
+    <li>A radio photon with exactly ΔE = hν flips α → β. That absorption is <strong>resonance</strong>, and it is the signal.</li>
+    <li>Stronger B₀ → larger ΔE → higher operating frequency. A 500 MHz instrument has a bigger energy gap than a 250 MHz instrument.</li>
+  </ol>
+
+  <div class="note">
+    <strong>Shielding in one sentence.</strong> B₀ makes the surrounding electrons circulate, and that circulation induces a small opposing field B<sub>induced</sub>, so the nucleus actually feels B<sub>eff</sub> = B₀ − B<sub>induced</sub>. More electron density = more shielding = smaller ΔE = signal <em>upfield</em> (low ppm). Electron-withdrawing neighbors strip that density away, <em>deshielding</em> the proton and pushing it <em>downfield</em> (high ppm).
+  </div>
+
+  <h3>Sample prep and the ppm scale</h3>
+  <ul>
+    <li><strong>Deuterated solvent</strong> (CDCl₃, D₂O) because the solvent must not contribute ¹H signals of its own.</li>
+    <li><strong>TMS</strong> is the reference at exactly 0 ppm: its 12 equivalent protons are unusually shielded, so nearly everything else appears downfield of it.</li>
+  </ul>
+  <div class="formula">δ (ppm) = observed shift from TMS in Hz ⁄ operating frequency in MHz</div>
+  <p>Because the shift is divided by the instrument frequency, <strong>δ in ppm is the same on every instrument</strong> — that is the whole point of the scale. The separation in <em>hertz</em>, however, grows with field strength, which is why a 500 MHz spectrum resolves crowded peaks that overlap at 60 MHz. Coupling constants (J, in Hz) do <em>not</em> change with field.</p>
+  <div class="card">
+    <h3>Unit conversion</h3>
+    <p class="sub" style="margin:4px 0">A signal at 6.75 ppm on a 500 MHz instrument sits 6.75 × 500 = <strong>3375 Hz</strong> downfield of TMS. Going the other way: 60 Hz on a 300 MHz instrument = 60 ⁄ 300 = 0.2 ppm.</p>
+  </div>
+</section>
+
+<section class="nmr">
+  <span class="tag">Chapter 15 · part 2</span>
+  <h2>Number of signals: chemical equivalence</h2>
+  <p>Each set of chemically equivalent protons gives one signal. The test is replacement: swap each proton for an imaginary atom (say, deuterium) and compare the two products.</p>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Replacement gives</th><th>Relationship</th><th>Signals</th></tr></thead>
+    <tbody>
+      <tr><td>the same compound</td><td>homotopic (related by rotation)</td><td>1 — equivalent</td></tr>
+      <tr><td>enantiomers</td><td>enantiotopic (related by a mirror plane)</td><td>1 — equivalent in ordinary NMR</td></tr>
+      <tr><td>diastereomers</td><td>diastereotopic</td><td>2 — <em>not</em> equivalent</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Shortcuts</h3>
+  <ul>
+    <li>The 3 protons of any methyl group are always equivalent.</li>
+    <li>The 2 protons of a CH₂ are equivalent <strong>if the molecule has no chiral center</strong>, and diastereotopic (two signals) if it does.</li>
+    <li>Protons interchangeable by a rotation or a mirror plane are equivalent — look for rotational symmetry first, then a plane.</li>
+    <li>Cyclohexane has 6 axial and 6 equatorial protons, but chair flipping is fast on the NMR timescale, so <strong>only one signal is observed</strong>.</li>
+  </ul>
+
+  <h3>Chemical shift values to know</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Proton</th><th>δ (ppm)</th><th>Proton</th><th>δ (ppm)</th></tr></thead>
+    <tbody>
+      <tr><td>Methyl R–CH₃</td><td class="num">~0.9</td><td>Alkyl halide</td><td class="num">2–4</td></tr>
+      <tr><td>Methylene CH₂</td><td class="num">~1.2</td><td>Alcohol O–H</td><td class="num">2–5 (variable)</td></tr>
+      <tr><td>Methine CH</td><td class="num">~1.7</td><td>Vinylic</td><td class="num">4.5–6.5</td></tr>
+      <tr><td>Allylic</td><td class="num">~2</td><td>Aryl</td><td class="num">6.5–8</td></tr>
+      <tr><td>Alkynyl</td><td class="num">~2.5</td><td>Aldehyde</td><td class="num">~10</td></tr>
+      <tr><td>Benzylic CH₃</td><td class="num">~2.5</td><td>Carboxylic acid</td><td class="num">~12</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Predicting a shift</h3>
+  <p>Start from the base value for the proton type, then add the effect of the neighboring group:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Neighboring group</th><th>Effect on α protons</th></tr></thead>
+    <tbody>
+      <tr><td>Oxygen of an alcohol or ether</td><td class="num">+2.5</td></tr>
+      <tr><td>Oxygen of an ester</td><td class="num">+3.0</td></tr>
+      <tr><td>Carbonyl C=O (ketone, aldehyde, ester, acid)</td><td class="num">+1.0</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">β protons feel about <strong>one-fifth</strong> of the α effect. Example: the CH₂ of an ester O–CH₂ is 1.2 + 3.0 = 4.2 ppm (observed 4.1). The CH₂ next to a ketone is 1.2 + 1.0 = 2.2 ppm (observed 2.4).</p>
+
+  <div class="note">
+    <strong>Diamagnetic anisotropy.</strong> In a benzene ring, B₀ drives the π electrons around the ring (ring current). Outside the ring the induced field <em>adds</em> to B₀, so aryl protons are strongly deshielded near 7 ppm. Inside a large ring the induced field <em>opposes</em> B₀: the interior protons of [14]annulene are so shielded they appear at −1 ppm, while its exterior protons sit at 8 ppm. The same effect is why aldehyde protons reach 10 ppm.
+  </div>
+</section>
+
+<section class="nmr">
+  <span class="tag">Chapter 15 · part 3</span>
+  <h2>Integration and multiplicity</h2>
+
+  <h3>Integration = relative proton count</h3>
+  <p>The area under a signal (drawn as a step curve) is proportional to the number of protons producing it. The values are <strong>relative, never absolute</strong>: divide each by the smallest, then scale to whole numbers. A 1 : 1 : 1.5 set is really 2 : 2 : 3. Diethyl ketone and ethyl acetate can both show a 3:2 pattern; integration alone never proves molecular size.</p>
+
+  <h3>Multiplicity: the n + 1 rule</h3>
+  <p>n equivalent neighboring protons split a signal into <strong>n + 1</strong> peaks.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Neighbors (n)</th><th>Pattern</th><th>Peak ratio</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td>singlet</td><td>1</td></tr>
+      <tr><td>1</td><td>doublet</td><td>1:1</td></tr>
+      <tr><td>2</td><td>triplet</td><td>1:2:1</td></tr>
+      <tr><td>3</td><td>quartet</td><td>1:3:3:1</td></tr>
+      <tr><td>4</td><td>quintet</td><td>1:4:6:4:1</td></tr>
+      <tr><td>6</td><td>septet</td><td>1:6:15:20:15:6:1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Three rules that govern splitting</h3>
+  <ol>
+    <li><strong>Equivalent protons do not split each other</strong> — they resonate together. The six protons of ethane give one singlet.</li>
+    <li>Protons must be within <strong>two or three bonds</strong> to couple (geminal or vicinal). Four bonds apart, splitting is generally not observed.</li>
+    <li>The n + 1 rule only applies when all the neighbors are <strong>equivalent to each other</strong>. Non-equivalent neighbors give a more complex pattern — treat it as (n+1)(m+1) peaks, or just call it a multiplet.</li>
+  </ol>
+
+  <div class="card">
+    <h3>Coupling constant (J value)</h3>
+    <p style="margin-top:2px">The spacing between peaks within a multiplet, measured in Hz. Two protons that split each other share the same value: J<sub>ab</sub> = J<sub>ba</sub>. J is a property of the bond geometry, so unlike the Hz separation between signals it does <strong>not</strong> change with instrument field strength — which is exactly why matching J values let you pair up coupled signals.</p>
+  </div>
+
+  <div class="pitfall">
+    <strong>O–H and N–H break the rules.</strong> Hydroxyl protons exchange rapidly with traces of acid or water, which blurs any shielding effect from neighbors. The result is usually a <em>broad singlet</em> that neither splits nor is split. In ethanol, the OH appears as a singlet, the CH₂ is a quartet (split by CH₃ only), and the CH₃ is a triplet.
+  </div>
+
+  <h3>Solving a structure in five steps</h3>
+  <ol>
+    <li>Calculate HDI from the molecular formula.</li>
+    <li>Count signals and read integrations — a low signal count means symmetry.</li>
+    <li>Analyze each signal (shift + integration + multiplicity) and draw the fragment it implies.</li>
+    <li>Assemble the fragments into a structure that uses every atom.</li>
+    <li>Verify the structure against every piece of data, including the IR and MS if given.</li>
+  </ol>
+</section>
+
+<section class="nmr">
+  <span class="tag">Chapter 15 · part 4</span>
+  <h2>¹³C NMR and DEPT</h2>
+  <p>For ¹³C, only two things matter: <strong>how many signals</strong> and <strong>where they are</strong>. Integration is not reliable, and the spectra are broadband decoupled so nearly every signal is a singlet — ¹H–¹³C splitting would otherwise make the spectrum unreadable. The window runs 0–220 ppm instead of 0–12.</p>
+
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Carbon type</th><th>δ (ppm)</th></tr></thead>
+    <tbody>
+      <tr><td>sp³ alkane C</td><td class="num">0–50</td></tr>
+      <tr><td>C–N</td><td class="num">30–65</td></tr>
+      <tr><td>C–O (alcohol, ether)</td><td class="num">50–80</td></tr>
+      <tr><td>C≡C alkyne</td><td class="num">65–90</td></tr>
+      <tr><td>C=C alkene</td><td class="num">100–150</td></tr>
+      <tr><td>Aromatic</td><td class="num">110–160</td></tr>
+      <tr><td>C=O of ester, acid, amide</td><td class="num">160–180</td></tr>
+      <tr><td>C=O of ketone or aldehyde</td><td class="num">190–220</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Symmetry controls the signal count exactly as it does in ¹H NMR: toluene gives 5 signals (ipso, ortho, meta, para, plus CH₃), while <em>para</em>-disubstituted rings collapse to far fewer.</p>
+
+  <h3>DEPT tells you how many hydrogens are on each carbon</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Experiment</th><th>CH₃</th><th>CH₂</th><th>CH</th><th>C (quaternary)</th></tr></thead>
+    <tbody>
+      <tr><td>Broadband decoupled</td><td>up</td><td>up</td><td>up</td><td>up</td></tr>
+      <tr><td>DEPT-90</td><td>absent</td><td>absent</td><td><strong>up</strong></td><td>absent</td></tr>
+      <tr><td>DEPT-135</td><td>up (+)</td><td><strong>down (−)</strong></td><td>up (+)</td><td>absent</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <strong>Reading DEPT quickly.</strong> A peak in the decoupled spectrum that is missing from both DEPT spectra has no hydrogens on it — a quaternary carbon or a carbonyl. A peak pointing down in DEPT-135 is a CH₂. To separate CH₃ from CH, check DEPT-90: only CH survives there.
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="qbar">
+    <span class="score" id="score">0 answered · 0 correct</span>
+    <button id="revealAll" type="button">Show every answer</button>
+    <button id="resetAll" type="button">Start over</button>
+  </div>
+  <h2>Practice test · 40 questions</h2>
+  <p class="sub">Tap an answer to lock it in and see why it works. The key is built into every question, so this doubles as a review sheet once you have been through it.</p>
+  <div id="questions"></div>
+</section>
+
+<footer>Built from the Chapter 14 and 15 lecture decks, Klein <em>Organic Chemistry</em>, 4th ed.</footer>
+</div>
+
+<script>
+const GROUPS = [
+  {title:"IR spectroscopy", items:[
+    {q:"Which region of an IR spectrum is called the diagnostic region?",
+     o:["Below 1000 cm⁻¹","1000–1500 cm⁻¹","Above 1500 cm⁻¹","Only the band at exactly 3000 cm⁻¹"],a:2,
+     w:"Above 1500 cm⁻¹ is where functional groups announce themselves. Below 1500 is the fingerprint region — unique to a compound, but not analyzed peak by peak."},
+    {q:"Which C–H stretch appears at the highest wavenumber?",
+     o:["sp³ C–H","sp² C–H","sp C–H","C–D"],a:2,
+     w:"More s character means a shorter, stronger bond: sp C–H ≈ 3300, sp² ≈ 3100, sp³ ≈ 2850–2950. C–D is lowest because deuterium is heavier."},
+    {q:"A spectrum shows an extremely broad band from about 2500–3500 cm⁻¹ plus a strong sharp band at 1710 cm⁻¹. The compound is most likely a:",
+     o:["Primary alcohol","Carboxylic acid","Ketone","Primary amine"],a:1,
+     w:"That very broad O–H overlapping the C–H region, combined with a C=O, is the signature of a carboxylic acid. An alcohol has no C=O; a ketone has no O–H."},
+    {q:"Conjugating a ketone with an adjacent C=C changes its carbonyl stretch from ~1720 cm⁻¹ to ~1680 cm⁻¹ because:",
+     o:["Conjugation increases the bond order of the C=O","Resonance gives the C=O partial single-bond character, weakening it","The carbonyl carbon becomes heavier","Conjugated carbonyls are less polar, so the signal shifts"],a:1,
+     w:"Delocalization puts some single-bond character into the C=O. A weaker bond vibrates at lower frequency, so conjugation always lowers the C=O wavenumber."},
+    {q:"Which compound shows no C=C stretching signal in its IR spectrum?",
+     o:["cis-3-hexene","trans-3-hexene","1-hexene","2-methyl-1-pentene"],a:1,
+     w:"The symmetrical trans alkene stretches without changing its dipole moment, so the vibration is IR inactive. No change in dipole, no absorption band."},
+    {q:"A primary amine shows which N–H pattern near 3300–3500 cm⁻¹?",
+     o:["One broad signal","Two medium signals","Three sharp signals","No signal"],a:1,
+     w:"1° amines have symmetric and asymmetric N–H stretches, giving two signals. 2° amines give one; 3° amines have no N–H and give none."},
+    {q:"Replacing the hydrogen of a C–H bond with deuterium lowers the stretching wavenumber because:",
+     o:["The bond becomes weaker","The reduced mass of the vibrating pair increases","Deuterium is more electronegative","The bond becomes shorter"],a:1,
+     w:"Wavenumber depends on bond strength and on atomic mass. Heavier atoms vibrate more slowly, so the signal moves to lower cm⁻¹ even though the bond strength is essentially unchanged."},
+    {q:"A sharp, medium-strong signal at 2250 cm⁻¹ indicates:",
+     o:["A nitrile (C≡N)","A carbonyl (C=O)","An alcohol (O–H)","An aromatic ring"],a:0,
+     w:"The 2100–2300 cm⁻¹ window is the triple-bond region. Nitriles land at 2200–2300; alkynes are lower and weaker at 2100–2200."},
+    {q:"A compound gives a sharp signal at 3300 cm⁻¹ and a weak signal at 2120 cm⁻¹. It is:",
+     o:["A carboxylic acid","An alcohol","A terminal alkyne","A primary amine"],a:2,
+     w:"Sharp at 3300 is the sp C–H of a terminal alkyne — not the broad O–H of an alcohol — and the weak 2120 band is the C≡C itself."},
+    {q:"The intensity of an IR absorption band depends primarily on:",
+     o:["The mass of the atoms involved","The magnitude of the dipole-moment change during the vibration","The hybridization of the carbon","The wavelength of the source"],a:1,
+     w:"Bigger dipole change, stronger band — which is why C=O is intense and a symmetrical C=C is silent. Having many identical bonds (C–H) also boosts intensity."}
+  ]},
+  {title:"Mass spectrometry", items:[
+    {q:"The m/z value of the molecular ion (M⁺•) peak gives:",
+     o:["The molecular weight of the compound","The most stable fragment","The number of carbon atoms","The degree of unsaturation"],a:0,
+     w:"M⁺• is the intact molecule minus one electron, so its m/z equals the molecular weight. It is the highest-mass main peak, not necessarily the tallest."},
+    {q:"The base peak in a mass spectrum is:",
+     o:["Always the molecular ion","The tallest peak, assigned 100% relative abundance","The peak at the lowest m/z","The peak produced by ¹³C"],a:1,
+     w:"The base peak is simply the most abundant ion, normalized to 100%. It corresponds to the most stable cation, which for most compounds is a fragment rather than M⁺•."},
+    {q:"A compound shows an M⁺• peak at m/z 73. What does that odd mass suggest?",
+     o:["An odd number of nitrogen atoms","An even number of nitrogen atoms","The presence of chlorine","The presence of two oxygens"],a:0,
+     w:"The nitrogen rule: an odd-mass molecular ion means an odd number of nitrogens. Compounds of C, H, O only always give an even M⁺•."},
+    {q:"M⁺• and (M+2)⁺• peaks of nearly equal height indicate:",
+     o:["One chlorine","One bromine","Two oxygens","A nitrogen"],a:1,
+     w:"⁷⁹Br and ⁸¹Br are about 51% and 49% abundant, so bromine gives a roughly 1:1 doublet."},
+    {q:"An M : (M+2) ratio of about 3 : 1 indicates:",
+     o:["One chlorine","One bromine","Two nitrogens","Three carbons"],a:0,
+     w:"³⁵Cl is 75.8% and ³⁷Cl is 24.2% abundant — very close to 3:1."},
+    {q:"The (M+1)⁺• peak arises from:",
+     o:["Protonation of the molecular ion","The 1.1% natural abundance of ¹³C","Loss of a hydrogen radical","Deuterium in the solvent"],a:1,
+     w:"Each carbon contributes about 1.1% to the (M+1) peak, so its relative height is a rough carbon count."},
+    {q:"A prominent fragment at M − 18 is most consistent with:",
+     o:["Loss of a methyl radical","Loss of water from an alcohol","Loss of an ethyl radical","McLafferty rearrangement of a ketone"],a:1,
+     w:"18 is water. Alcohols lose H₂O readily, and they also undergo alpha cleavage to give a stabilized oxonium ion."},
+    {q:"2,2-Dimethylpropane (MW 72) gives a base peak at m/z 57. That fragment is:",
+     o:["A methyl cation","A tert-butyl cation formed by losing a methyl radical","An ethyl cation","The molecular ion"],a:1,
+     w:"M − 15 means loss of •CH₃. The remaining tert-butyl cation is 3°, so it is the most stable fragment available and dominates the spectrum."},
+    {q:"The McLafferty rearrangement is characteristic of which class, and what is lost?",
+     o:["Alcohols; loses water","Amines; loses a methyl radical","Ketones and aldehydes; loses a neutral alkene","Alkyl halides; loses a halogen radical"],a:2,
+     w:"Carbonyl compounds rearrange to expel a neutral alkene, so the mass lost is an even number — a useful flag for a ketone or aldehyde."},
+    {q:"When a molecular ion fragments into a cation and a neutral radical, the detector records:",
+     o:["Both pieces","Only the cation","Only the radical","Neither piece"],a:1,
+     w:"A mass spectrometer sorts ions by m/z. Neutral fragments are never detected, which is why the missing mass has to be inferred."},
+    {q:"High-resolution mass spectrometry can distinguish two compounds with the same nominal mass because:",
+     o:["It measures exact masses to four decimal places, and only ¹²C is a whole number","It separates the compounds before ionizing them","It uses a softer ionization method","It measures isotope ratios more precisely"],a:0,
+     w:"¹²C is defined as exactly 12.0000 amu; ¹H (1.0078), ¹⁴N (14.0031) and ¹⁶O (15.9949) are not. Different formulas therefore have different exact masses."}
+  ]},
+  {title:"Degrees of unsaturation", items:[
+    {q:"What is the HDI of C₆H₁₂O?",
+     o:["0","1","2","3"],a:1,
+     w:"Oxygen is ignored: (2·6 + 2 − 12)/2 = 1. One ring or one π bond — a cyclohexanol or a hexanone both fit."},
+    {q:"What is the HDI of C₇H₉N?",
+     o:["2","3","4","5"],a:2,
+     w:"Nitrogen adds one to the expected hydrogens: (2·7 + 2 + 1 − 9)/2 = 4. Four degrees with seven carbons points hard at a benzene ring."}
+  ]},
+  {title:"¹H NMR", items:[
+    {q:"Which nucleus produces no NMR signal?",
+     o:["¹H","¹³C","¹²C","¹⁹F"],a:2,
+     w:"¹²C has 6 protons and 6 neutrons — both even, so there is no net nuclear spin and no magnetic moment to flip."},
+    {q:"The α spin state is:",
+     o:["Aligned with B₀ and lower in energy","Aligned with B₀ and higher in energy","Opposed to B₀ and lower in energy","Opposed to B₀ and higher in energy"],a:0,
+     w:"α is aligned with the field and lower in energy; β opposes the field and is higher. Absorbing a photon of exactly ΔE flips α to β — that is resonance."},
+    {q:"A proton surrounded by less electron density will:",
+     o:["Be shielded and appear upfield","Be deshielded and appear downfield","Give no signal","Appear at exactly 0 ppm"],a:1,
+     w:"Less electron density means a weaker opposing induced field, so the nucleus feels more of B₀, needs more energy to flip, and shows up downfield at higher ppm."},
+    {q:"Why must NMR samples be dissolved in deuterated solvents such as CDCl₃?",
+     o:["Deuterium increases the signal strength","Ordinary solvents would contribute their own ¹H signals","Deuterium prevents hydrogen bonding","CDCl₃ is the only solvent that dissolves organics"],a:1,
+     w:"The solvent is in enormous excess. If it contained ¹H, its signal would swamp the sample's."},
+    {q:"On a 500 MHz spectrometer, a signal appears at 6.75 ppm. How far downfield from TMS is it in hertz?",
+     o:["675 Hz","1350 Hz","3375 Hz","6750 Hz"],a:2,
+     w:"δ × operating frequency in MHz = 6.75 × 500 = 3375 Hz. The same signal on a 250 MHz instrument would be 1688 Hz from TMS but still 6.75 ppm."},
+    {q:"How many ¹H NMR signals does 1,4-dimethylbenzene (para-xylene) produce?",
+     o:["1","2","3","4"],a:1,
+     w:"Symmetry makes all four aromatic protons equivalent and both methyl groups equivalent: two signals, integrating 4H : 6H (2 : 3)."},
+    {q:"In 2-propanol, the methine (CH) proton appears as a:",
+     o:["Doublet","Triplet","Quartet","Septet"],a:3,
+     w:"It has six equivalent methyl neighbors, so n + 1 = 7. The OH does not split it because of rapid proton exchange."},
+    {q:"Which set of signals matches ethyl acetate, CH₃CO–O–CH₂CH₃?",
+     o:["Singlet 3H, quartet 2H, triplet 3H","Triplet 3H, quartet 2H, quartet 3H","Doublet 6H, septet 1H","Singlet 3H, singlet 2H, singlet 3H"],a:0,
+     w:"The acetyl methyl has no neighbors (singlet, 3H, ~2.0 ppm); the OCH₂ is split by the CH₃ into a quartet at ~4.1 ppm; that CH₃ is a triplet at ~1.25 ppm."},
+    {q:"Hydroxyl protons usually appear as broad singlets that neither split nor are split because:",
+     o:["They are chemically equivalent to every other proton","They undergo rapid exchange with traces of acid or water","They have no net nuclear spin","They always resonate at 0 ppm"],a:1,
+     w:"Rapid exchange averages away the shielding and deshielding effects of neighbors, so the coupling information is lost and the signal broadens."},
+    {q:"The two protons of a CH₂ group are NOT equivalent when:",
+     o:["The molecule contains a chiral center","The molecule contains a methyl group","The molecule is a hydrocarbon","The molecule is cyclic"],a:0,
+     w:"With a chiral center present, replacing each CH₂ proton gives diastereomers, so they are diastereotopic and give two separate signals."},
+    {q:"Predict the chemical shift of the CH₂ protons attached to the oxygen of an ester (R–CO–O–CH₂–R).",
+     o:["~1.2 ppm","~2.2 ppm","~4.2 ppm","~7.0 ppm"],a:2,
+     w:"Start at the methylene base value of 1.2 and add +3.0 for an ester oxygen: 4.2 ppm predicted, 4.1 observed."},
+    {q:"Aromatic protons resonate near 7 ppm because:",
+     o:["Aromatic carbons are electronegative","Circulating π electrons induce a field that adds to B₀ outside the ring","Aromatic rings have no electron density","Ring protons are shielded by the π system"],a:1,
+     w:"Diamagnetic anisotropy: the ring current reinforces B₀ outside the ring (deshielding, ~7 ppm) but opposes it inside, which is why the interior protons of [14]annulene appear at −1 ppm."}
+  ]},
+  {title:"¹³C NMR and DEPT", items:[
+    {q:"How many signals appear in the ¹³C NMR spectrum of toluene?",
+     o:["3","4","5","7"],a:2,
+     w:"The ring contributes four distinct carbons (ipso, ortho, meta, para) because of the mirror plane, plus the methyl carbon: five signals."},
+    {q:"A carbon that gives a negative (downward) peak in DEPT-135 is:",
+     o:["CH₃","CH₂","CH","Quaternary"],a:1,
+     w:"In DEPT-135 CH₃ and CH point up while CH₂ points down. Quaternary carbons are absent."},
+    {q:"A carbon appears in the broadband-decoupled spectrum but is missing from both DEPT-90 and DEPT-135. It is:",
+     o:["A methyl carbon","A methylene carbon","A methine carbon","A quaternary carbon (no attached H)"],a:3,
+     w:"DEPT relies on attached hydrogens, so carbons with none — quaternary carbons and carbonyl carbons — vanish from both DEPT experiments."},
+    {q:"A ¹³C signal at 205 ppm indicates:",
+     o:["An aromatic carbon","A ketone or aldehyde carbonyl","An ester carbonyl","A C–O of an alcohol"],a:1,
+     w:"Ketones and aldehydes sit at 190–220 ppm. Esters, acids and amides are more shielded at 160–180, and aromatic carbons fall at 110–160."},
+    {q:"Most ¹³C signals appear as singlets because:",
+     o:["Carbon atoms never couple to anything","The spectra are broadband decoupled from ¹H","¹³C is too rare to split","Carbon has no nuclear spin"],a:1,
+     w:"¹H–¹³C coupling would make the spectrum unreadable, so it is removed by broadband decoupling. That also means ¹³C integration is not used quantitatively."}
+  ]}
+];
+
+const LETTERS = ["A","B","C","D"];
+const host = document.getElementById("questions");
+const scoreEl = document.getElementById("score");
+let answered = 0, correct = 0, n = 0;
+
+GROUPS.forEach(group => {
+  const h = document.createElement("h3");
+  h.className = "qgroup";
+  h.textContent = group.title;
+  host.appendChild(h);
+
+  group.items.forEach(item => {
+    n += 1;
+    const idx = n;
+    const block = document.createElement("div");
+    block.className = "qblock";
+
+    const head = document.createElement("div");
+    head.className = "qhead";
+    head.innerHTML = '<span class="qnum">' + idx + '.</span><p class="qtext"></p>';
+    head.querySelector(".qtext").textContent = item.q;
+    block.appendChild(head);
+
+    const list = document.createElement("ul");
+    list.className = "opts";
+    const buttons = [];
+    item.o.forEach((text, i) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt";
+      btn.innerHTML = '<span class="lab">' + LETTERS[i] + '</span>';
+      btn.appendChild(document.createTextNode(text));
+      btn.addEventListener("click", () => choose(i));
+      li.appendChild(btn);
+      list.appendChild(li);
+      buttons.push(btn);
+    });
+    block.appendChild(list);
+
+    const why = document.createElement("p");
+    why.className = "why";
+    why.hidden = true;
+    why.innerHTML = '<b>' + LETTERS[item.a] + ' is correct. </b>';
+    why.appendChild(document.createTextNode(item.w));
+    block.appendChild(why);
+
+    let done = false;
+    function choose(i){
+      if (done) return;
+      done = true;
+      answered += 1;
+      if (i === item.a) correct += 1;
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (j === item.a) b.classList.add("right");
+        else if (j === i) b.classList.add("wrong");
+      });
+      why.hidden = false;
+      updateScore();
+    }
+    function reveal(){
+      if (done) return;
+      done = true;
+      buttons.forEach((b, j) => {
+        b.disabled = true;
+        if (j === item.a) b.classList.add("right");
+      });
+      why.hidden = false;
+    }
+    function reset(){
+      done = false;
+      buttons.forEach(b => { b.disabled = false; b.classList.remove("right","wrong"); });
+      why.hidden = true;
+    }
+    block._reveal = reveal;
+    block._reset = reset;
+    host.appendChild(block);
+  });
+});
+
+function updateScore(){
+  scoreEl.textContent = answered + " of " + n + " answered · " + correct + " correct";
+}
+updateScore();
+
+document.getElementById("revealAll").addEventListener("click", () => {
+  host.querySelectorAll(".qblock").forEach(b => b._reveal());
+});
+document.getElementById("resetAll").addEventListener("click", () => {
+  answered = 0; correct = 0;
+  host.querySelectorAll(".qblock").forEach(b => b._reset());
+  updateScore();
+});
+</script>
+</body>
+</html>
