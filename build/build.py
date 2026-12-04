@@ -12,10 +12,15 @@ from molecules import M
 from lessons_ch19 import L19
 from lessons_ch20 import L20
 from questions import Q
+import questions_final  # noqa: F401  (adds System A + final-review + new chapter items to Q)
 from atlas import ATLAS, REAGENTS
+import atlas_final  # noqa: F401  (adds Ch 16-18, 21 reactions/reagents)
 import exams as EX
+import exams_final as EXF
+from lessons_final import LF
 
-LESSONS = L19 + L20
+LESSONS = LF[:5] + LF[5:] + L19 + L20
+LESSONS = sorted(LESSONS, key=lambda l: (l["ch"] or 99))
 LESSON_BY_ID = {l["id"]: l for l in LESSONS}
 NAMES = sorted(M.keys(), key=len, reverse=True)
 used = {}       # name -> index
@@ -179,10 +184,22 @@ atlas_out = [dict(a, scheme=rxn_html(f"{a['sm']}>{a['reag']}>{a['prod']}"), qsch
                   reag_txt=chem(a["reag"].replace(";", " · ")))
              for a in ATLAS]
 
+QBYID = {q["id"]: q for q in Q}
 mocks_out = []
-for mk in EX.MOCKS:
+for mk in EX.MOCKS + EXF.MOCKS_FINAL:
     items = []
     for it in mk["items"]:
+        if it[0] == "q":
+            q = QBYID[it[1]]
+            les = q["lesson"]
+            if q["t"] == "mc":
+                items.append(dict(t="mc", stem=md(q["stem"]), choices=[md(c) for c in q["choices"]], ans=q["ans"], pts=it[2],
+                                  expl=md(q["why"]), lesson=les, ch=LESSON_BY_ID[les]["ch"]))
+            else:
+                scale = it[2] / q["pts"]
+                items.append(dict(t="wr", stem=md(q["stem"]), answer=answer_html(q["answer"]), pts=it[2],
+                                  rubric=[[round(r[0] * scale, 1), r[1]] for r in q["rubric"]], lesson=les, ch=LESSON_BY_ID[les]["ch"]))
+            continue
         if it[0] == "mc":
             _, stem, ch_, ans, pts, expl, les = it
             items.append(dict(t="mc", stem=md(stem), choices=[md(c) for c in ch_], ans=ans, pts=pts, expl=md(expl), lesson=les,
@@ -191,14 +208,18 @@ for mk in EX.MOCKS:
             _, stem, ans, pts, rub, les = it
             items.append(dict(t="wr", stem=md(stem), answer=answer_html(ans), pts=pts, rubric=rub, lesson=les,
                               ch=LESSON_BY_ID[les]["ch"]))
-    mocks_out.append(dict(id=mk["id"], title=mk["title"], minutes=mk["minutes"], total=mk["total"], outof=mk["outof"], items=items))
+    tot = round(sum(i["pts"] for i in items))
+    mocks_out.append(dict(id=mk["id"], title=mk["title"], minutes=mk["minutes"], total=mk.get("total", tot), outof=mk.get("outof", tot), items=items,
+                          final=mk["id"].startswith("final")))
 
 exams_out = [dict(e, rows=[list(r) for r in e["rows"]]) for e in EX.EXAMS]
 
 DATA = dict(
     lessons=lessons_out, questions=q_out, atlas=atlas_out, reagents=REAGENTS, mocks=mocks_out,
     inventory=EX.INVENTORY, exams=exams_out, freq=EX.FREQ, how=EX.HOW, compare=EX.COMPARE,
-    checklist=EX.CHECKLIST, namecards=EX.NAMECARDS, conceptcards=EX.CONCEPTCARDS, diagnostic=EX.DIAGNOSTIC,
+    checklist=EXF.CHECKLIST_FINAL + EX.CHECKLIST, namecards=EXF.NAMECARDS_FINAL + EX.NAMECARDS,
+    conceptcards=EXF.CONCEPTCARDS_FINAL + EX.CONCEPTCARDS, diagnostic=EX.DIAGNOSTIC, diagnostic_final=EXF.DIAGNOSTIC_FINAL,
+    inventory_final=EXF.INVENTORY_FINAL, how_final=EXF.HOW_FINAL, freq_final=EXF.FREQ_FINAL,
 )
 
 # ------------------------------------------------------------ validate

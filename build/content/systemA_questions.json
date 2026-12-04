@@ -1,0 +1,522 @@
+[
+ {
+  "n": 1,
+  "group": "IR spectroscopy",
+  "q": "Which region of an IR spectrum is called the diagnostic region?",
+  "o": [
+   "Below 1000 cm⁻¹",
+   "1000–1500 cm⁻¹",
+   "Above 1500 cm⁻¹",
+   "Only the band at exactly 3000 cm⁻¹"
+  ],
+  "a": 2,
+  "w": "Above 1500 cm⁻¹ is where functional groups announce themselves. Below 1500 is the fingerprint region — unique to a compound, but not analyzed peak by peak."
+ },
+ {
+  "n": 2,
+  "group": "IR spectroscopy",
+  "q": "Which C–H stretch appears at the highest wavenumber?",
+  "o": [
+   "sp³ C–H",
+   "sp² C–H",
+   "sp C–H",
+   "C–D"
+  ],
+  "a": 2,
+  "w": "More s character means a shorter, stronger bond: sp C–H ≈ 3300, sp² ≈ 3100, sp³ ≈ 2850–2950. C–D is lowest because deuterium is heavier."
+ },
+ {
+  "n": 3,
+  "group": "IR spectroscopy",
+  "q": "A spectrum shows an extremely broad band from about 2500–3500 cm⁻¹ plus a strong sharp band at 1710 cm⁻¹. The compound is most likely a:",
+  "o": [
+   "Primary alcohol",
+   "Carboxylic acid",
+   "Ketone",
+   "Primary amine"
+  ],
+  "a": 1,
+  "w": "That very broad O–H overlapping the C–H region, combined with a C=O, is the signature of a carboxylic acid. An alcohol has no C=O; a ketone has no O–H."
+ },
+ {
+  "n": 4,
+  "group": "IR spectroscopy",
+  "q": "Conjugating a ketone with an adjacent C=C changes its carbonyl stretch from ~1720 cm⁻¹ to ~1680 cm⁻¹ because:",
+  "o": [
+   "Conjugation increases the bond order of the C=O",
+   "Resonance gives the C=O partial single-bond character, weakening it",
+   "The carbonyl carbon becomes heavier",
+   "Conjugated carbonyls are less polar, so the signal shifts"
+  ],
+  "a": 1,
+  "w": "Delocalization puts some single-bond character into the C=O. A weaker bond vibrates at lower frequency, so conjugation always lowers the C=O wavenumber."
+ },
+ {
+  "n": 5,
+  "group": "IR spectroscopy",
+  "q": "Which compound shows no C=C stretching signal in its IR spectrum?",
+  "o": [
+   "cis-3-hexene",
+   "trans-3-hexene",
+   "1-hexene",
+   "2-methyl-1-pentene"
+  ],
+  "a": 1,
+  "w": "The symmetrical trans alkene stretches without changing its dipole moment, so the vibration is IR inactive. No change in dipole, no absorption band."
+ },
+ {
+  "n": 6,
+  "group": "IR spectroscopy",
+  "q": "A primary amine shows which N–H pattern near 3300–3500 cm⁻¹?",
+  "o": [
+   "One broad signal",
+   "Two medium signals",
+   "Three sharp signals",
+   "No signal"
+  ],
+  "a": 1,
+  "w": "1° amines have symmetric and asymmetric N–H stretches, giving two signals. 2° amines give one; 3° amines have no N–H and give none."
+ },
+ {
+  "n": 7,
+  "group": "IR spectroscopy",
+  "q": "Replacing the hydrogen of a C–H bond with deuterium lowers the stretching wavenumber because:",
+  "o": [
+   "The bond becomes weaker",
+   "The reduced mass of the vibrating pair increases",
+   "Deuterium is more electronegative",
+   "The bond becomes shorter"
+  ],
+  "a": 1,
+  "w": "Wavenumber depends on bond strength and on atomic mass. Heavier atoms vibrate more slowly, so the signal moves to lower cm⁻¹ even though the bond strength is essentially unchanged."
+ },
+ {
+  "n": 8,
+  "group": "IR spectroscopy",
+  "q": "A sharp, medium-strong signal at 2250 cm⁻¹ indicates:",
+  "o": [
+   "A nitrile (C≡N)",
+   "A carbonyl (C=O)",
+   "An alcohol (O–H)",
+   "An aromatic ring"
+  ],
+  "a": 0,
+  "w": "The 2100–2300 cm⁻¹ window is the triple-bond region. Nitriles land at 2200–2300; alkynes are lower and weaker at 2100–2200."
+ },
+ {
+  "n": 9,
+  "group": "IR spectroscopy",
+  "q": "A compound gives a sharp signal at 3300 cm⁻¹ and a weak signal at 2120 cm⁻¹. It is:",
+  "o": [
+   "A carboxylic acid",
+   "An alcohol",
+   "A terminal alkyne",
+   "A primary amine"
+  ],
+  "a": 2,
+  "w": "Sharp at 3300 is the sp C–H of a terminal alkyne — not the broad O–H of an alcohol — and the weak 2120 band is the C≡C itself."
+ },
+ {
+  "n": 10,
+  "group": "IR spectroscopy",
+  "q": "The intensity of an IR absorption band depends primarily on:",
+  "o": [
+   "The mass of the atoms involved",
+   "The magnitude of the dipole-moment change during the vibration",
+   "The hybridization of the carbon",
+   "The wavelength of the source"
+  ],
+  "a": 1,
+  "w": "Bigger dipole change, stronger band — which is why C=O is intense and a symmetrical C=C is silent. Having many identical bonds (C–H) also boosts intensity."
+ },
+ {
+  "n": 11,
+  "group": "Mass spectrometry",
+  "q": "The m/z value of the molecular ion (M⁺•) peak gives:",
+  "o": [
+   "The molecular weight of the compound",
+   "The most stable fragment",
+   "The number of carbon atoms",
+   "The degree of unsaturation"
+  ],
+  "a": 0,
+  "w": "M⁺• is the intact molecule minus one electron, so its m/z equals the molecular weight. It is the highest-mass main peak, not necessarily the tallest."
+ },
+ {
+  "n": 12,
+  "group": "Mass spectrometry",
+  "q": "The base peak in a mass spectrum is:",
+  "o": [
+   "Always the molecular ion",
+   "The tallest peak, assigned 100% relative abundance",
+   "The peak at the lowest m/z",
+   "The peak produced by ¹³C"
+  ],
+  "a": 1,
+  "w": "The base peak is simply the most abundant ion, normalized to 100%. It corresponds to the most stable cation, which for most compounds is a fragment rather than M⁺•."
+ },
+ {
+  "n": 13,
+  "group": "Mass spectrometry",
+  "q": "A compound shows an M⁺• peak at m/z 73. What does that odd mass suggest?",
+  "o": [
+   "An odd number of nitrogen atoms",
+   "An even number of nitrogen atoms",
+   "The presence of chlorine",
+   "The presence of two oxygens"
+  ],
+  "a": 0,
+  "w": "The nitrogen rule: an odd-mass molecular ion means an odd number of nitrogens. Compounds of C, H, O only always give an even M⁺•."
+ },
+ {
+  "n": 14,
+  "group": "Mass spectrometry",
+  "q": "M⁺• and (M+2)⁺• peaks of nearly equal height indicate:",
+  "o": [
+   "One chlorine",
+   "One bromine",
+   "Two oxygens",
+   "A nitrogen"
+  ],
+  "a": 1,
+  "w": "⁷⁹Br and ⁸¹Br are about 51% and 49% abundant, so bromine gives a roughly 1:1 doublet."
+ },
+ {
+  "n": 15,
+  "group": "Mass spectrometry",
+  "q": "An M : (M+2) ratio of about 3 : 1 indicates:",
+  "o": [
+   "One chlorine",
+   "One bromine",
+   "Two nitrogens",
+   "Three carbons"
+  ],
+  "a": 0,
+  "w": "³⁵Cl is 75.8% and ³⁷Cl is 24.2% abundant — very close to 3:1."
+ },
+ {
+  "n": 16,
+  "group": "Mass spectrometry",
+  "q": "The (M+1)⁺• peak arises from:",
+  "o": [
+   "Protonation of the molecular ion",
+   "The 1.1% natural abundance of ¹³C",
+   "Loss of a hydrogen radical",
+   "Deuterium in the solvent"
+  ],
+  "a": 1,
+  "w": "Each carbon contributes about 1.1% to the (M+1) peak, so its relative height is a rough carbon count."
+ },
+ {
+  "n": 17,
+  "group": "Mass spectrometry",
+  "q": "A prominent fragment at M − 18 is most consistent with:",
+  "o": [
+   "Loss of a methyl radical",
+   "Loss of water from an alcohol",
+   "Loss of an ethyl radical",
+   "McLafferty rearrangement of a ketone"
+  ],
+  "a": 1,
+  "w": "18 is water. Alcohols lose H₂O readily, and they also undergo alpha cleavage to give a stabilized oxonium ion."
+ },
+ {
+  "n": 18,
+  "group": "Mass spectrometry",
+  "q": "2,2-Dimethylpropane (MW 72) gives a base peak at m/z 57. That fragment is:",
+  "o": [
+   "A methyl cation",
+   "A tert-butyl cation formed by losing a methyl radical",
+   "An ethyl cation",
+   "The molecular ion"
+  ],
+  "a": 1,
+  "w": "M − 15 means loss of •CH₃. The remaining tert-butyl cation is 3°, so it is the most stable fragment available and dominates the spectrum."
+ },
+ {
+  "n": 19,
+  "group": "Mass spectrometry",
+  "q": "The McLafferty rearrangement is characteristic of which class, and what is lost?",
+  "o": [
+   "Alcohols; loses water",
+   "Amines; loses a methyl radical",
+   "Ketones and aldehydes; loses a neutral alkene",
+   "Alkyl halides; loses a halogen radical"
+  ],
+  "a": 2,
+  "w": "Carbonyl compounds rearrange to expel a neutral alkene, so the mass lost is an even number — a useful flag for a ketone or aldehyde."
+ },
+ {
+  "n": 20,
+  "group": "Mass spectrometry",
+  "q": "When a molecular ion fragments into a cation and a neutral radical, the detector records:",
+  "o": [
+   "Both pieces",
+   "Only the cation",
+   "Only the radical",
+   "Neither piece"
+  ],
+  "a": 1,
+  "w": "A mass spectrometer sorts ions by m/z. Neutral fragments are never detected, which is why the missing mass has to be inferred."
+ },
+ {
+  "n": 21,
+  "group": "Mass spectrometry",
+  "q": "High-resolution mass spectrometry can distinguish two compounds with the same nominal mass because:",
+  "o": [
+   "It measures exact masses to four decimal places, and only ¹²C is a whole number",
+   "It separates the compounds before ionizing them",
+   "It uses a softer ionization method",
+   "It measures isotope ratios more precisely"
+  ],
+  "a": 0,
+  "w": "¹²C is defined as exactly 12.0000 amu; ¹H (1.0078), ¹⁴N (14.0031) and ¹⁶O (15.9949) are not. Different formulas therefore have different exact masses."
+ },
+ {
+  "n": 22,
+  "group": "Degrees of unsaturation",
+  "q": "What is the HDI of C₆H₁₂O?",
+  "o": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "a": 1,
+  "w": "Oxygen is ignored: (2·6 + 2 − 12)/2 = 1. One ring or one π bond — a cyclohexanol or a hexanone both fit."
+ },
+ {
+  "n": 23,
+  "group": "Degrees of unsaturation",
+  "q": "What is the HDI of C₇H₉N?",
+  "o": [
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "a": 2,
+  "w": "Nitrogen adds one to the expected hydrogens: (2·7 + 2 + 1 − 9)/2 = 4. Four degrees with seven carbons points hard at a benzene ring."
+ },
+ {
+  "n": 24,
+  "group": "¹H NMR",
+  "q": "Which nucleus produces no NMR signal?",
+  "o": [
+   "¹H",
+   "¹³C",
+   "¹²C",
+   "¹⁹F"
+  ],
+  "a": 2,
+  "w": "¹²C has 6 protons and 6 neutrons — both even, so there is no net nuclear spin and no magnetic moment to flip."
+ },
+ {
+  "n": 25,
+  "group": "¹H NMR",
+  "q": "The α spin state is:",
+  "o": [
+   "Aligned with B₀ and lower in energy",
+   "Aligned with B₀ and higher in energy",
+   "Opposed to B₀ and lower in energy",
+   "Opposed to B₀ and higher in energy"
+  ],
+  "a": 0,
+  "w": "α is aligned with the field and lower in energy; β opposes the field and is higher. Absorbing a photon of exactly ΔE flips α to β — that is resonance."
+ },
+ {
+  "n": 26,
+  "group": "¹H NMR",
+  "q": "A proton surrounded by less electron density will:",
+  "o": [
+   "Be shielded and appear upfield",
+   "Be deshielded and appear downfield",
+   "Give no signal",
+   "Appear at exactly 0 ppm"
+  ],
+  "a": 1,
+  "w": "Less electron density means a weaker opposing induced field, so the nucleus feels more of B₀, needs more energy to flip, and shows up downfield at higher ppm."
+ },
+ {
+  "n": 27,
+  "group": "¹H NMR",
+  "q": "Why must NMR samples be dissolved in deuterated solvents such as CDCl₃?",
+  "o": [
+   "Deuterium increases the signal strength",
+   "Ordinary solvents would contribute their own ¹H signals",
+   "Deuterium prevents hydrogen bonding",
+   "CDCl₃ is the only solvent that dissolves organics"
+  ],
+  "a": 1,
+  "w": "The solvent is in enormous excess. If it contained ¹H, its signal would swamp the sample's."
+ },
+ {
+  "n": 28,
+  "group": "¹H NMR",
+  "q": "On a 500 MHz spectrometer, a signal appears at 6.75 ppm. How far downfield from TMS is it in hertz?",
+  "o": [
+   "675 Hz",
+   "1350 Hz",
+   "3375 Hz",
+   "6750 Hz"
+  ],
+  "a": 2,
+  "w": "δ × operating frequency in MHz = 6.75 × 500 = 3375 Hz. The same signal on a 250 MHz instrument would be 1688 Hz from TMS but still 6.75 ppm."
+ },
+ {
+  "n": 29,
+  "group": "¹H NMR",
+  "q": "How many ¹H NMR signals does 1,4-dimethylbenzene (para-xylene) produce?",
+  "o": [
+   "1",
+   "2",
+   "3",
+   "4"
+  ],
+  "a": 1,
+  "w": "Symmetry makes all four aromatic protons equivalent and both methyl groups equivalent: two signals, integrating 4H : 6H (2 : 3)."
+ },
+ {
+  "n": 30,
+  "group": "¹H NMR",
+  "q": "In 2-propanol, the methine (CH) proton appears as a:",
+  "o": [
+   "Doublet",
+   "Triplet",
+   "Quartet",
+   "Septet"
+  ],
+  "a": 3,
+  "w": "It has six equivalent methyl neighbors, so n + 1 = 7. The OH does not split it because of rapid proton exchange."
+ },
+ {
+  "n": 31,
+  "group": "¹H NMR",
+  "q": "Which set of signals matches ethyl acetate, CH₃CO–O–CH₂CH₃?",
+  "o": [
+   "Singlet 3H, quartet 2H, triplet 3H",
+   "Triplet 3H, quartet 2H, quartet 3H",
+   "Doublet 6H, septet 1H",
+   "Singlet 3H, singlet 2H, singlet 3H"
+  ],
+  "a": 0,
+  "w": "The acetyl methyl has no neighbors (singlet, 3H, ~2.0 ppm); the OCH₂ is split by the CH₃ into a quartet at ~4.1 ppm; that CH₃ is a triplet at ~1.25 ppm."
+ },
+ {
+  "n": 32,
+  "group": "¹H NMR",
+  "q": "Hydroxyl protons usually appear as broad singlets that neither split nor are split because:",
+  "o": [
+   "They are chemically equivalent to every other proton",
+   "They undergo rapid exchange with traces of acid or water",
+   "They have no net nuclear spin",
+   "They always resonate at 0 ppm"
+  ],
+  "a": 1,
+  "w": "Rapid exchange averages away the shielding and deshielding effects of neighbors, so the coupling information is lost and the signal broadens."
+ },
+ {
+  "n": 33,
+  "group": "¹H NMR",
+  "q": "The two protons of a CH₂ group are NOT equivalent when:",
+  "o": [
+   "The molecule contains a chiral center",
+   "The molecule contains a methyl group",
+   "The molecule is a hydrocarbon",
+   "The molecule is cyclic"
+  ],
+  "a": 0,
+  "w": "With a chiral center present, replacing each CH₂ proton gives diastereomers, so they are diastereotopic and give two separate signals."
+ },
+ {
+  "n": 34,
+  "group": "¹H NMR",
+  "q": "Predict the chemical shift of the CH₂ protons attached to the oxygen of an ester (R–CO–O–CH₂–R).",
+  "o": [
+   "~1.2 ppm",
+   "~2.2 ppm",
+   "~4.2 ppm",
+   "~7.0 ppm"
+  ],
+  "a": 2,
+  "w": "Start at the methylene base value of 1.2 and add +3.0 for an ester oxygen: 4.2 ppm predicted, 4.1 observed."
+ },
+ {
+  "n": 35,
+  "group": "¹H NMR",
+  "q": "Aromatic protons resonate near 7 ppm because:",
+  "o": [
+   "Aromatic carbons are electronegative",
+   "Circulating π electrons induce a field that adds to B₀ outside the ring",
+   "Aromatic rings have no electron density",
+   "Ring protons are shielded by the π system"
+  ],
+  "a": 1,
+  "w": "Diamagnetic anisotropy: the ring current reinforces B₀ outside the ring (deshielding, ~7 ppm) but opposes it inside, which is why the interior protons of [14]annulene appear at −1 ppm."
+ },
+ {
+  "n": 36,
+  "group": "¹³C NMR and DEPT",
+  "q": "How many signals appear in the ¹³C NMR spectrum of toluene?",
+  "o": [
+   "3",
+   "4",
+   "5",
+   "7"
+  ],
+  "a": 2,
+  "w": "The ring contributes four distinct carbons (ipso, ortho, meta, para) because of the mirror plane, plus the methyl carbon: five signals."
+ },
+ {
+  "n": 37,
+  "group": "¹³C NMR and DEPT",
+  "q": "A carbon that gives a negative (downward) peak in DEPT-135 is:",
+  "o": [
+   "CH₃",
+   "CH₂",
+   "CH",
+   "Quaternary"
+  ],
+  "a": 1,
+  "w": "In DEPT-135 CH₃ and CH point up while CH₂ points down. Quaternary carbons are absent."
+ },
+ {
+  "n": 38,
+  "group": "¹³C NMR and DEPT",
+  "q": "A carbon appears in the broadband-decoupled spectrum but is missing from both DEPT-90 and DEPT-135. It is:",
+  "o": [
+   "A methyl carbon",
+   "A methylene carbon",
+   "A methine carbon",
+   "A quaternary carbon (no attached H)"
+  ],
+  "a": 3,
+  "w": "DEPT relies on attached hydrogens, so carbons with none — quaternary carbons and carbonyl carbons — vanish from both DEPT experiments."
+ },
+ {
+  "n": 39,
+  "group": "¹³C NMR and DEPT",
+  "q": "A ¹³C signal at 205 ppm indicates:",
+  "o": [
+   "An aromatic carbon",
+   "A ketone or aldehyde carbonyl",
+   "An ester carbonyl",
+   "A C–O of an alcohol"
+  ],
+  "a": 1,
+  "w": "Ketones and aldehydes sit at 190–220 ppm. Esters, acids and amides are more shielded at 160–180, and aromatic carbons fall at 110–160."
+ },
+ {
+  "n": 40,
+  "group": "¹³C NMR and DEPT",
+  "q": "Most ¹³C signals appear as singlets because:",
+  "o": [
+   "Carbon atoms never couple to anything",
+   "The spectra are broadband decoupled from ¹H",
+   "¹³C is too rare to split",
+   "Carbon has no nuclear spin"
+  ],
+  "a": 1,
+  "w": "¹H–¹³C coupling would make the spectrum unreadable, so it is removed by broadband decoupling. That also means ¹³C integration is not used quantitatively."
+ }
+]
