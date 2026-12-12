@@ -20,7 +20,7 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 17 | Metabolism: An Overview | 2 | 2,590 | 29 | 8 | 6/18/10/3 | 39 | built |
 | 18 | Glycolysis | 3 | 3,491 | 39 | 13 | 7/23/17/5 | 56 | built |
 | 19 | The Tricarboxylic Acid Cycle | 3 | 3,614 | 45 | 13 | 8/24/21/5 | 46 | built |
-| 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 20 | Electron Transport and Oxidative Phosphorylation | 3 | 5,583 | 71 | 16 | 18/36/22/11 | 48 | built |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 56 lessons · 863 questions (240 held out for chapter assessments) · 676 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 109 rendered structures · 58 figures.
+**Totals:** 59 lessons · 950 questions (256 held out for chapter assessments) · 724 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 113 rendered structures · 63 figures.
