@@ -941,3 +941,22 @@ cards(L4, "cloze", [
 cards(L4, "structure", [
     ("Heme iron movement", "Deoxy: Fe²⁺ domed ~0.06 nm out of plane (T). Oxy: O₂ pulls Fe ~0.039 nm into plane, triggering T→R via His F8/helix F."),
 ])
+
+
+# ---- Level-4 application items (audit pass) ----
+num(L1, 4, "Lactate dehydrogenase is a tetramer of A and B subunits. In a tissue that makes both subunits, how many different LDH isozymes can assemble?", 5,
+    "Any tetramer can hold 0, 1, 2, 3 or 4 B subunits, giving A₄, A₃B, A₂B₂, AB₃ and B₄: five isozymes. Tissues that make mostly A (skeletal muscle) assemble mostly A₄ (LDH M); heart makes mostly B (LDH H, B₄). Each form has different kinetic properties (G&G §15.1g, Fig. 15.5).",
+    unit="isozymes", tol=0, abs_tol=0.1, kind="calc", concept="Isozymes",
+    hints=["Subunit order doesn't matter; only how many B subunits a tetramer contains.", "List the possible numbers of B subunits: 0 through 4."])
+mc(L1, 4, "A hormone raises an enzyme's activity within seconds. The effect is not blocked by inhibitors of protein synthesis, and activity returns to normal within minutes once the hormone is removed. Which mechanism best fits?",
+   ["Reversible covalent modification, such as phosphorylation, that a phosphatase later reverses",
+    "Increased transcription of the enzyme's gene",
+    "Zymogen activation by proteolysis",
+    "Replacing one isozyme with another"], 0,
+   "Seconds-scale activation that survives a block on protein synthesis rules out making new enzyme. Reversal within minutes rules out an irreversible change. Covalent modification by a kinase, undone by a phosphatase, fits all three observations (G&G §15.1).",
+   ["",
+    "Gene regulation takes minutes to hours, and it would be blocked by protein-synthesis inhibitors.",
+    "Proteolytic activation is irreversible: a cleaved zymogen can't be switched off again by removing the hormone.",
+    "Changing isozyme composition requires synthesizing new subunits, which is slow and would be blocked by protein-synthesis inhibitors."],
+   concept="Regulatory mechanisms and time scales", kind="application", fixed=True,
+   hints=["Which mechanisms need new protein synthesis?", "Which mechanisms are reversible, and how fast is each?"])

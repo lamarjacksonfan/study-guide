@@ -12,10 +12,10 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 4 | 3,402 | 49 | 13 | 8/40/10/4 | 38 | built |
 | 10 | Nucleotides and Nucleic Acids | 3 | 2,509 | 37 | 9 | 6/31/5/4 | 25 | built |
 | 11 | Structure of Nucleic Acids | 4 | 4,753 | 56 | 27 | 13/51/15/4 | 56 | built |
-| 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 4 | 3,824 | 34 | 25 | 12/35/11/1 | 43 | built |
+| 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 4 | 3,824 | 40 | 25 | 12/35/11/7 | 43 | built |
 | 13 | Enzymes: Kinetics and Specificity | 5 | 4,465 | 50 | 22 | 14/37/16/5 | 69 | built |
-| 14 | Mechanisms of Enzyme Action | 4 | 3,563 | 34 | 13 | 11/23/11/2 | 45 | built |
-| 15 | Enzyme Regulation | 4 | 3,899 | 30 | 15 | 12/19/11/3 | 53 | built |
+| 14 | Mechanisms of Enzyme Action | 4 | 3,563 | 38 | 13 | 11/23/11/6 | 45 | built |
+| 15 | Enzyme Regulation | 4 | 3,899 | 32 | 15 | 12/19/11/5 | 53 | built |
 | 3 | Thermodynamics of Biological Systems | 3 | 3,946 | 45 | 16 | 10/25/16/10 | 54 | built |
 | 17 | Metabolism: An Overview | 2 | 2,590 | 29 | 8 | 6/18/10/3 | 39 | built |
 | 18 | Glycolysis | 3 | 3,491 | 39 | 13 | 7/23/17/5 | 56 | built |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 3 | 5,583 | 71 | 16 | 18/36/22/11 | 48 | built |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 1 | 1,780 | 25 | 6 | 7/9/11/4 | 20 | built |
 
-**Totals:** 60 lessons · 981 questions (262 held out for chapter assessments) · 744 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 115 rendered structures · 65 figures.
+**Totals:** 60 lessons · 993 questions (262 held out for chapter assessments) · 744 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 115 rendered structures · 65 figures.
