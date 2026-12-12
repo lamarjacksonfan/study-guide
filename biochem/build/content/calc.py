@@ -15,6 +15,9 @@ GENS = [
     dict(id="aa_charge", name="Net charge of an amino acid at a pH", ch="Ch 4"),
     dict(id="aa_pi", name="Isoelectric point", ch="Ch 4"),
     dict(id="beer", name="Protein concentration from A₂₈₀ (Beer–Lambert)", ch="Ch 4–5"),
+    dict(id="dna_len", name="Length and turns of A-, B- and Z-DNA", ch="Ch 11"),
+    dict(id="supercoil", name="Linking number and superhelix density", ch="Ch 11"),
+    dict(id="tm_gc", name="DNA Tm and buoyant density from G + C content", ch="Ch 11"),
     dict(id="dg0_k", name="ΔG°′ ⇄ K′eq", ch="Ch 3"),
     dict(id="dg_q", name="ΔG under cellular conditions (glycolysis data)", ch="Ch 3, 18"),
     dict(id="couple", name="Coupling to ATP hydrolysis", ch="Ch 3, 18"),
@@ -78,6 +81,33 @@ formula("beer", "Ch 4–5", "Beer–Lambert law (A₂₈₀ of proteins)",
         "A plotted against c is a straight line through the origin with slope εℓ.",
         "<ul><li>Mixing units: if ε is in M⁻¹cm⁻¹, c comes out in M.</li><li>Expecting A₂₈₀ from a protein with no Trp or Tyr.</li></ul>",
         ["beer"])
+
+formula("dnageom", "Ch 11", "Double-helix geometry",
+        r"\text{length}=n_{bp}\times\text{rise}\qquad \text{turns}=\frac{n_{bp}}{\text{bp per turn}}\qquad \text{rotation per bp}=\frac{360^\circ}{\text{bp per turn}}",
+        [["n<sub>bp</sub>", "Number of base pairs"], ["rise", "Distance along the axis per base pair: B 0.34 nm (0.332 in Table 11.2), A 0.23 nm, Z 0.38 nm"], ["bp per turn", "B ~10 (10–10.6), A ~11, Z 12"], ["pitch", "rise × bp per turn: B 3.4 nm, A 2.46 nm, Z 4.56 nm"]],
+        "Uniform helix of one form throughout. G&G's text uses 0.34 nm and 10 bp per turn for B-DNA; Table 11.2 gives 0.332 nm and 3.32 nm. State which you use.",
+        "The <i>E. coli</i> chromosome, 4.64 × 10⁶ bp, as B-DNA: 4.64 × 10⁶ × 0.34 nm = 1.58 × 10⁶ nm = <b>1.58 mm</b>, in a cell about 2 µm long. A 150-bp segment is 51 nm as B-DNA but 150 × 0.23 = <b>34.5 nm</b> as A-DNA.",
+        "Not a graph equation. See the to-scale drawing of one turn of each form in lesson c11-dsdna.",
+        "<ul><li>Mixing units: 0.34 nm = 3.4 Å; 10⁶ nm = 1 mm.</li><li>Using the B-form rise for RNA duplexes or DNA:RNA hybrids (they are A-like: 0.23 nm).</li><li>Forgetting that a diploid human cell has two copies of each chromosome (~6 × 10⁹ bp in total).</li></ul>",
+        ["dna_len"], rearr=r"n<sub>bp</sub> = length/rise; bp per turn = pitch/rise")
+
+formula("supercoil", "Ch 11", "Supercoiling: linking number, twist and writhe",
+        r"L=T+W\qquad \Delta L=L-L_0\qquad \sigma=\frac{\Delta L}{L_0}",
+        [["L", "Linking number: times one strand winds around the other; changes only if a strand is cut"], ["T", "Twist: number of helical turns"], ["W", "Writhe: number of supercoils (negative for underwound DNA)"], ["L<sub>0</sub>", "Linking number of the relaxed molecule = n<sub>bp</sub>/(bp per turn)"], ["σ", "Superhelix density (specific linking difference): supercoils per 10 bp; independent of length"]],
+        "Covalently closed (or end-anchored) duplex. In a relaxed molecule W = 0 and L = T = L₀. Topoisomerases change L; twisting alone only trades T for W.",
+        "Relaxed 1600-bp circle at 10 bp/turn: L₀ = 160. Gyrase adds 12 negative supercoils: L = 148; if T stays 160, W = −12; σ = −12/160 = <b>−0.075</b> (G&G problem 7). The 400-bp example in the text gives σ = −4/40 = −0.1.",
+        "Not a graph equation. Picture the same ΔL held either as writhe (supercoils) or as reduced twist (unwound DNA) (Fig. 11.27).",
+        "<ul><li>Thinking twisting a closed circle changes L.</li><li>Dropping the sign: cellular DNA is negatively supercoiled, so σ is negative.</li><li>Using L instead of ΔL in the numerator of σ.</li></ul>",
+        ["supercoil"], rearr=r"ΔL = σL₀; W = L − T")
+
+formula("tmgc", "Ch 11", "Tm and buoyant density from G + C content",
+        r"T_m=69.3+0.41\,(\%\,\mathrm{G+C})\ \ ^\circ\mathrm{C}\qquad \rho=1.660+0.098\,(\mathrm{GC})\ \ \mathrm{g/mL}",
+        [["T<sub>m</sub>", "Melting temperature: midpoint of the hyperchromic A₂₆₀ rise"], ["% G + C", "Percentage of base pairs that are G:C (for Tm)"], ["GC", "Mole fraction of G + C, 0–1 (for density)"], ["ρ", "Buoyant density in a CsCl gradient, g/mL"]],
+        "Both are empirical relationships from G&G's Chapter 11 problems 12 and 13. The Tm formula holds at <b>0.2 M Na⁺</b>; lower ionic strength lowers Tm. Higher G + C raises Tm because G:C pairs have higher stacking energies (§11.3a).",
+        "Mouse DNA (44% G + C): Tm = 69.3 + 0.41 × 44 = <b>87.3 °C</b>; rat DNA (40%): <b>85.7 °C</b> (problem 12). A DNA with GC = 0.50 bands at ρ = 1.660 + 0.049 = <b>1.709 g/mL</b>.",
+        "A₂₆₀ vs temperature is sigmoid, rising up to ~40%; Tm is the midpoint. Higher G + C shifts the curve right (see lesson c11-super).",
+        "<ul><li>Entering G + C as a fraction in the Tm formula (it uses a percentage) or as a percentage in the density formula (it uses a fraction).</li><li>Applying the formula at a different salt concentration.</li></ul>",
+        ["tm_gc"], rearr=r"% G + C = (Tm − 69.3)/0.41")
 
 formula("dgk", "Ch 3", "Standard free energy and the equilibrium constant",
         r"\Delta G^{\circ\prime}=-RT\ln K'_{eq}",

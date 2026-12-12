@@ -143,11 +143,11 @@ svg .knock{fill:var(--bg)}
 svg .ln{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
 svg .ln.s1{stroke:var(--s1)}svg .ln.s2{stroke:var(--s2)}svg .ln.s3{stroke:var(--s3)}svg .ln.s4{stroke:var(--s4)}
 svg .ln.dash{stroke-dasharray:6 5}
-svg .dot.s1{fill:var(--s1)}svg .dot.s2{fill:var(--s2)}
+svg .dot.s1{fill:var(--s1)}svg .dot.s2{fill:var(--s2)}svg .dot.s3{fill:var(--s3)}svg .dot.s4{fill:var(--s4)}svg .dot.o{fill:var(--bad)}
 svg .guide{stroke:var(--line);stroke-width:1.2;stroke-dasharray:4 4}
 svg .guide.acc{stroke:var(--acc)}
 svg .bar{fill:var(--s1)}svg .bar.s2{fill:var(--s2)}svg .bar.s3{fill:var(--s3)}svg .bar.good{fill:var(--good)}svg .bar.bad{fill:var(--bad)}
-svg .lab.s1{fill:var(--s1)}svg .lab.s2{fill:var(--s2)}svg .lab.s3{fill:var(--s3)}
+svg .lab.s1{fill:var(--s1)}svg .lab.s2{fill:var(--s2)}svg .lab.s3{fill:var(--s3)}svg .lab.s4{fill:var(--s4)}
 
 /* dashboard */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start;background:var(--acc);color:var(--acc-ink);border-radius:14px;padding:28px}

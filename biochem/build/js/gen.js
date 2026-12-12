@@ -149,6 +149,41 @@ const GEN = {
     return {stem: `A protein has ε₂₈₀ = ${eps.toLocaleString("en-US")} M⁻¹cm⁻¹ (from its Trp and Tyr). A solution in a 1.00-cm cuvette reads A₂₈₀ = ${A}. What is the protein concentration in µM?`, ans, tol: 0.02, unit: "µM", ansText: f2(ans, 1) + " µM",
       hints: ["Beer–Lambert: A = εcℓ, so c = A/(εℓ).", "c comes out in M. Multiply by 10⁶ for µM."], solution: `<p>c = ${A}/(${eps} × 1) = ${sig(A / eps)} M = <b>${f2(ans, 1)} µM</b>.</p>`};
   },
+  dna_len() {
+    const forms = [["B", 0.34, 10], ["A", 0.23, 11], ["Z", 0.38, 12]];
+    const [f, rise, per] = pickOne(forms);
+    if (Math.random() < 0.5) {
+      const n = per * pickOne([5, 8, 12, 20, 30, 45, 60]); const ans = n * rise;
+      return {stem: `A ${n}-bp duplex is entirely in the ${f}-form (rise ${rise} nm per bp, ${per} bp per turn; G&G §11.2). How long is it, in nm? (It has ${n / per} helical turns.)`, ans, tol: 0.01, unit: "nm", ansText: f2(ans, 2) + " nm",
+        hints: ["Length = number of bp × rise per bp.", `${f}-DNA rises ${rise} nm per base pair.`], solution: `<p>${n} × ${rise} nm = <b>${f2(ans, 2)} nm</b>, which is ${n / per} turns of ${per} bp.</p>`};
+    }
+    const L = rnd(20, 400, 1); const n = L / rise; const ans = n / per;
+    return {stem: `A ${L}-nm stretch of ${f}-DNA (rise ${rise} nm per bp, ${per} bp per turn) contains how many helical turns?`, ans, tol: 0.01, unit: "turns", ansText: f2(ans, 1) + " turns",
+      hints: ["First convert length to base pairs: n = length/rise.", "Then divide by bp per turn."], solution: `<p>n = ${L}/${rise} = ${f2(n, 1)} bp; turns = ${f2(n, 1)}/${per} = <b>${f2(ans, 1)}</b>.</p>`};
+  },
+  supercoil() {
+    const per = pickOne([10, 10.5]); const L0 = pickOne([100, 160, 200, 300, 400, 500]); const bp = L0 * per; const s = -pickOne([4, 6, 8, 10, 12, 15, 20, 24]);
+    const L = L0 + s;
+    if (Math.random() < 0.5) {
+      const ans = s / L0;
+      return {stem: `A relaxed circular DNA of ${bp} bp (${per} bp per turn) is acted on by DNA gyrase, which leaves it with linking number L = ${L}. What is the superhelix density σ?`, ans, abs: 0.0006, tol: 0, unit: "", ansText: f2(ans, 3),
+        hints: ["L₀ = bp/(bp per turn).", "σ = ΔL/L₀ = (L − L₀)/L₀."], solution: `<p>L₀ = ${bp}/${per} = ${L0}; ΔL = ${L} − ${L0} = ${s}; σ = ${s}/${L0} = <b>${f2(ans, 3)}</b>. Negative: the DNA is underwound.</p>`};
+    }
+    return {stem: `A relaxed ${bp}-bp circle (${per} bp per turn) gains ${-s} negative supercoils from DNA gyrase. If its twist T is unchanged, what is its writhe W? (Include the sign.)`, ans: s, abs: 0.01, tol: 0, unit: "", ansText: String(s),
+      hints: ["L₀ = T = bp/(bp per turn) for the relaxed circle.", "L = T + W, and gyrase lowered L by the number of negative supercoils."], solution: `<p>T = L₀ = ${L0}; L = ${L0} − ${-s} = ${L}; W = L − T = <b>${s}</b>.</p>`};
+  },
+  tm_gc() {
+    const gc = pickOne([32, 36, 40, 42, 44, 48, 50, 52, 56, 60, 64, 68]); const tm = 69.3 + 0.41 * gc;
+    const kind = pickOne(["tm", "gc", "rho"]);
+    if (kind === "tm") return {stem: `Using Tm = 69.3 + 0.41(% G + C), valid at 0.2 M Na⁺ (G&G Ch 11, problem 12), what is the Tm of a DNA with ${gc}% G + C?`, ans: tm, abs: 0.15, tol: 0, unit: "°C", ansText: f2(tm, 1) + " °C",
+      hints: ["Use the percentage, not the fraction.", `0.41 × ${gc} = ${f2(0.41 * gc, 2)}`], solution: `<p>69.3 + 0.41 × ${gc} = <b>${f2(tm, 1)} °C</b>.</p>`};
+    if (kind === "gc") { const t = +tm.toFixed(1); const ans = (t - 69.3) / 0.41;
+      return {stem: `A DNA melts at ${t} °C in 0.2 M Na⁺. Using Tm = 69.3 + 0.41(% G + C), what is its G + C content (%)?`, ans, abs: 0.4, tol: 0, unit: "%", ansText: f2(ans, 1) + "%",
+        hints: ["Rearrange: % G + C = (Tm − 69.3)/0.41."], solution: `<p>(${t} − 69.3)/0.41 = <b>${f2(ans, 1)}%</b>.</p>`}; }
+    const ans = 1.660 + 0.098 * gc / 100;
+    return {stem: `The buoyant density of DNA in CsCl is ρ = 1.660 + 0.098(GC), where GC is the mole fraction of G + C (G&G Ch 11, problem 13). What is ρ (g/mL) for a DNA with ${gc}% G + C?`, ans, abs: 0.0006, tol: 0, unit: "g/mL", ansText: f2(ans, 3) + " g/mL",
+      hints: ["Convert the percentage to a mole fraction first.", `GC = ${gc / 100}`], solution: `<p>1.660 + 0.098 × ${gc / 100} = <b>${f2(ans, 3)} g/mL</b>.</p>`};
+  },
   pmf() {
     const psi = rnd(0.12, 0.22, 2), dpH = rnd(0.5, 1.4, 1); const chem = 2.303 * Core.R * 310 * dpH, elec = Core.F * psi; const ans = chem + elec;
     return {stem: `Across the inner mitochondrial membrane, Δψ = ${psi} V (positive outside) and the matrix is ${dpH} pH units more basic than the intermembrane space. At 37 °C, what is ΔG for moving 1 mol of H⁺ <b>out</b> of the matrix (kJ/mol)?`, ans, abs: 0.15, tol: 0, unit: "kJ/mol", ansText: f2(ans, 1) + " kJ/mol",

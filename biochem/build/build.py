@@ -225,9 +225,14 @@ for q in QUESTIONS:
         # stable question id) so the correct letter is spread across A-D. fixed=True keeps order
         # for choices that refer to each other ("both A and B") or are naturally ordered.
         idx = list(range(len(q["choices"])))
-        if not q.get("fixed"):
+        # fixed=True is honoured only when a choice refers to the others; otherwise the key
+        # (authored first) would always be option A.
+        refers = any(re.search(r"\b(both|neither|all of (the )?(above|these)|none of (the )?(above|these))\b", plain(c), re.I) for c in q["choices"])
+        if not (q.get("fixed") and refers):
             import random
             random.Random(q["id"]).shuffle(idx)
+        elif q["ans"] == 0:
+            warnings.append(f"{w}: fixed-order question has its key as option A")
         ch = [q["choices"][i] for i in idx]
         wr = [q["wrong"][i] for i in idx]
         base.update(choices=[mdi(c, w) for c in ch], ans=idx.index(q["ans"]), wrong=[mdi(x, w) for x in wr],
