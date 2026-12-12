@@ -35,6 +35,14 @@ Object.assign(ACT, {
 });
 
 /* ---------------- settings & progress ---------------- */
+// The copy set aside when this browser first synced with an account (ui.js initCaps).
+function setAside() { try { const raw = localStorage.getItem(BACKUP_KEY); return raw ? mergeShape(JSON.parse(raw)) : null; } catch (e) { return null; } }
+function setAsidePanel() {
+  const b = setAside(); if (!b) return "";
+  const n = Object.values(b.ans).reduce((a, x) => a + x.length, 0);
+  return `<section class="panel" id="aside"><h3>Progress set aside at first sync</h3><p class="small">When this browser first connected to your account, both held progress. The app kept the copy with more study history and set this one aside (last changed ${b.updated ? fmtTs(b.updated) : "unknown"}: ${n} answers, ${Object.keys(b.cards).length} cards, ${Object.values(b.les).filter(x => x.d).length} lessons studied). Nothing in it has been merged.</p>
+  <div class="row">${btn("Export it", "exportAside", {}, "sm")}${btn("Use it instead…", "useAside", {}, "sm")}${btn("Discard it…", "dropAside", {}, "sm danger")}</div><div id="exp-aside"></div></section>`;
+}
 VIEWS.progress = () => {
   const s = S.settings;
   const size = (() => { try { return (JSON.stringify(S).length / 1024).toFixed(0) + " KB"; } catch (e) { return "?"; } })();
@@ -43,7 +51,7 @@ VIEWS.progress = () => {
   <h1>Progress &amp; settings</h1>
   <section class="panel"><h3>Where your progress is saved</h3><p id="sync2">${esc($("#sync")?.textContent || "")}</p>
   <p class="small muted">${cap.db ? "Opened as your Claude artifact, so progress syncs to your account and follows you to other devices where you open it." : "Progress is saved in this browser. It doesn't sync to other devices, so export a backup now and then."} Saved data: ${size} (${totals.ans} answers, ${totals.cards} cards in rotation, ${totals.les} lessons studied).</p>
-  <div class="row">${btn("Export progress", "exportP", {}, "pri sm")}${btn("Import progress", "importP", {}, "sm")}${btn("Reset all progress…", "resetP", {}, "sm danger")}</div><div id="exp"></div></section>
+  <div class="row">${btn("Export progress", "exportP", {}, "pri sm")}${btn("Import progress", "importP", {}, "sm")}${btn("Reset all progress…", "resetP", {}, "sm danger")}</div><div id="exp"></div></section>${setAsidePanel()}
   <section class="panel"><h3>Study settings</h3><div class="formrow">
     <label>Theme <select data-on="change:setS" data-k="theme">${["auto", "light", "dark"].map(t => `<option ${s.theme === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
     <label>Learning intensity <select data-on="change:setIntensity">${["light", "moderate", "intensive"].map(t => `<option ${s.intensity === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
@@ -69,26 +77,38 @@ Object.assign(ON, {
   setTarget: el => { S.settings.target = el.value; save(); rerender(); },
   feynCheck: el => { const f = S.feyn[el.dataset.lesson] = S.feyn[el.dataset.lesson] || {t: nowT(), text: "", checked: []}; const k = +el.dataset.k; f.checked = (f.checked || []).filter(x => x !== k); if (el.checked) f.checked.push(k); save(); },
 });
+async function exportState(st, base, box) {
+  const json = JSON.stringify(st);
+  const name = `${base}-${Core.todayStr()}.json`;
+  if (cap.downloads) { try { await cap.downloads.save({filename: name, data: json}); toast("Export saved."); return; } catch (e) { /* fall through to copy */ } }
+  const id = box.slice(1) + "-t";
+  $(box).innerHTML = `<p class="small">Copy this text and keep it somewhere safe (a note or a file named ${esc(name)}).</p><textarea rows="5" readonly id="${id}">${esc(json)}</textarea>${btn("Copy", "copyExp", {t: "#" + id}, "sm")}`;
+}
 Object.assign(ACT, {
   toggleDay: el => { const d = +el.dataset.d; const sd = S.settings.studyDays; S.settings.studyDays = sd.includes(d) ? sd.filter(x => x !== d) : sd.concat(d).sort(); if (!S.settings.studyDays.length) S.settings.studyDays = [d]; save(); rerender(); },
   openReport: el => { V.report = S.assess.find(a => a.t === +el.dataset.t); V.reportKey = null; go("report"); },
-  exportP: async () => {
-    const json = JSON.stringify(S);
-    const name = `biochem-progress-${Core.todayStr()}.json`;
-    if (cap.downloads) { try { await cap.downloads.save({filename: name, data: json}); toast("Export saved."); return; } catch (e) { /* fall through to copy */ } }
-    $("#exp").innerHTML = `<p class="small">Copy this text and keep it somewhere safe (a note or a file named ${esc(name)}).</p><textarea rows="5" readonly id="exp-t">${esc(json)}</textarea>${btn("Copy", "copyExp", {}, "sm")}`;
-  },
-  copyExp: async () => { try { await navigator.clipboard.writeText($("#exp-t").value); toast("Copied."); } catch (e) { $("#exp-t").select(); toast("Select all and copy manually."); } },
+  exportP: () => exportState(S, "biochem-progress", "#exp"),
+  exportAside: () => { const b = setAside(); if (b) exportState(b, "biochem-progress-set-aside", "#exp-aside"); },
+  useAside: () => dialog(`<h3>Use the set-aside progress?</h3><p>It replaces your current progress${cap.db ? " here and in your account" : ""}. Your current progress is set aside in its place, so you can switch back.</p>`, () => {
+    const b = setAside(); if (!b) return;
+    try { localStorage.setItem(BACKUP_KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+    S = b; if (cap.db) S.syncUid = cap.uid; save(); applyTheme(); toast("Switched to the set-aside progress."); route();
+  }, "Use it"),
+  dropAside: () => dialog(`<h3>Discard the set-aside progress?</h3><p>This deletes it from this browser. Export it first if you might want it back.</p>`, () => {
+    try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* ignore */ }
+    toast("Set-aside progress discarded."); rerender();
+  }, "Discard", {danger: true}),
+  copyExp: async el => { const t = $(el.dataset.t || "#exp-t"); try { await navigator.clipboard.writeText(t.value); toast("Copied."); } catch (e) { t.select(); toast("Select all and copy manually."); } },
   importP: () => dialog(`<h3>Import progress</h3><p class="small">Choose an exported .json file or paste its text. This <b>replaces</b> the progress in this app.</p><input type="file" accept=".json,application/json" id="imp-f"><textarea id="imp-t" rows="5" placeholder="…or paste exported JSON here"></textarea>`, async () => {
     let txt = $("#imp-t").value.trim();
     const f = $("#imp-f").files[0];
     if (f) txt = await f.text();
-    try { const o = JSON.parse(txt); if (!o || typeof o !== "object" || !o.settings || !("ans" in o)) throw new Error("not a progress file"); S = mergeShape(o); save(); applyTheme(); toast("Progress imported."); route(); }
+    try { const o = JSON.parse(txt); if (!o || typeof o !== "object" || !o.settings || !("ans" in o)) throw new Error("not a progress file"); S = mergeShape(o); if (cap.db) S.syncUid = cap.uid; save(); applyTheme(); toast("Progress imported."); route(); }
     catch (e) { toast("That isn't a valid progress export: " + e.message); }
   }, "Import"),
   resetP: () => dialog(`<h3>Reset all progress?</h3><p>This erases answers, flashcard schedules, assessments, notes and settings${cap.db ? " in this browser and in your account" : ""}. Export first if you might want it back.</p><label>Type RESET to confirm <input type="text" id="rst"></label>`, () => {
     if ($("#rst").value.trim() !== "RESET") { toast("Not reset. Type RESET to confirm."); return; }
-    S = blank(); save(); applyTheme(); toast("Progress reset."); go("home");
+    S = blank(); if (cap.db) S.syncUid = cap.uid; save(); applyTheme(); toast("Progress reset."); go("home");
   }, "Erase everything", {danger: true}),
   saveFeyn: el => { const id = el.dataset.lesson; const f = S.feyn[id] = S.feyn[id] || {checked: []}; f.text = $("#fey").value; f.t = nowT(); save(); toast("Explanation saved."); },
   markLesson: el => { const id = el.dataset.lesson; S.les[id] = S.les[id] || {}; S.les[id].d = nowT(); S.les[id].o = S.les[id].o || nowT(); bump("les"); save(); toast("Marked studied. Its flashcards are now in your review queue."); rerender(); },

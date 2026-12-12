@@ -53,7 +53,9 @@ function compact() {
   return t;
 }
 /* Account sync: three private documents under data/users/<id>/ (main, answers,
-   cards) so no single document grows too large. Last writer wins, by S.updated. */
+   cards) so no single document grows too large. The first time a browser syncs with
+   an account, the copy with more study history wins and the other is set aside
+   (Progress page); after that, the last writer wins, by S.updated. */
 const DOCS = ["main", "ans", "cards"];
 function splitState(t) {
   const {ans, qsr, cards, ...main} = t;
@@ -67,15 +69,22 @@ async function pushRemote() {
     setSync("Saved to your Claude account (syncs across devices)");
   } catch (e) { setSync("Saved in this browser only. Account save failed; use Export as a backup."); }
 }
-async function pullRemote() {
-  const snaps = await Promise.all(DOCS.map(k => cap.db.doc("data/users/" + cap.uid + "/" + k).get()));
-  if (!snaps[0].exists) return null;
+async function pullRemote(db) {
+  const snaps = await Promise.all(DOCS.map(k => db.doc("data/users/" + cap.uid + "/" + k).get()));
+  if (!snaps[0].exists) {
+    // A cached "nothing stored" may be stale: only a server answer proves the account is empty.
+    if (snaps[0].metadata && snaps[0].metadata.fromCache) throw new Error("account copy not confirmed");
+    return null;
+  }
   const main = snaps[0].data();
   const o = JSON.parse(main.json);
   if (snaps[1].exists) Object.assign(o, JSON.parse(snaps[1].data().json));
   if (snaps[2].exists) Object.assign(o, JSON.parse(snaps[2].data().json));
   return {state: o, updated: main.updated || 0};
 }
+// How much study evidence a saved state holds (answers, scheduled cards, lessons opened).
+const evidence = o => Object.keys(o.ans || {}).length + Object.keys(o.cards || {}).length + Object.keys(o.les || {}).length;
+const BACKUP_KEY = KEY + "-before-sync";
 function setSync(t) { const el = $("#sync"); if (el) el.textContent = t; }
 function bump(k, n = 1) { const d = Core.todayStr(); const x = S.daily[d] = S.daily[d] || {}; x[k] = (x[k] || 0) + n; }
 
@@ -87,18 +96,36 @@ async function initCaps() {
   if (sample) $$(".needs-ai").forEach(el => el.hidden = false);
   if (user) { cap.user = user; try { cap.uid = await user.id(); } catch (e) { /* signed out */ } }
   if (db && cap.uid) {
-    cap.db = db;
+    // cap.db stays unset until the account copy has been read, so nothing saved in the
+    // meantime can overwrite it.
     const timer = setTimeout(() => setSync("Saved in this browser (account not reachable yet)"), 10000);
     try {
-      const remote = await pullRemote();
+      const remote = await pullRemote(db);
       clearTimeout(timer);
+      const first = S.syncUid !== cap.uid;  // this browser has never synced with this account
       if (remote) {
-        if (remote.updated > (S.updated || 0)) {
+        // First sync on a device: keep whichever copy holds more study evidence, not whichever was
+        // touched last, so opening the app on a new device can't wipe the account's progress.
+        // Afterwards both copies share a history and the newer one wins.
+        const useRemote = first ? evidence(remote.state) >= evidence(S) : remote.updated > (S.updated || 0);
+        if (useRemote) {
+          if (first && evidence(S) > 0) { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
           S = mergeShape(remote.state);
-          try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
           applyTheme(); route();
-        } else if ((S.updated || 0) > remote.updated) pushRemote();
-      } else if (S.updated) pushRemote();
+        } else if (first && evidence(remote.state) > 0) {
+          try { localStorage.setItem(BACKUP_KEY, JSON.stringify(mergeShape(remote.state))); } catch (e) { /* ignore */ }
+        }
+        S.syncUid = cap.uid;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+        cap.db = db;
+        if (!useRemote) pushRemote();
+      } else {
+        // The server confirmed the account holds nothing yet: upload this browser's copy.
+        S.syncUid = cap.uid;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ }
+        cap.db = db;
+        pushRemote();
+      }
       setSync("Synced with your Claude account");
     } catch (e) { clearTimeout(timer); setSync("Saved in this browser only (account sync unavailable)"); }
   } else setSync("Progress: saved in this browser. Export regularly as a backup.");

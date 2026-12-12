@@ -63,5 +63,5 @@ applyTheme();
 route();
 initCaps();
 
-/* Read-only handle used by the automated browser test (tests/e2e.js). */
-window.__bio = {get S() { return S; }, get V() { return V; }, D, TODAY, startSession, save};
+/* Handle used by the automated browser tests (tests/e2e.js, tests/sync.test.js). */
+window.__bio = {get S() { return S; }, get V() { return V; }, get cap() { return cap; }, D, TODAY, startSession, save};

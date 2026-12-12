@@ -27,6 +27,10 @@ browser. There is no server and no account to create.
 - **Opened as a published Claude artifact while signed in:** progress is also
   saved to your Claude account, so it follows you to other devices where you open
   the artifact. The status line at the bottom of the sidebar says which is in use.
+  The first time a browser connects to your account, if both already hold progress,
+  the app keeps the copy with more study history and sets the other aside; the
+  Progress page lets you export it, switch to it or discard it. After that, the
+  most recent change wins. Nothing is uploaded until the account copy has been read.
 
 The tutor's ten modes (teach, explain why, quiz, Feynman, Socratic, worked example,
 hints, pathway, cumulative review, weakness repair) all work offline from the
@@ -41,7 +45,7 @@ with Playwright (for browser tests).
 ```bash
 python3 build/build.py                      # writes dist/biochem.html, docs/coverage.md
 python3 build/build.py --check              # validate content only
-node --test tests/*.test.js                 # unit + data + course-overlay tests
+node --test tests/*.test.js                 # unit, data, course-overlay and account-sync tests
 node tests/e2e.js                           # functional browser test (16 steps)
 node tests/smoke.js                         # every view renders without errors
 ```
