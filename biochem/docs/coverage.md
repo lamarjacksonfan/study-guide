@@ -21,6 +21,6 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 18 | Glycolysis | 3 | 3,491 | 39 | 13 | 7/23/17/5 | 56 | built |
 | 19 | The Tricarboxylic Acid Cycle | 3 | 3,614 | 45 | 13 | 8/24/21/5 | 46 | built |
 | 20 | Electron Transport and Oxidative Phosphorylation | 3 | 5,583 | 71 | 16 | 18/36/22/11 | 48 | built |
-| 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 22 | Pentose Phosphate Pathway (§22.6 only) | 1 | 1,780 | 25 | 6 | 7/9/11/4 | 20 | built |
 
-**Totals:** 59 lessons · 950 questions (256 held out for chapter assessments) · 724 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 113 rendered structures · 63 figures.
+**Totals:** 60 lessons · 981 questions (262 held out for chapter assessments) · 744 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 115 rendered structures · 65 figures.
