@@ -226,6 +226,8 @@ function newCardsAvailable() {
 }
 function allCards() { return D.cards.concat((S.course.customC || []).map(c => Object.assign({custom: true}, c))); }
 function customQ(id) { return (S.course.customQ || []).find(q => q.id === id); }
+// Exam priority of a lesson: the student's own mark wins; otherwise the default from course materials (content/course.py).
+function prioOf(id) { return S.course.prio[id] || D.coursePrio?.[id]?.p || ""; }
 function allQuestions() { return D.questions.concat((S.course.customQ || []).map(q => Object.assign({custom: true}, q))); }
 function qById(id) { return QBY[id] || customQ(id); }
 function retention(days = 30) {

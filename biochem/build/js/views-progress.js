@@ -127,7 +127,7 @@ VIEWS.semester = () => {
   ${coverageTable()}
   ${lect.length ? `<details class="panel"><summary>${plural(lect.length, "lecture")} logged</summary><ul class="plain">${lect.slice().reverse().map(x => `<li><b>${fmtDate(x.date)}</b> · ${chName(x.ch)} · ${x.ls.map(id => esc(LBY[id]?.title || id)).join(", ")}${x.newT.length ? ` · <span class="tag acc">new: ${x.newT.map(esc).join("; ")}</span>` : ""}${x.notes ? `<br><span class="small muted">${esc(x.notes)}</span>` : ""} <button class="btn xs" data-act="delLecture" data-id="${x.id}">Delete</button></li>`).join("")}</ul></details>` : ""}</section>
   <section class="sect"><h2>Professor priorities</h2><p class="small muted">Mark each lesson after lectures, review sheets or practice exams. These marks change exam-prep sets and show up on lessons. Leave them blank until you have evidence.</p>
-  <div class="tbl"><table class="stack"><thead><tr><th>Lesson</th><th>Priority</th></tr></thead><tbody>${D.lessons.map(l => `<tr><td>${chName(l.ch)} · ${esc(l.title)}</td><td><select data-on="change:setPrio" data-l="${l.id}"><option value="">No evidence yet</option>${[["high", "Emphasized"], ["low", "Covered lightly"], ["skip", "Not covered"], ["new", "Includes new material"]].map(([k, v]) => `<option value="${k}" ${c.prio[l.id] === k ? "selected" : ""}>${v}</option>`).join("")}</select></td></tr>`).join("")}</tbody></table></div></section>
+  <div class="tbl"><table class="stack"><thead><tr><th>Lesson</th><th>Priority</th></tr></thead><tbody>${D.lessons.map(l => `<tr><td>${chName(l.ch)} · ${esc(l.title)}</td><td><select class="prio-sel" data-on="change:setPrio" data-l="${l.id}"><option value="">${D.coursePrio?.[l.id] ? `Course: ${esc(PRIO_NAMES[D.coursePrio[l.id].p])}` : "No evidence yet"}</option>${[["high", "Emphasized"], ["low", "Covered lightly"], ["skip", "Not covered"], ["new", "Includes new material"]].map(([k, v]) => `<option value="${k}" ${c.prio[l.id] === k ? "selected" : ""}>${v}</option>`).join("")}</select>${D.coursePrio?.[l.id] ? `<br><span class="small muted">Course default from ${esc(D.coursePrio[l.id].source)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div></section>
   <section class="sect"><h2>Add your professor's material</h2>
   <div class="cols"><div class="panel"><h3>Add a question</h3>
     <label>Lesson <select id="cq-l">${D.lessons.map(l => `<option value="${l.id}">${chName(l.ch)} · ${esc(l.title)}</option>`).join("")}</select></label>
@@ -159,6 +159,7 @@ function coverageTable() {
     return `<tr><td>${chName(ch)}</td><td>${ls.filter(l => covered.has(l.id)).map(l => "§" + esc(l.sec)).join(", ") || "–"}</td><td>${ls.filter(l => !covered.has(l.id)).map(l => "§" + esc(l.sec)).join(", ") || "–"}</td><td>${nw.map(esc).join("; ") || "–"}</td></tr>`;
   }).join("")}</tbody></table></div>`;
 }
+const PRIO_NAMES = {high: "Emphasized", low: "Covered lightly", skip: "Not covered", new: "Includes new material"};
 Object.assign(ON, {
   setSem: el => { S.settings.semStart = el.value; if (el.value) S.settings.pass = 2; save(); rerender(); },
   setPrio: el => { const l = el.dataset.l; if (el.value) S.course.prio[l] = el.value; else delete S.course.prio[l]; save(); },
@@ -167,10 +168,9 @@ Object.assign(ON, {
 Object.assign(ACT, {
   examPrep: el => {
     const e = D.exams.find(x => x.id === el.dataset.e);
-    const pr = S.course.prio;
-    const pool = D.questions.filter(q => e.chs.includes(q.ch) && pr[q.lesson] !== "skip" && (q.pool === "p" || lastAssess(q.ch)))
+    const pool = D.questions.filter(q => e.chs.includes(q.ch) && prioOf(q.lesson) !== "skip" && (q.pool === "p" || lastAssess(q.ch)))
       .concat((S.course.customQ || []).filter(q => e.chs.includes(q.ch)).map(q => Object.assign({custom: true}, q)));
-    const w = q => (pr[q.lesson] === "high" ? 3 : pr[q.lesson] === "low" ? 0.6 : 1) * (q.custom ? 3 : 1) * (1.6 - (lessonStat(q.lesson).acc ?? 0.6)) * (q.lvl >= 3 ? 1.4 : 1);
+    const w = q => (prioOf(q.lesson) === "high" ? 3 : prioOf(q.lesson) === "low" ? 0.6 : 1) * (q.custom || q.origin === "course" ? 3 : 1) * (1.6 - (lessonStat(q.lesson).acc ?? 0.6)) * (q.lvl >= 3 ? 1.4 : 1);
     startSession(Core.weightedSample(pool, w, 25).map(q => q.id), e.name + " prep", "mixed");
   },
   saveLecture: () => {

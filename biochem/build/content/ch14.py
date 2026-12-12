@@ -934,7 +934,7 @@ mc(L1, 4, "A mutation makes an enzyme bind its substrate 100 times more tightly 
     "Tighter substrate binding deepens the ES well; unless the transition state is bound more tightly too, the barrier from ES gets larger, not smaller.",
     "The ratio depends on both constants; changing KS alone changes it.",
     "No square root is involved: the relation is a simple ratio."],
-   concept="Transition-state stabilization", kind="application", fixed=True,
+   concept="Transition-state stabilization", kind="application",
    hints=["Recall the relation between rate enhancement and the two dissociation constants.", "Which constant appears in the numerator?"])
 mc(L1, 4, "You want a catalytic antibody that speeds up ester hydrolysis. Which compound should you use as the antigen?",
    ["A phosphonate ester, whose tetrahedral phosphorus mimics the tetrahedral transition state",
@@ -946,7 +946,7 @@ mc(L1, 4, "You want a catalytic antibody that speeds up ester hydrolysis. Which 
     "An antibody to the substrate would bind the ground state tightly, deepening the ES well rather than lowering the barrier.",
     "Antibodies to the product would bind product, which could even inhibit the reaction; the product doesn't resemble the transition state.",
     "The transition state of ester hydrolysis is tetrahedral at the carbonyl carbon; a planar analog mimics the substrate's geometry, not the transition state's."],
-   concept="Transition-state analogs and abzymes", kind="application", fixed=True,
+   concept="Transition-state analogs and abzymes", kind="application",
    hints=["Catalysis comes from binding which species most tightly?", "What geometry does the carbonyl carbon have in the transition state of ester hydrolysis?"])
 
 mc(L2, 4, "An enzyme uses an active-site His as a general base to remove a proton from the substrate. Its activity drops sharply as the pH falls below about 6. What is the best explanation?",
@@ -959,7 +959,7 @@ mc(L2, 4, "An enzyme uses an active-site His as a general base to remove a proto
     "Peptide bonds are stable at pH 6; the loss of activity is reversible and tracks the protonation state of a catalytic group.",
     "Lowering the pH adds protons, so His becomes positive (imidazolium), not negative.",
     "pH doesn't change how much substrate you added; it changes the ionization of catalytic groups."],
-   concept="General acid–base catalysis", kind="application", fixed=True,
+   concept="General acid–base catalysis", kind="application",
    hints=["Does a general base need to be protonated or unprotonated to work?", "What is the pKa of a His side chain, and what happens below it?"])
 mc(L2, 4, "Carboxypeptidase contains an active-site Zn²⁺. Which role does G&G give the zinc?",
    ["It lowers the pKa of a bound water, giving a hydroxide-like nucleophile at neutral pH",
@@ -971,5 +971,5 @@ mc(L2, 4, "Carboxypeptidase contains an active-site Zn²⁺. Which role does G&G
     "An acyl-enzyme forms with an enzyme nucleophile such as Ser195 of chymotrypsin; the metal ion doesn't become covalently acylated.",
     "Hydrolysis isn't a redox reaction, and Zn²⁺ doesn't change oxidation state.",
     "Zn²⁺ is catalytic here: it activates the attacking water."],
-   concept="Metal-ion catalysis", kind="application", fixed=True,
+   concept="Metal-ion catalysis", kind="application",
    hints=["How does binding to a metal ion change the acidity of water?", "What does peptide hydrolysis need: a nucleophile, an electron donor or a covalent intermediate?"])

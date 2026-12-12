@@ -2,12 +2,15 @@
 
   python3 build/build.py            -> dist/biochem.html + docs/coverage.md
   python3 build/build.py --check    -> validate only
+  python3 build/build.py --course FILE --out FILE
+                                    -> build with another course-materials file (default
+                                       content/course.py) to another output; docs are not touched
 
 Validation: unique ids, lesson/question cross-references, answer indices,
 molecule names (every structure is parsed by RDKit), figure keys, Markdown
 tokens. The build fails on any error so a broken item never reaches the app.
 """
-import importlib, json, re, sys, html
+import importlib, importlib.util, json, re, sys, html
 from pathlib import Path
 import markdown as mdlib
 from latex2mathml.converter import convert as tex2mml
@@ -19,7 +22,7 @@ sys.path.insert(0, str(HERE / "content"))
 
 from render import svg as mol_svg, formula, charge  # noqa: E402
 import schema  # noqa: E402
-from schema import LESSONS, QUESTIONS, CARDS, FIG  # noqa: E402
+from schema import LESSONS, QUESTIONS, CARDS, FIG, COURSE_NOTES, COURSE_PRIO, NOTE_KINDS, PRIO_LEVELS  # noqa: E402
 import meta  # noqa: E402
 from molecules import M, TEXT_SPECIES  # noqa: E402
 
@@ -30,6 +33,27 @@ for name in CHAPTER_MODULES:
     if (HERE / "content" / f"{name}.py").exists():
         importlib.import_module(name)
         loaded.append(name)
+
+
+def _arg(flag):
+    if flag in sys.argv:
+        i = sys.argv.index(flag)
+        if i + 1 >= len(sys.argv):
+            sys.exit(f"{flag} needs a value")
+        return Path(sys.argv[i + 1]).resolve()
+    return None
+
+
+# Course-specific materials (lecture slides, review sheets) live in one file so they can be
+# added without touching the textbook chapters. See docs/adding-course-materials.md.
+COURSE_FILE = _arg("--course") or (HERE / "content" / "course.py")
+OUT_FILE = _arg("--out")
+if COURSE_FILE.exists():
+    _spec = importlib.util.spec_from_file_location("course_materials", COURSE_FILE)
+    _mod = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+elif "--course" in sys.argv:
+    sys.exit(f"course file not found: {COURSE_FILE}")
 import amino  # noqa: E402
 import pathways  # noqa: E402
 import calc  # noqa: E402
@@ -182,6 +206,31 @@ for q in QUESTIONS:
     if q["lesson"] not in LBY:
         errors.append(f"question {q['id']} -> unknown lesson {q['lesson']}")
 
+course_by = {}
+for i, n in enumerate(COURSE_NOTES):
+    w = f"course note {i + 1} ({n['source'] or 'no source'})"
+    if n["lesson"] not in LBY:
+        errors.append(f"{w}: unknown lesson {n['lesson']}")
+        continue
+    if n["kind"] not in NOTE_KINDS:
+        errors.append(f"{w}: kind must be one of {', '.join(NOTE_KINDS)}")
+        continue
+    if not str(n["source"]).strip():
+        errors.append(f"{w}: every course note needs a source (e.g. 'Lecture 7, slide 12')")
+    if not plain(n["text"]).strip():
+        errors.append(f"{w}: empty note")
+    course_by.setdefault(n["lesson"], []).append(dict(kind=n["kind"], label=NOTE_KINDS[n["kind"]], html=md(n["text"], w), source=n["source"]))
+prio_out = {}
+for lid, pr in COURSE_PRIO.items():
+    if lid not in LBY:
+        errors.append(f"course priority: unknown lesson {lid}")
+    elif pr["p"] not in PRIO_LEVELS:
+        errors.append(f"course priority for {lid}: level must be one of {', '.join(PRIO_LEVELS)}")
+    elif not str(pr["source"]).strip():
+        errors.append(f"course priority for {lid}: needs a source")
+    else:
+        prio_out[lid] = dict(p=pr["p"], source=pr["source"])
+
 lessons_out = []
 for l in LESSONS:
     w = f"lesson {l['id']}"
@@ -208,7 +257,7 @@ for l in LESSONS:
         socratic=[[mdi(a, w), md(b, w)] for a, b in l["socratic"]],
         feynman=[mdi(x, w) for x in l["feynman"]],
         plain=plain(" ".join(t.get("mem", []) + t.get("und", []) + t.get("err", []))),
-        check=l.get("check", []),
+        check=l.get("check", []), course=course_by.get(l["id"], []),
     ))
 
 # ------------------------------------------------------------------ questions
@@ -225,6 +274,8 @@ TAG_RX = {
 
 def infer_tags(q, out):
     tags = {q["kind"]} | set(q.get("tags", []))
+    if q.get("source"):
+        tags.add("course")
     txt = plain(q["stem"]) + " " + " ".join(plain(c) for c in q.get("choices", []))
     drawn = lambda h: "<svg" in h or "class='m" in h
     if drawn(out["stem"]) or any(drawn(c) for c in out.get("choices", [])):
@@ -250,6 +301,8 @@ for q in QUESTIONS:
                 stem=md(q["stem"], w), why=md(q.get("why", ""), w), concept=mdi(q["concept"], w), mistake=mdi(q["mistake"], w),
                 hints=[mdi(h, w) for h in q["hints"]], src=(f"{meta.COURSE['book_short']} §{l['sec']}, pp. {l['pages']}" if l else ""),
                 plain=plain(q["stem"]))
+    if q.get("source"):  # item written from course materials: cite that source instead of the textbook
+        base.update(src=str(q["source"]), origin="course")
     if q["t"] == "mc":
         if not (0 <= q["ans"] < len(q["choices"])):
             errors.append(f"{w}: answer index out of range")
@@ -311,7 +364,10 @@ for c in CARDS:
         front_h, back_h = md(f, w), md(b2, w) + (md(back, w) if back else "")
     else:
         front_h, back_h = md(front, w), md(back, w)
-    c_out.append(dict(id=c["id"], lesson=c["lesson"], ch=LBY[c["lesson"]]["ch"], kind=c["kind"], f=front_h, b=back_h))
+    co = dict(id=c["id"], lesson=c["lesson"], ch=LBY[c["lesson"]]["ch"], kind=c["kind"], f=front_h, b=back_h)
+    if c.get("source"):
+        co.update(src=str(c["source"]), origin="course")
+    c_out.append(co)
 
 # ------------------------------------------------------------------ labs
 amino_out = amino.export(md, mdi, species)
@@ -345,10 +401,12 @@ for name, i in used.items():
     smi = M[name]
     svgs[i] = mol_svg(smi)
     report.append(f"{name:42s} {formula(smi):16s} charge={charge(smi):+d}  {smi}")
-(HERE / "molecule_report.txt").write_text("\n".join(sorted(report)) + "\n")
+if not OUT_FILE:
+    (HERE / "molecule_report.txt").write_text("\n".join(sorted(report)) + "\n")
 
 DATA = dict(
     course=meta.COURSE, chapters=meta.CHAPTERS, modules=meta.MODULES, schedule=meta.SCHEDULE, exams=meta.EXAMS,
+    coursePrio=prio_out,
     lessons=lessons_out, questions=q_out, cards=c_out, amino=amino_out, pathways=pathways_out, calc=calc_out, cofactors=cofactors_out,
     figs=figs_out, links=links, mols=svgs, molnames=[n for n, _ in sorted(used.items(), key=lambda kv: kv[1])],
     built=__import__("datetime").date.today().isoformat(),
@@ -367,6 +425,12 @@ js = "\n".join((HERE / "js" / f).read_text() for f in js_files)
 css = (HERE / "app.css").read_text()
 payload = json.dumps(DATA, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/").replace("<!--", "<\\!--")
 out = tpl.replace("/*CSS*/", css).replace("/*JS*/", "(() => {\n\"use strict\";\n" + js + "\n})();").replace("/*DATA*/", payload)
+if OUT_FILE:
+    OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUT_FILE.write_text(out)
+    print(f"OK  wrote {OUT_FILE}  lessons={len(lessons_out)} questions={len(q_out)} course notes={len(COURSE_NOTES)} "
+          f"course priorities={len(prio_out)} course questions={sum(1 for q in q_out if q.get('origin') == 'course')}")
+    sys.exit(0)
 (ROOT / "dist").mkdir(exist_ok=True)
 (ROOT / "dist" / "biochem.html").write_text(out)
 
@@ -389,6 +453,10 @@ cov = ["# Content coverage (generated by build.py)", "",
        "|---|---|---|---|---|---|---|---|---|"] + rows + ["",
        f"**Totals:** {len(lessons_out)} lessons · {len(q_out)} questions ({sum(1 for q in q_out if q['pool']=='a')} held out for chapter assessments) · {len(c_out)} flashcards · "
        f"{len(amino_out['list'])} amino acids · {len(pathways_out)} pathways · {len(calc_out['formulas'])} formulas with {len(calc_out['gens'])} problem generators · {len(svgs)} rendered structures · {len(figs_out)} figures.", ""]
+ncq = sum(1 for q in q_out if q.get("origin") == "course")
+cov += ["", f"**Course materials** (content/course.py): {len(COURSE_NOTES)} lesson notes, {len(prio_out)} priority marks, "
+        f"{ncq} questions and {sum(1 for c in c_out if c.get('origin') == 'course')} flashcards from your own lectures and review sheets."
+        + ("" if COURSE_NOTES or prio_out or ncq else " None added yet; see docs/adding-course-materials.md.")]
 (ROOT / "docs" / "coverage.md").write_text("\n".join(cov))
 print(f"OK  lessons={len(lessons_out)} questions={len(q_out)} cards={len(c_out)} mols={len(svgs)} figs={len(figs_out)} "
       f"pathways={len(pathways_out)} size={len(out) / 1e6:.2f} MB  (chapters: {', '.join(loaded)})")

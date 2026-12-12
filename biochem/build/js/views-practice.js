@@ -16,7 +16,7 @@ function qbox(q, opts = {}) {
   const st = qstate(key, q);
   if (q.t === "order" && !st.ord) st.ord = Core.shuffle(q.items.map((_, i) => i));
   const rev = st.rev;
-  const head = `<div class="qhead">${tag(chName(q.ch))}${lvTag(q.lvl)}${q.kind !== "concept" ? tag(q.kind) : ""}${q.pool === "a" ? tag("assessment item", "acc") : ""}${q.custom ? tag("your item", "acc") : ""}</div>`;
+  const head = `<div class="qhead">${tag(chName(q.ch))}${lvTag(q.lvl)}${q.kind !== "concept" ? tag(q.kind) : ""}${q.pool === "a" ? tag("assessment item", "acc") : ""}${q.custom ? tag("your item", "acc") : ""}${q.origin === "course" ? tag("course material", "acc") : ""}</div>`;
   const conf = S.settings.confidence && !rev && opts.mode !== "assess-review" ? `<div class="conf" role="group" aria-label="Confidence">${["", "Guessing", "Unsure", "Sure"].map((t, i) => i ? `<button class="chip" aria-pressed="${st.conf === i}" data-act="qconf" data-c="${i}">${t}</button>` : "").join("")}<span class="muted small">How sure are you?</span></div>` : "";
   let body = "";
   const dis = rev || (opts.defer && st.given != null && q.t !== "order" && q.t !== "short") ? "" : "";

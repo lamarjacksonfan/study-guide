@@ -7,7 +7,8 @@ progress is keyed by these IDs).
 
 Text fields use Markdown plus these tokens:
   {m:name} / {M:name}   skeletal structure from molecules.M (small / large)
-  {rxn:A + B -> C + D | enzyme ; cofactor}  reaction line (names not in M render as text)
+  {rxn:A + B -> C + D | enzyme ; cofactor}  reaction line (<-> for reversible). Every species
+                         must be in molecules.M (drawn) or TEXT_SPECIES (text); others fail the build
   {fig:key}              figure from figures registry (FIG)
   \\( ... \\) / \\[ ... \\]  inline / display math (LaTeX -> MathML at build time)
   {{c::answer}}          cloze deletion (cards only)
@@ -15,6 +16,11 @@ Text fields use Markdown plus these tokens:
 import hashlib
 
 LESSONS, QUESTIONS, CARDS, FIG = [], [], [], {}
+# Course-specific material (lecture slides, review sheets, professor notes); see content/course.py.
+COURSE_NOTES, COURSE_PRIO = [], {}
+NOTE_KINDS = {"emphasis": "Emphasized in class", "clarify": "How your course presents it",
+              "not-tested": "Not tested in this course", "new": "Not in the textbook", "exam": "Exam tip"}
+PRIO_LEVELS = ("high", "low", "skip", "new")
 
 
 def _hid(*parts, n=6):
@@ -95,6 +101,23 @@ def card(lesson_id, kind, front, back, **kw):
 def cards(lesson_id, kind, pairs):
     for f, b in pairs:
         card(lesson_id, kind, f, b)
+
+
+def course_note(lesson_id, text, source, kind="emphasis"):
+    """Attach a note taken from your own course materials to a lesson.
+
+    source: where it came from, e.g. "Lecture 7 slides, slide 12" or "Review sheet 2".
+    kind:   emphasis | clarify | not-tested | new | exam (see NOTE_KINDS).
+    The note is shown at the top of the lesson with its source."""
+    COURSE_NOTES.append(dict(lesson=lesson_id, text=text, source=source, kind=kind))
+
+
+def course_priority(lesson_id, level, source):
+    """Default exam priority for a lesson, from evidence in your course materials.
+
+    level: high (emphasized) | low (covered lightly) | skip (not covered) | new (adds material).
+    A mark the student sets in Semester mode overrides this default."""
+    COURSE_PRIO[lesson_id] = dict(p=level, source=source)
 
 
 def fig(key, svg, caption="", src=""):

@@ -40,7 +40,7 @@ function viewChapter(ch) {
   <section class="sect"><h2>Lessons</h2>
   <div class="tbl"><table class="stack"><thead><tr><th>§</th><th>Lesson</th><th>Status</th><th>Questions</th><th></th></tr></thead><tbody>${ls.map(l => {
     const s = lessonStat(l.id);
-    return `<tr><td>${esc(l.sec)}</td><td><a href="#l-${l.id}">${esc(l.title)}</a>${S.course.prio[l.id] ? " " + prioTag(S.course.prio[l.id]) : ""}<br><span class="muted small">~${l.minutes} min · pp. ${esc(l.pages)}</span></td><td>${S.les[l.id]?.d ? "Studied" : S.les[l.id]?.o ? "Opened" : "–"} · ${statusTag(lessonLabel(l.id))}</td><td>${s.att}/${s.n}${s.acc != null ? " · " + pct(s.acc) : ""}</td><td>${link("Open", "l-" + l.id, "btn sm")}</td></tr>`;
+    return `<tr><td>${esc(l.sec)}</td><td><a href="#l-${l.id}">${esc(l.title)}</a>${prioOf(l.id) ? " " + prioTag(prioOf(l.id)) : ""}<br><span class="muted small">~${l.minutes} min · pp. ${esc(l.pages)}</span></td><td>${S.les[l.id]?.d ? "Studied" : S.les[l.id]?.o ? "Opened" : "–"} · ${statusTag(lessonLabel(l.id))}</td><td>${s.att}/${s.n}${s.acc != null ? " · " + pct(s.acc) : ""}</td><td>${link("Open", "l-" + l.id, "btn sm")}</td></tr>`;
   }).join("")}</tbody></table></div></section>
   <p class="muted small">${qs.filter(q => q.pool === "p").length} practice questions and ${qs.filter(q => q.pool === "a").length} held-out assessment questions for this chapter.</p>`;
 }
@@ -61,8 +61,9 @@ function viewLesson(l) {
   return `
   <p class="crumbs"><a href="#learn">Lessons</a> / <a href="#ch-${l.ch}">${chName(l.ch)}</a> / §${esc(l.sec)}</p>
   <header class="lesson-head"><h1>${esc(l.title)}</h1>
-  <p class="lede">${esc(D.course.book_short)} §${esc(l.sec)}, pp. ${esc(l.pages)} · about ${l.minutes} min · ${statusTag(lessonLabel(l.id))} ${S.course.prio[l.id] ? prioTag(S.course.prio[l.id]) : ""}</p>
+  <p class="lede">${esc(D.course.book_short)} §${esc(l.sec)}, pp. ${esc(l.pages)} · about ${l.minutes} min · ${statusTag(lessonLabel(l.id))} ${prioOf(l.id) ? prioTag(prioOf(l.id)) : ""}</p>
   ${l.note ? `<div class="callout warn">${l.note}</div>` : ""}
+  ${l.course.length ? `<div class="callout course"><p class="kicker">From your course materials</p>${l.course.map(n => `<div class="cnote cnote-${n.kind}"><b>${esc(n.label)}.</b> ${n.html}<p class="small muted">Source: ${esc(n.source)}</p></div>`).join("")}</div>` : ""}
   <div class="panel objectives"><b>Learning objectives</b><ul>${l.objectives.map(o => `<li>${o}</li>`).join("")}</ul>
   ${l.prereq.length ? `<p class="small muted">Builds on: ${l.prereq.map(p => `<a href="#l-${p}">${esc(LBY[p].title)}</a>`).join(", ")}</p>` : ""}</div></header>
   <nav class="toc scroll" aria-label="Lesson parts">${[["big", "Big picture"], ["found", "Foundations"], ["detail", "Detail"], ["why", "Why"], ["visual", "Visual"], ["confuse", "Don't confuse"], ["clinical", "Clinical"], ["check", "Check"], ["take", "Takeaways"], ["feynman", "Explain it"]].filter(([k]) => k !== "visual" || l.visual).filter(([k]) => k !== "clinical" || l.clinical).map(([k, t]) => `<a href="#l-${l.id}" data-act="jump" data-to="p-${k}">${t}</a>`).join("")}</nav>

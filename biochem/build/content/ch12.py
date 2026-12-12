@@ -783,7 +783,7 @@ mc(L1, 4, "You clone BamHI fragments of foreign DNA into the BamHI site of pBR32
     "Growth on tetracycline means tetᴿ is intact, so these cells carry vector that closed back up without an insert.",
     "No colony can do this: every plasmid keeps its ampᴿ gene, and cells without a plasmid don't survive the ampicillin plate to be replica-plated.",
     "Ampicillin only shows that a cell took up some plasmid. Vector that closed without an insert also confers ampᴿ."],
-   concept="Screening for recombinants", kind="application", fixed=True,
+   concept="Screening for recombinants", kind="application",
    hints=["Where is the BamHI site, and what happens to a gene when DNA is inserted into its middle?", "Which resistance does every plasmid keep, and which one does an insert destroy?"])
 mc(L1, 4, "You insert a cDNA, cut out with EcoRI, into the single EcoRI site of an expression vector, downstream of its promoter. Among the colonies that carry an insert, about what fraction would you expect to make the protein, and why?",
    ["About half, because the insert's two ends are identical and it ligates in either orientation; only one orientation puts the coding strand in the right direction from the promoter",
@@ -795,7 +795,7 @@ mc(L1, 4, "You insert a cDNA, cut out with EcoRI, into the single EcoRI site of 
     "With one enzyme, both overhangs are identical, so nothing forces a single orientation. That is exactly the problem directional cloning solves.",
     "EcoRI ends ligate readily; G&G's cloning examples use them. The issue is orientation, not ligation.",
     "The two ends aren't independent: once one end is joined, the other end's orientation is fixed. There are only two possible orientations."],
-   concept="Cloning orientation", kind="application", fixed=True,
+   concept="Cloning orientation", kind="application",
    hints=["Are the two overhangs of an EcoRI fragment the same or different?", "How many ways can the insert sit in the vector?"])
 
 num(L2, 4, "PCR is rarely 100% efficient. Starting from one copy of a target, how many copies (in thousands) are present after 20 cycles if each cycle is 85% efficient?", 220.5,
@@ -812,7 +812,7 @@ mc(L2, 4, "One primer pair is used on two templates: human genomic DNA gives a 1
     "Reverse transcriptase copies the mRNA it is given; a consistent 1.3-kbp gap at the same place points to RNA processing, not enzyme error.",
     "Cells of one body carry the same genome; liver cells don't delete parts of genes. The difference arises when the transcript is processed.",
     "A primer dimer is tiny (tens of bp), not 1.9 kbp; and the shorter product, not the longer one, comes from the cDNA."],
-   concept="cDNA vs genomic DNA", kind="application", fixed=True,
+   concept="cDNA vs genomic DNA", kind="application",
    hints=["What is removed from a eukaryotic transcript before it becomes mRNA?", "Which template still contains that material?"])
 
 mc(L3, 4, "A cDNA is cloned behind a vector-encoded His₆ tag to make an N-terminal fusion, but the junction accidentally adds one extra nucleotide. What do you expect?",
@@ -825,7 +825,7 @@ mc(L3, 4, "A cDNA is cloned behind a vector-encoded His₆ tag to make an N-term
     "Adding a whole amino acid needs three extra nucleotides. One nucleotide shifts the frame instead.",
     "In a fusion construct the ribosome starts at the vector's start codon and keeps reading; it doesn't reset the frame at an internal ATG.",
     "The promoter lies upstream and is untouched; the junction affects only the reading frame of the message."],
-   concept="Reading frame in fusion proteins", kind="application", fixed=True,
+   concept="Reading frame in fusion proteins", kind="application",
    hints=["The genetic code is read in triplets from one start codon.", "How many extra nucleotides would add exactly one amino acid?"])
 mc(L3, 4, "In a yeast two-hybrid screen, protein X fused to the DNA-binding domain (DB–X) switches on the reporter even when no TA-fusion partner is present. What does this mean?",
    ["X can activate transcription on its own, so with X as the DB fusion the screen can't detect interactions; X should be tested as the TA fusion instead",
@@ -837,5 +837,5 @@ mc(L3, 4, "In a yeast two-hybrid screen, protein X fused to the DNA-binding doma
     "No partner was present in this control, so the signal can't come from an interaction.",
     "A deleted reporter couldn't be switched on at all; here it is on.",
     "The DB domain does the DNA binding, and the reporter came on, so DB–X evidently reached the promoter."],
-   concept="Yeast two-hybrid", kind="application", fixed=True,
+   concept="Yeast two-hybrid", kind="application",
    hints=["In the two-hybrid system, which half normally brings the transcription-activating function?", "This was a control with no partner. What could turn the reporter on?"])

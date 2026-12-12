@@ -24,3 +24,6 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 1 | 1,780 | 25 | 6 | 7/9/11/4 | 20 | built |
 
 **Totals:** 60 lessons · 993 questions (262 held out for chapter assessments) · 744 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 115 rendered structures · 65 figures.
+
+
+**Course materials** (content/course.py): 0 lesson notes, 0 priority marks, 0 questions and 0 flashcards from your own lectures and review sheets. None added yet; see docs/adding-course-materials.md.

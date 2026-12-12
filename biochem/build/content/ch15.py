@@ -958,5 +958,5 @@ mc(L1, 4, "A hormone raises an enzyme's activity within seconds. The effect is n
     "Gene regulation takes minutes to hours, and it would be blocked by protein-synthesis inhibitors.",
     "Proteolytic activation is irreversible: a cleaved zymogen can't be switched off again by removing the hormone.",
     "Changing isozyme composition requires synthesizing new subunits, which is slow and would be blocked by protein-synthesis inhibitors."],
-   concept="Regulatory mechanisms and time scales", kind="application", fixed=True,
+   concept="Regulatory mechanisms and time scales", kind="application",
    hints=["Which mechanisms need new protein synthesis?", "Which mechanisms are reversible, and how fast is each?"])
