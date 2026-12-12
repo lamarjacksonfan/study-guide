@@ -6,7 +6,7 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 |---|---|---|---|---|---|---|---|---|
 | 1 | Chemistry Is the Logic of Biological Phenomena | 2 | 1,663 | 15 | 6 | 6/7/5/3 | 14 | built |
 | 2 | Water: The Medium of Life | 3 | 2,955 | 31 | 14 | 6/16/14/9 | 31 | built |
-| 4 | Amino Acids and the Peptide Bond | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 4 | Amino Acids and the Peptide Bond | 4 | 3,224 | 36 | 15 | 12/18/12/9 | 34 | built |
 | 5 | Proteins: Primary Structure and Biological Functions | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 6 | Proteins: Secondary, Tertiary, and Quaternary Structure | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 5 lessons · 66 questions (20 held out for chapter assessments) · 45 flashcards · 20 amino acids · 5 pathways · 16 formulas with 17 problem generators · 62 rendered structures · 5 figures.
+**Totals:** 9 lessons · 117 questions (35 held out for chapter assessments) · 79 flashcards · 20 amino acids · 5 pathways · 16 formulas with 17 problem generators · 68 rendered structures · 9 figures.

@@ -197,7 +197,7 @@ APPS = [
                   "It rises, because Phe absorbs more strongly than Trp.",
                   "It doesn't change, because peptide bonds dominate A280.",
                   "It doesn't change, because all aromatic residues absorb equally."],
-         ans=0, why="G&G §4.3: the aromatic side chains of Trp (most strongly) and Tyr give proteins their 280-nm absorbance. Peptide bonds absorb below 230 nm, so losing the only Trp leaves little A280."),
+         ans=0, why="G&G §4.5: the aromatic side chains of Trp (most strongly) and Tyr give proteins their 280-nm absorbance. Peptide bonds absorb below 230 nm, so losing the only Trp leaves little A280."),
     dict(aa="Glu", stem="An enzyme's active site uses a Glu side chain (pKa 4.3 in solution) as a general base. Above which pH would you expect this Glu to be mostly deprotonated and ready to accept a proton?",
          choices=["Above about pH 4.3: when pH > pKa, the carboxylate (–COO⁻) form predominates.",
                   "Only above pH 9.7, the α-amino pKa.",
@@ -213,17 +213,24 @@ APPS = [
 ]
 
 
+def _smi(three, side):
+    if three == "Gly":
+        return "[NH3+]CC(=O)[O-]"
+    if three == "Pro":
+        return "[O-]C(=O)[C@@H]1CCC[NH2+]1"
+    return _A.format(side)
+
+
+# Registered at import time so lesson text can draw them with {m:Glycine (pH 7)} etc.
+for _r in RAW:
+    M[f"{_r[0]} (pH 7)"] = _smi(_r[1], _r[4])
+
+
 def export(md, mdi, species):
     out = []
     for (name, three, one, cls, side, pk1, pk2, pkR, rtype, side_t, hb, special, bio, mn, alt, cls_note) in RAW:
-        if three == "Gly":
-            smi = "[NH3+]CC(=O)[O-]"
-        elif three == "Pro":
-            smi = "[O-]C(=O)[C@@H]1CCC[NH2+]1"
-        else:
-            smi = _A.format(side)
+        smi = _smi(three, side)
         key = f"{name} (pH 7)"
-        M[key] = smi
         html = species(key)
         mi = int(re.search(r"data-m='(\d+)'", html).group(1))
         note, _ = _pinote(pk1, pk2, pkR, rtype, three)

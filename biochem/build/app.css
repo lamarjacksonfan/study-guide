@@ -130,6 +130,8 @@ figure.fig svg{max-width:100%;height:auto;color:var(--ink)}
 figcaption{font-size:14px;color:var(--muted);max-width:68ch;text-align:center}
 figcaption .src{display:block;font-size:12.5px}
 svg.fig{width:100%;max-width:520px;height:auto;color:var(--ink)}
+svg.fig.fischer{width:170px;max-width:46%}svg.fig.haworth{width:260px;max-width:48%}
+figure.fig .row{width:100%}
 svg .ax{stroke:currentColor;stroke-width:1.3;fill:none}
 svg .ax.front{stroke-width:4}
 svg .ax.hl,svg .lab.hl{stroke:var(--acc);fill:var(--acc)}

@@ -9,11 +9,13 @@ Arginine (pH 7)                            C6H15N4O2+       charge=+1  [NH3+][C@
 Asparagine (pH 7)                          C4H8N2O3         charge=+0  [NH3+][C@@H](CC(N)=O)C(=O)[O-]
 Aspartic acid (pH 7)                       C4H6NO4-         charge=-1  [NH3+][C@@H](CC(=O)[O-])C(=O)[O-]
 Cysteine (pH 7)                            C3H7NO2S         charge=+0  [NH3+][C@@H](CS)C(=O)[O-]
+D-alanine                                  C3H7NO2          charge=+0  [NH3+][C@H](C)C(=O)[O-]
 Glutamic acid (pH 7)                       C5H8NO4-         charge=-1  [NH3+][C@@H](CCC(=O)[O-])C(=O)[O-]
 Glutamine (pH 7)                           C5H10N2O3        charge=+0  [NH3+][C@@H](CCC(N)=O)C(=O)[O-]
 Glycine (pH 7)                             C2H5NO2          charge=+0  [NH3+]CC(=O)[O-]
 Histidine (pH 7)                           C6H9N3O2         charge=+0  [NH3+][C@@H](Cc1c[nH]cn1)C(=O)[O-]
 Isoleucine (pH 7)                          C6H13NO2         charge=+0  [NH3+][C@@H]([C@@H](C)CC)C(=O)[O-]
+L-alanine                                  C3H7NO2          charge=+0  [NH3+][C@@H](C)C(=O)[O-]
 Leucine (pH 7)                             C6H13NO2         charge=+0  [NH3+][C@@H](CC(C)C)C(=O)[O-]
 Lysine (pH 7)                              C6H15N2O2+       charge=+1  [NH3+][C@@H](CCCC[NH3+])C(=O)[O-]
 Methionine (pH 7)                          C5H11NO2S        charge=+0  [NH3+][C@@H](CCSC)C(=O)[O-]
@@ -27,9 +29,11 @@ Valine (pH 7)                              C5H11NO2         charge=+0  [NH3+][C@
 acetaldehyde                               C2H4O            charge=+0  CC=O
 acetate                                    C2H3O2-          charge=-1  CC(=O)[O-]
 acetic acid                                C2H4O2           charge=+0  CC(=O)O
+alanylglycine                              C5H10N2O3        charge=+0  [NH3+][C@@H](C)C(=O)NCC(=O)[O-]
 bicarbonate                                CHO3-            charge=-1  OC(=O)[O-]
 carbonic acid                              CH2O3            charge=+0  OC(=O)O
 citrate                                    C6H5O7-3         charge=-3  [O-]C(=O)CC(O)(CC(=O)[O-])C(=O)[O-]
+cystine                                    C6H12N2O4S2      charge=+0  [NH3+][C@@H](CSSC[C@H]([NH3+])C(=O)[O-])C(=O)[O-]
 dihydrogen phosphate                       H2O4P-           charge=-1  OP(=O)(O)[O-]
 dihydroxyacetone phosphate                 C3H5O6P-2        charge=-2  OCC(=O)COP(=O)([O-])[O-]
 erythrose-4-phosphate                      C4H7O7P-2        charge=-2  O=C[C@H](O)[C@H](O)COP(=O)([O-])[O-]
@@ -39,6 +43,8 @@ fructose-6-phosphate                       C6H11O9P-2       charge=-2  OC[C@@]1(
 fumarate                                   C4H2O4-2         charge=-2  [O-]C(=O)/C=C/C(=O)[O-]
 glucose-6-phosphate                        C6H11O9P-2       charge=-2  [O-]P([O-])(=O)OC[C@H]1O[C@H](O)[C@H](O)[C@@H](O)[C@@H]1O
 glyceraldehyde-3-phosphate                 C3H5O6P-2        charge=-2  [O-]P([O-])(=O)OC[C@@H](O)C=O
+glycinate                                  C2H4NO2-         charge=-1  NCC(=O)[O-]
+glycine cation                             C2H6NO2+         charge=+1  [NH3+]CC(=O)O
 hydrogen phosphate                         HO4P-2           charge=-2  OP(=O)([O-])[O-]
 hydronium                                  H3O+             charge=+1  [OH3+]
 imidazole                                  C3H4N2           charge=+0  c1c[nH]cn1
