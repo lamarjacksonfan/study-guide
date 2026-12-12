@@ -399,7 +399,7 @@ mc(L1, 3, "Why do liver and muscle cells store glucose as glycogen rather than a
    "Colligative properties depend on particle number. A 1000-unit glycogen molecule exerts 1/1000 the osmotic pressure of 1000 free glucose molecules (§2.1e).",
    ["", "Not the reason G&G give.", "The polymer isn't more soluble.", "Glucose crosses membranes via transporters."], concept="Osmotic pressure", kind="application")
 num(L1, 3, "Using G&G's value of 22.4 atm for a 1 m solution of an ideal, nonpermeant solute, what osmotic pressure would a 0.30 m solution exert?", 6.72,
-    "Osmotic pressure is proportional to solute concentration: 0.30 × 22.4 atm = 6.72 atm.", unit="atm", tol=0.02, concept="Colligative properties")
+    "Osmotic pressure is proportional to solute concentration: 0.30 × 22.4 atm = 6.72 atm.", unit="atm", tol=0.02, concept="Colligative properties", hints=["Osmotic pressure is proportional to the molal concentration of solute particles.", "Scale the 1 m value: π = 0.30 × 22.4 atm."])
 mc(L1, 2, "Colligative properties of a solution depend on which of the following?",
    ["The number of solute particles per amount of solvent", "The chemical identity of the solute", "The color of the solute", "Whether the solute is polar"], 0,
    "Freezing point depression, boiling point elevation, vapor pressure lowering and osmotic pressure depend only on how many particles are present.",
@@ -434,7 +434,7 @@ num(L2, 2, "What is the pH of a 0.01 M NaOH solution at 25 °C?", 12,
     "[OH⁻] = 10⁻² M, so pOH = 2 and pH = 14 − 2 = 12.", abs_tol=0.02, concept="pH of a strong base",
     hints=["Find pOH first.", "pH + pOH = 14."])
 num(L2, 2, "Blood plasma has pH 7.4. What is [H⁺] in nanomolar (nM)?", 39.8,
-    "[H⁺] = 10⁻⁷·⁴ = 3.98 × 10⁻⁸ M ≈ 40 nM (G&G give 40 nM).", unit="nM", tol=0.03, concept="pH to [H⁺]")
+    "[H⁺] = 10⁻⁷·⁴ = 3.98 × 10⁻⁸ M ≈ 40 nM (G&G give 40 nM).", unit="nM", tol=0.03, concept="pH to [H⁺]", hints=["[H⁺] = 10^(−pH) mol/L.", "Convert: 1 M = 10⁹ nM."])
 mc(L2, 2, "For a weak acid in solution, when is pH = pKa?",
    ["When [HA] = [A⁻]", "When the acid is fully protonated", "When [H⁺] = [OH⁻]", "Only at pH 7"], 0,
    "From HH, pH = pKa + log(1) = pKa when the two forms are equal. That is the titration midpoint.",
@@ -446,7 +446,7 @@ num(L2, 3, "100 mL of 0.1 M NaOH is added to 150 mL of 0.2 M acetic acid (pKa 4.
     "Moles HAc = 0.03; moles OH⁻ = 0.01 → 0.01 mol Ac⁻ and 0.02 mol HAc remain. pH = 4.76 + log(0.01/0.02) = 4.46 (G&G p. 41).", abs_tol=0.02, concept="HH with added base",
     hints=["Each mole of OH⁻ converts one mole of HAc to Ac⁻.", "Both species are in the same volume, so the mole ratio equals the concentration ratio."])
 num(L2, 3, "What is the pH of 0.1 M formic acid (pKa 3.75)?", 2.38,
-    "Ka = 1.78 × 10⁻⁴. x² ≈ 1.78 × 10⁻⁵ → x ≈ 4.2 × 10⁻³ M → pH ≈ 2.37 (the quadratic gives 2.38).", abs_tol=0.02, pool="a", concept="pH of a weak acid")
+    "Ka = 1.78 × 10⁻⁴. x² ≈ 1.78 × 10⁻⁵ → x ≈ 4.2 × 10⁻³ M → pH ≈ 2.37 (the quadratic gives 2.38).", abs_tol=0.02, pool="a", concept="pH of a weak acid", hints=["A weak acid ionizes only slightly, so [H⁺] ≈ √(Ka·C).", "Ka = 10^(−3.75) = 1.78 × 10⁻⁴; then pH = −log[H⁺]."])
 mc(L2, 2, "Why can [H₂O] be left out of Kw?",
    ["Water's concentration (55.5 M) is essentially unchanged by its tiny ionization, so it is folded into the constant.", "Water doesn't take part in its own ionization.", "[H₂O] is zero in pure water.", "Kw is defined only for gases."], 0,
    "Ionization removes only about 10⁻⁷ M of 55.5 M water, so [H₂O] is constant: Kw = 55.5 × Keq.",
@@ -489,7 +489,7 @@ num(L3, 3, "Total cellular phosphate is 20 mM and the pH is 7.4. Using pK₂ = 7
     "Ratio [HPO₄²⁻]/[H₂PO₄⁻] = 10^0.2 = 1.58. [HPO₄²⁻] = 20 × 1.58/2.58 = 12.25 mM (G&G p. 43).", unit="mM", tol=0.02, concept="Phosphate buffer",
     hints=["Find the ratio first with HH.", "Then split 20 mM in that ratio: base = total × r/(1 + r)."])
 num(L3, 3, "Using pK₁ = 3.57 for carbonic acid at 37 °C, what is the ratio [HCO₃⁻]/[H₂CO₃] in plasma at pH 7.4?", 6761,
-    "log ratio = 7.4 − 3.57 = 3.83; 10^3.83 ≈ 6761 (G&G p. 44).", tol=0.03, concept="Bicarbonate buffer")
+    "log ratio = 7.4 − 3.57 = 3.83; 10^3.83 ≈ 6761 (G&G p. 44).", tol=0.03, concept="Bicarbonate buffer", hints=["Henderson–Hasselbalch: pH = pKa + log([A⁻]/[HA]).", "log(ratio) = 7.4 − 3.57; the ratio is 10 raised to that power."])
 mc(L3, 3, "The bicarbonate system's pKa (3.57) is far from blood pH, yet it buffers plasma effectively. Why?",
    ["[H₂CO₃] is kept nearly constant by rapid equilibrium with dissolved CO₂ (carbonic anhydrase), which the lungs and tissues supply or remove.", "Bicarbonate is a strong acid.", "Plasma pH is actually 3.57.", "Phosphate does all the buffering in plasma."], 0,
    "It is an open system: CO₂ + H₂O ⇌ H₂CO₃, catalyzed by carbonic anhydrase, replaces any H₂CO₃ that is used up (§2.3c).",
@@ -516,9 +516,9 @@ mc(L3, 2, "You need a lab buffer for pH 7.5. Which choice is best?",
    "Choose the pKa closest to the target. Only HEPES is within 1 unit.",
    ["", "Nearly 3 units away.", "Nearly 2 units away.", "Almost 4 units away."], pool="a", concept="Choosing a buffer")
 num(L3, 4, "You are making 1 L of 0.025 M HEPES buffer at pH 7.8 (pKa 7.55). What concentration (M) of the basic piperazine form is needed?", 0.016,
-    "Ratio = 10^0.25 = 1.78. Base = 0.025 × 1.78/2.78 = 0.016 M; acid = 0.009 M (G&G p. 45).", unit="M", tol=0.03, pool="a", concept="Buffer preparation")
+    "Ratio = 10^0.25 = 1.78. Base = 0.025 × 1.78/2.78 = 0.016 M; acid = 0.009 M (G&G p. 45).", unit="M", tol=0.03, pool="a", concept="Buffer preparation", hints=["First find the base/acid ratio: log([base]/[acid]) = pH − pKa = 0.25.", "With ratio r, the base fraction is r/(1 + r) of the 0.025 M total."])
 num(L3, 4, "During hyperventilation, plasma [H⁺] falls from 40 nM to 18 nM. What is the new pH?", 7.74,
-    "pH = −log(1.8 × 10⁻⁸) = 7.74.", abs_tol=0.02, pool="a", concept="Respiratory alkalosis")
+    "pH = −log(1.8 × 10⁻⁸) = 7.74.", abs_tol=0.02, pool="a", concept="Respiratory alkalosis", hints=["pH = −log[H⁺], with [H⁺] in mol/L.", "18 nM = 1.8 × 10⁻⁸ M."])
 short(L3, 4, "Explain why a buffer prepared at pH = pKa resists both added acid and added base, and why the same buffer fails 2 pH units away from its pKa.",
       "At pH = pKa, [HA] = [A⁻]. Added H⁺ is absorbed by A⁻ (H⁺ + A⁻ → HA) and added OH⁻ by HA (OH⁻ + HA → A⁻ + H₂O), and both reserves are equally large. Because pH depends on log([A⁻]/[HA]), these conversions shift the ratio only slightly. Two units away, the ratio is 100:1, so one form is only about 1% of the total. There is almost nothing left to absorb one direction of change, and each addition shifts the ratio a lot.",
       ["Equal HA and A⁻ at pKa", "Equations for absorbing H⁺ and OH⁻", "pH depends on the log of the ratio", "At ±2 units one form is ~1%, so capacity is lost"], pool="a", concept="Buffer capacity")

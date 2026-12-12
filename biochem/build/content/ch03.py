@@ -644,7 +644,7 @@ num(L2, 3, "In red cells [ATP] = 1.85 mM, [ADP] = 0.14 mM, [F6P] = 0.014 mM and 
     hints=["Products over reactants: F1,6BP and ADP on top.", "The mM units cancel in this Q (two over two)."])
 num(L2, 2, "In a red cell, PEP hydrolysis has ΔG ≈ −78 kJ/mol and ATP synthesis from ADP + Pᵢ has ΔG ≈ +55 kJ/mol. What is ΔG for the coupled pyruvate kinase reaction PEP + ADP → pyruvate + ATP?",
     -23, "Free-energy changes add: −78 + 55 = −23 kJ/mol, so pyruvate kinase makes ATP (G&G §3.7, Eqs. 3.34–3.36).",
-    unit="kJ/mol", abs_tol=0.5)
+    unit="kJ/mol", abs_tol=0.5, hints=["Free-energy changes of coupled reactions add.", "Add −78 and +55 kJ/mol."])
 num(L2, 4, "A → B has ΔG°′ = +13.8 kJ/mol. Coupled to ATP hydrolysis (ΔG°′ = −30.5 kJ/mol), what is K′eq for A + ATP + H₂O → B + ADP + Pᵢ at 298 K?",
     846, "ΔG°′(coupled) = 13.8 − 30.5 = −16.7 kJ/mol. K′eq = e^(16,700/(8.314 × 298)) = e^6.74 ≈ 850 (G&G's A Deeper Look). Uncoupled, K′eq was only 0.0038.",
     unit="", tol=0.03,

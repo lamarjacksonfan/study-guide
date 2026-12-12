@@ -381,7 +381,7 @@ mc(L1, 3, "Why are pyrimidine nucleosides always in the anti conformation?",
    ["", "Pyrimidines do lack N-9 (they attach through N-1), but that doesn't explain anti. The steric clash of the C-2 O with the sugar does.", "Phosphorylation happens on the sugar's 5′-OH, which is unaffected by syn/anti. The reason is steric: the pyrimidine's C-2 O would clash with the sugar in syn.", "Pyrimidines are planar."], pool="a", concept="Nucleosides")
 fill(L1, 1, "A nucleotide in which one phosphate is esterified to both the 3′- and 5′-OH groups of ribose is a ______ nucleotide.", ["cyclic"], "A single phosphate esterified to both the 3′- and 5′-OH forms a ring: a cyclic nucleotide such as cAMP or cGMP, the classic second messengers (G&G §10.3a).", concept="Cyclic nucleotides")
 num(L1, 3, "Using G&G's pKa of 4.5 for N-3 of cytosine, what fraction of cytosine is protonated at N-3 at pH 7.5? (Enter as a percentage.)", 0.1,
-    "Ratio protonated/unprotonated = 10^(pKa − pH) = 10⁻³, so ≈ 0.1%. N-3 is essentially unprotonated and acts as an H-bond acceptor.", unit="%", abs_tol=0.02, pool="a", concept="Tautomers")
+    "Ratio protonated/unprotonated = 10^(pKa − pH) = 10⁻³, so ≈ 0.1%. N-3 is essentially unprotonated and acts as an H-bond acceptor.", unit="%", abs_tol=0.02, pool="a", concept="Tautomers", hints=["[protonated]/[unprotonated] = 10^(pKa − pH).", "pKa − pH = 4.5 − 7.5 = −3, so the ratio is 10⁻³."])
 tf(L1, 2, "The base of an NTP is directly involved in phosphoryl group transfer reactions.", False,
    "§10.3d: the base and pentose aren't involved; the base is a recognition symbol.", concept="NTPs")
 short(L1, 4, "Explain why ATP, GTP, CTP and UTP have similar energy content yet are used in different pathways.",
@@ -396,7 +396,7 @@ mc(L2, 1, "By convention, nucleic acid sequences are written…",
    ["5′ → 3′", "3′ → 5′", "N → C", "Either way, unlabeled"], 0, "Sequences are written from the 5′ end (free 5′-phosphate) to the 3′ end (free 3′-OH), the direction in which nucleic acids are synthesized (G&G §10.4).",
    ["", "Opposite of convention.", "N → C is the convention for protein sequences. Nucleic acids have 5′ and 3′ ends and are written 5′ → 3′.", "The convention is 5′ → 3′."], concept="Backbone")
 num(L2, 2, "A double-stranded DNA contains 22% guanine. What percentage is adenine?", 28,
-    "G = C = 22%, so G + C = 44%; A + T = 56%; A = 28%.", unit="%", abs_tol=0.2, concept="Chargaff")
+    "G = C = 22%, so G + C = 44%; A + T = 56%; A = 28%.", unit="%", abs_tol=0.2, concept="Chargaff", hints=["Chargaff: G = C and A = T in dsDNA.", "G + C = 44%, so A + T = 56%; split it evenly."])
 mc(L2, 2, "Which ratio is NOT expected to be 1.0 for double-stranded DNA?",
    ["A/G", "A/T", "G/C", "Purines/pyrimidines"], 0, "Table 10.1: A/G varies by species (1.56 in human, 1.05 in E. coli).",
    ["", "A/T = 1.0 by Chargaff's rule, because every A pairs with a T on the other strand.", "G/C = 1.0 by Chargaff's rule, because every G pairs with a C.", "Purines/pyrimidines = 1.0, because each base pair has one purine and one pyrimidine. Only ratios like A/G vary between species."], concept="Chargaff", fixed=True)
@@ -422,7 +422,7 @@ mc(L2, 2, "How do histones bind DNA?",
    ["Their many Arg and Lys residues interact electrostatically with the phosphates", "Covalent bonds to bases", "Hydrophobic insertion between base pairs", "Disulfide bonds to the sugars"], 0, "Histones are rich in Arg and Lys, whose positive side chains pair with the negatively charged phosphate backbone, so about 150 bp of DNA can wrap around each histone octamer (G&G §10.5a).",
    ["", "Histone–DNA binding is noncovalent, so nucleosomes can be remodeled.", "Histones do not intercalate between base pairs; they wrap DNA around their surface.", "DNA sugars have no thiols, so disulfide bonds to them are impossible."], pool="a", concept="Chromosomes")
 num(L2, 2, "The E. coli chromosome has 4.64 × 10⁶ bp. If each base pair adds 0.34 nm along the helix, how long is it in mm?", 1.58,
-    "4.64 × 10⁶ × 0.34 nm = 1.58 × 10⁶ nm = 1.58 mm (G&G: ~1.6 mm). The 0.34-nm rise per bp is given in Ch 11.", unit="mm", tol=0.03, pool="a", concept="DNA size")
+    "4.64 × 10⁶ × 0.34 nm = 1.58 × 10⁶ nm = 1.58 mm (G&G: ~1.6 mm). The 0.34-nm rise per bp is given in Ch 11.", unit="mm", tol=0.03, pool="a", concept="DNA size", hints=["Length = number of bp × 0.34 nm.", "1 mm = 10⁶ nm."])
 tf(L2, 2, "Eukaryotic mRNAs typically encode several different polypeptides.", False,
    "§10.5b: eukaryotic mRNAs encode one polypeptide; prokaryotic mRNAs can encode several.", pool="a", concept="mRNA")
 order(L2, 2, "Order the steps from a eukaryotic gene to its protein, as G&G describes them.",
@@ -449,9 +449,9 @@ mc(L3, 2, "What does it mean that the EcoRI site GAATTC has twofold symmetry?",
    ["The sequence read 5′→3′ is the same on both strands", "It contains two G residues", "It is cut twice on each strand", "It is found twice in every gene"], 0, "GAATTC read 5′→3′ on the top strand is also GAATTC 5′→3′ on the bottom strand: the site is a palindrome with a twofold rotation axis (G&G §10.6e). The homodimeric enzyme uses one subunit per strand.",
    ["", "Counting residues doesn't define symmetry. Twofold (palindromic) symmetry means both strands read the same 5′→3′.", "Each strand is cut once.", "How often a site occurs depends on the DNA sequence; symmetry is a property of the site itself."], concept="Palindromes")
 num(L3, 2, "Assuming random sequence with equal base frequencies, on average how often (in bp) does a given 4-bp recognition site occur?", 256,
-    "4⁴ = 256 bp (§10.6e).", unit="bp", abs_tol=0.5, concept="Fragment size")
+    "4⁴ = 256 bp (§10.6e).", unit="bp", abs_tol=0.5, concept="Fragment size", hints=["Each position matches with probability 1/4.", "The chance of a 4-bp match is (1/4)⁴, so a site occurs about once every 4⁴ bp."])
 num(L3, 3, "On average, how many cuts would a 6-cutter make in a 50-kbp DNA with random sequence?", 12.2,
-    "50,000 / 4096 ≈ 12.2.", unit="cuts", tol=0.03, concept="Fragment size")
+    "50,000 / 4096 ≈ 12.2.", unit="cuts", tol=0.03, concept="Fragment size", hints=["A 6-bp site occurs on average once every 4⁶ = 4096 bp.", "Divide 50,000 bp by 4096."])
 mc(L3, 2, "A nuclease that cuts on the b side of each phosphate yields products with…",
    ["3′-phosphates", "5′-phosphates", "2′,3′-cyclic phosphates", "No phosphates"], 0, "Nucleases are classed by which side of the phosphate they cut. Cleaving the b side (between the phosphate and the 5′-O of the next nucleotide) leaves the phosphate on the 3′-end of the upstream product: 3′-phosphates. a-side cleavage gives 5′-phosphates (G&G §10.6b, Fig. 10.27).",
    ["", "That's a-side cleavage.", "That's alkaline RNA hydrolysis.", "The phosphate stays on one product."], concept="Nucleases")

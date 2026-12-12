@@ -904,7 +904,7 @@ tf(L4, 1, "Myoglobin functions mainly to transport O₂ in the blood, while hemo
 tf(L4, 2, "2,3-BPG and O₂ can bind hemoglobin at the same time at saturating levels of both.", False,
    "False. BPG binds the deoxy (T) central cavity, which is too small in the oxy (R) state; they are mutually exclusive effectors.")
 num(L4, 2, "At an alveolar pO₂ of about 100 torr, the fractional O₂ saturation of normal hemoglobin is approximately what percent? (Use the chapter's values: P₅₀ = 26 torr, n = 2.8.)",
-    98, "Y = 100ⁿ/(100ⁿ + 26ⁿ) with n = 2.8 gives Y ≈ 0.98, i.e. ~98% saturation in the lungs.", unit="%", tol=0.03)
+    98, "Y = 100ⁿ/(100ⁿ + 26ⁿ) with n = 2.8 gives Y ≈ 0.98, i.e. ~98% saturation in the lungs.", unit="%", tol=0.03, hints=["Hill equation: Y = pO₂ⁿ/(pO₂ⁿ + P₅₀ⁿ).", "(100/26) = 3.85; 3.85^2.8 ≈ 43; Y = 43/(43 + 1)."])
 fill(L4, 2, "In the Bohr effect, the major residues taking up protons in deoxy-Hb are the α-chain N-termini and His β____.",
      ["146"], "His β146 (with nearby Asp β94) and the α N-termini account for most of the ~2 protons taken up by deoxy-Hb.")
 order(L4, 3, "Order the events linking O₂ binding to the hemoglobin quaternary change.",

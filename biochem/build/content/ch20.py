@@ -794,9 +794,9 @@ mc(L2, 3, "In the binding-change mechanism, what happens to the three β sites d
 num(L2, 1, "How many ATP are made per full 360° rotation of the γ-subunit?",
     3, "Each of the three β sites goes through L, T and O once per turn, making one ATP each (§20.4e).", unit="ATP", abs_tol=0.01)
 num(L2, 2, "Bovine (and human) ATP synthase has 8 c-subunits. How many protons pass through F₀ per ATP made? (to 0.1)",
-    2.7, "8 protons per turn ÷ 3 ATP per turn = 2.67 ≈ 2.7 H⁺/ATP (§20.4f).", unit="H⁺", abs_tol=0.05)
+    2.7, "8 protons per turn ÷ 3 ATP per turn = 2.67 ≈ 2.7 H⁺/ATP (§20.4f).", unit="H⁺", abs_tol=0.05, hints=["One full turn of the c-ring moves one proton per c-subunit.", "One full turn makes 3 ATP (one per β-subunit)."])
 num(L2, 2, "Spinach chloroplast ATP synthase has 14 c-subunits. How many protons per ATP? (to 0.1)",
-    4.7, "14/3 = 4.67 H⁺ per ATP, more than the 2.7 of vertebrates (§20.4f).", unit="H⁺", abs_tol=0.05)
+    4.7, "14/3 = 4.67 H⁺ per ATP, more than the 2.7 of vertebrates (§20.4f).", unit="H⁺", abs_tol=0.05, hints=["Protons per turn = number of c-subunits; ATP per turn = 3."])
 mc(L2, 3, "What is the role of Arg210 of the a-subunit?",
    ["It orients the c-ring Asp61 groups and, being positively charged, stops protons from jumping straight from the inlet to the outlet half-channel", "It binds ATP", "It carries protons around the ring", "It anchors the γ-subunit"],
    0, "Arg210 sits between the inlet (Asn214) and outlet (Ser206) and promotes transfers to and from Asp61 while blocking a shortcut that would bypass rotation (§20.4e).",
@@ -826,16 +826,16 @@ mc(L2, 2, "Why is ATP, not ADP, exported by the ATP–ADP translocase?",
    0, "Δψ (positive outside) favors moving the more negative ATP out and ADP in, so the potential itself sets the translocase's direction (§20.4j).",
    ["", "ATP is larger (one more phosphate).", "The translocase is driven by Δψ; it doesn't hydrolyze ATP.", "ADP binds the same single site, from the cytosolic side."])
 num(L2, 3, "Using G&G's model, how many protons are used in total per ATP made in the matrix and exported (8 c-subunits plus the translocase)? (to 0.1)",
-    3.7, "8/3 = 2.67 through F₀ + 1 for ATP–ADP exchange = 3.67 ≈ 3.7 H⁺ per ATP (§20.5).", unit="H⁺", abs_tol=0.05)
+    3.7, "8/3 = 2.67 through F₀ + 1 for ATP–ADP exchange = 3.67 ≈ 3.7 H⁺ per ATP (§20.5).", unit="H⁺", abs_tol=0.05, hints=["Through F₀: 8 c-subunits ÷ 3 ATP per turn.", "Add the 1 proton G&G charges for ATP–ADP exchange by the translocase."])
 num(L2, 2, "Calculate the P/O ratio for NADH from 10 H⁺ pumped per 2 e⁻ and 3.7 H⁺ per ATP. (to 0.1)",
-    2.7, "10/3.7 = 2.70 (§20.5).", unit="", abs_tol=0.05)
+    2.7, "10/3.7 = 2.70 (§20.5).", unit="", abs_tol=0.05, hints=["P/O = ATP made per 2 e⁻ = (H⁺ pumped per 2 e⁻) ÷ (H⁺ per ATP)."])
 num(L2, 2, "Calculate the P/O ratio for succinate from 6 H⁺ pumped per 2 e⁻ and 3.7 H⁺ per ATP. (to 0.1)",
-    1.6, "6/3.7 = 1.62 (§20.5).", unit="", abs_tol=0.05)
+    1.6, "6/3.7 = 1.62 (§20.5).", unit="", abs_tol=0.05, hints=["Succinate enters at Complex II, which pumps no protons, so only Complexes III and IV contribute.", "P/O = 6 ÷ 3.7."])
 num(L2, 4, "Yeast ATP synthase has 10 c-subunits. Assuming the same 10 H⁺ per NADH and 1 H⁺ per ATP for export, what would the P/O ratio for NADH be? (to 0.1)",
     2.3, "H⁺ per ATP = 10/3 + 1 = 4.33. P/O = 10/4.33 = 2.3, lower than the 2.7 of mammals because each ATP costs more protons.",
     unit="", abs_tol=0.05, hints=["H⁺/ATP through F₀ = c-subunits ÷ 3.", "Add 1 for export, then divide 10 by the total."], pool="a")
 num(L2, 3, "About what fraction (%) of the respiratory chain's energy is spent on ATP–ADP exchange, if 1 of the ~4 protons per ATP is for transport?",
-    25, "1 of about 4 protons per ATP: roughly one-fourth (§20.4j).", unit="%", abs_tol=2)
+    25, "1 of about 4 protons per ATP: roughly one-fourth (§20.4j).", unit="%", abs_tol=2, hints=["If each ATP costs about 4 protons and 1 of them pays for transport, what fraction is that?"])
 tf(L2, 2, "With an uncoupler present, electron transport stops.", False,
    "Electron transport continues (and speeds up) because the gradient no longer holds it back; only ATP synthesis stops (§20.4i).")
 tf(L2, 2, "In Walker's crystal structure of F₁, the three β sites contained an ATP analog, ADP and nothing, respectively.", True,
@@ -1062,13 +1062,13 @@ num(L3, 2, "Using G&G's P/O ratios, how many ATP are made per glucose when cytos
     unit="ATP", abs_tol=0.05, hints=["Count the NADH: 2 from glycolysis, 2 from PDH, 6 from the TCA cycle.", "Don't forget the 2 GTP and the 2 net ATP of glycolysis."], pool="a")
 num(L3, 2, "How many ATP per glucose when cytosolic NADH uses the glycerophosphate shuttle? (to 0.1)",
     32.0, "Same as 34.2, except the 2 glycolytic NADH give 1.6 each instead of 2.7: 34.2 − 2.2 = 32.0 (Table 20.3).",
-    unit="ATP", abs_tol=0.05)
+    unit="ATP", abs_tol=0.05, hints=["Start from the malate–aspartate total, 34.2 ATP per glucose.", "Each of the 2 glycolytic NADH now gives 1.6 instead of 2.7 ATP."])
 num(L3, 1, "Of the ATP made from one glucose, how many come from substrate-level phosphorylation?",
     4, "2 net from glycolysis and 2 GTP from succinyl-CoA synthetase (§20.6c).", unit="ATP", abs_tol=0.01)
 num(L3, 2, "Calculate the efficiency (%) of glucose oxidation if 34 ATP are made, each worth 50 kJ/mol, and glucose oxidation releases 2937 kJ/mol.",
-    57.9, "34 × 50 = 1700 kJ/mol; 1700/2937 = 0.579 = 58% (§20.6d).", unit="%", abs_tol=0.5)
+    57.9, "34 × 50 = 1700 kJ/mol; 1700/2937 = 0.579 = 58% (§20.6d).", unit="%", abs_tol=0.5, hints=["Energy captured = 34 × 50 kJ/mol.", "Efficiency = captured ÷ 2937 × 100."])
 num(L3, 3, "Repeat the efficiency calculation for 32 ATP per glucose (50 kJ/mol each, 2937 kJ/mol for glucose). (%)",
-    54.5, "32 × 50 = 1600 kJ/mol; 1600/2937 = 54.5%.", unit="%", abs_tol=0.5)
+    54.5, "32 × 50 = 1600 kJ/mol; 1600/2937 = 54.5%.", unit="%", abs_tol=0.5, hints=["Energy captured = 32 × 50 kJ/mol; divide by 2937 kJ/mol."])
 num(L3, 3, "Using G&G's P/O ratios, how many ATP come from the complete oxidation of one acetyl-CoA in the TCA cycle and electron transport? (to 0.1)",
     10.7, "3 NADH × 2.7 + 1 [FADH₂] × 1.6 + 1 GTP = 8.1 + 1.6 + 1 = 10.7.", unit="ATP", abs_tol=0.05,
     hints=["One turn of the cycle: 3 NADH, 1 [FADH₂], 1 GTP."])
@@ -1076,7 +1076,7 @@ num(L3, 4, "Heart muscle takes up lactate from blood and oxidizes it completely.
     16.1, "Lactate → pyruvate makes 1 cytosolic NADH (2.7 by malate–aspartate). PDH: 1 NADH (2.7). TCA: 3 NADH (8.1) + 1 [FADH₂] (1.6) + 1 GTP (1). Total = 2.7 + 2.7 + 8.1 + 1.6 + 1 = 16.1.",
     unit="ATP", abs_tol=0.05, hints=["Lactate dehydrogenase makes 1 NADH in the cytosol.", "Then count PDH and one turn of the TCA cycle."], pool="a")
 num(L3, 4, "Same lactate, but the cytosolic NADH uses the glycerophosphate shuttle. How many ATP? (to 0.1)",
-    15.0, "The cytosolic NADH is worth 1.6 instead of 2.7: 16.1 − 1.1 = 15.0.", unit="ATP", abs_tol=0.05)
+    15.0, "The cytosolic NADH is worth 1.6 instead of 2.7: 16.1 − 1.1 = 15.0.", unit="ATP", abs_tol=0.05, hints=["Lactate → pyruvate makes one cytosolic NADH, worth 2.7 ATP by malate–aspartate.", "By the glycerophosphate shuttle it is worth 1.6, so subtract the difference from 16.1."])
 mc(L3, 3, "Why can bacteria make up to 38 ATP per glucose but eukaryotic cells only 32–34?",
    ["Bacteria have no mitochondria, so they don't pay the cost of exporting ATP across an inner membrane", "Bacteria have bigger c-rings", "Bacteria make more NADH per glucose", "Bacteria don't need to shuttle NADH"],
    0, "G&G: prokaryotic cells need not carry out ATP–ADP exchange, so they have the potential to make as many as 38 ATP (§20.6c).",

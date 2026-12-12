@@ -346,7 +346,7 @@ mc(L1, 2, "Transition-state theory relates the rate enhancement to the dissociat
    ["", "Inverted — this would be ≪ 1.", "The product of the constants has no such meaning.", "A difference of constants is dimensionally wrong."])
 num(L1, 3, "An enzyme accelerates its reaction 10¹⁶-fold and has KS = 1×10⁻⁴ M. Estimate KT (in M).",
     1e-20, "ke/ku ≈ KS/KT → KT ≈ KS/(ke/ku) = 10⁻⁴/10¹⁶ = 10⁻²⁰ M — extraordinarily tight transition-state binding.",
-    unit="M", tol=0.1, pool="a")
+    unit="M", tol=0.1, pool="a", hints=["Transition-state theory: kₑ/kᵤ ≈ KS/KT.", "So KT ≈ KS ÷ (rate enhancement)."])
 mc(L1, 2, "Why can destabilizing the ES complex increase the catalytic rate?",
    ["It raises ES toward EX‡, shrinking the ES→EX‡ energy gap",
     "It lowers the energy of the transition state",

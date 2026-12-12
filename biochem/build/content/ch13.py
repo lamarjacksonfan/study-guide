@@ -310,7 +310,7 @@ mc(L1, 2, "Urease speeds urea hydrolysis from k = 3×10⁻¹⁰ s⁻¹ to 3×10�
    ["", "10⁴ is only the catalyzed rate constant, not the ratio.", "That is the uncatalyzed constant.", "~10²⁶ is the upper limit across all enzymes, not urease's value."])
 num(L1, 2, "A 10-step pathway runs each step at 90% yield. What overall fractional yield results? (Give as a decimal, e.g. 0.35.)",
     0.349, "0.9¹⁰ = 0.349, i.e. ~35%. This is why metabolic steps must run at far higher yields than typical organic reactions.",
-    unit="", tol=0.05, pool="a")
+    unit="", tol=0.05, pool="a", hints=["Yields multiply step by step.", "Overall yield = 0.9¹⁰."])
 mc(L1, 2, "The enzyme glucokinase is classified E.C. 2.7.1.2. The leading '2' tells you it is a",
    ["transferase", "hydrolase", "oxidoreductase", "ligase"],
    0, "Class 2 is the transferases; glucokinase transfers a phosphoryl group from ATP to glucose.",
@@ -343,7 +343,7 @@ mc(L1, 3, "For the elementary reaction A + B → P + Q, the rate law and its ove
 tf(L1, 2, "Detailed kinetic data can prove that a proposed reaction mechanism is the correct one.", False,
    "False — G&G's first principle of kinetics: experiments can only rule out mechanisms that don't fit the data; they cannot prove one is correct.")
 num(L1, 2, "A reaction's rate doubles for every 10 °C rise (Q₁₀ = 2). By what factor does the rate increase when the temperature rises 30 °C?",
-    8, "Three 10-degree steps: 2³ = 8-fold.", unit="× faster", tol=0.01, abs_tol=0.1)
+    8, "Three 10-degree steps: 2³ = 8-fold.", unit="× faster", tol=0.01, abs_tol=0.1, hints=["30 °C is three 10-degree steps.", "Each step doubles the rate: 2 × 2 × 2."])
 fill(L1, 2, "A coenzyme that is bound to its enzyme tightly or covalently, so it stays attached through the catalytic cycle, is called a ____ group.",
      ["prosthetic"], "A tightly/covalently bound coenzyme is a prosthetic group; the active protein-plus-prosthetic-group is the holoenzyme.")
 short(L1, 3, "Explain why an enzyme can accelerate a reaction by 10¹⁴-fold yet leave the equilibrium constant unchanged.",
@@ -485,15 +485,15 @@ On the hyperbola you estimate Vmax as an asymptote; on the double-reciprocal lin
 )
 
 num(L2, 2, "An enzyme has Vmax = 100 µmol·min⁻¹ and Km = 2 mM. What is v₀ at [S] = 6 mM?",
-    75, "v = Vmax[S]/(Km+[S]) = 100·6/(2+6) = 600/8 = 75 µmol·min⁻¹.", unit="µmol·min⁻¹", tol=0.02, pool="a")
+    75, "v = Vmax[S]/(Km+[S]) = 100·6/(2+6) = 600/8 = 75 µmol·min⁻¹.", unit="µmol·min⁻¹", tol=0.02, pool="a", hints=["v₀ = Vmax[S]/(Km + [S]).", "Plug in: 100 × 6/(2 + 6)."])
 num(L2, 2, "For an enzyme with Vmax = 100 µmol·min⁻¹ and Km = 2 mM, what [S] gives v₀ = 80 µmol·min⁻¹?",
-    8, "Rearrange: [S] = Km·v/(Vmax−v) = 2·80/(100−80) = 160/20 = 8 mM.", unit="mM", tol=0.03)
+    8, "Rearrange: [S] = Km·v/(Vmax−v) = 2·80/(100−80) = 160/20 = 8 mM.", unit="mM", tol=0.03, hints=["Rearrange the Michaelis–Menten equation for [S]: [S] = Km·v/(Vmax − v).", "Use Km = 2 mM, v = 80, Vmax = 100."])
 num(L2, 1, "At what [S], relative to Km, does an enzyme run at exactly half of Vmax?",
     1, "By definition v = ½Vmax when [S] = Km, so the ratio [S]/Km = 1.", unit="× Km", tol=0.01, abs_tol=0.05, pool="a")
 num(L2, 2, "Vmax = 48 µmol·L⁻¹·s⁻¹ is measured with [E_T] = 1.6 µmol·L⁻¹. What is kcat?",
-    30, "kcat = Vmax/[E_T] = 48/1.6 = 30 s⁻¹.", unit="s⁻¹", tol=0.02, pool="a")
+    30, "kcat = Vmax/[E_T] = 48/1.6 = 30 s⁻¹.", unit="s⁻¹", tol=0.02, pool="a", hints=["kcat = Vmax/[E_T].", "Keep the units: µmol·L⁻¹·s⁻¹ ÷ µmol·L⁻¹ leaves s⁻¹."])
 num(L2, 3, "An enzyme has kcat = 3×10⁴ s⁻¹ and Km = 5×10⁻⁴ M. What is its catalytic efficiency kcat/Km?",
-    6e7, "kcat/Km = (3×10⁴)/(5×10⁻⁴) = 6×10⁷ M⁻¹ s⁻¹ — approaching, but below, the diffusion limit.", unit="M⁻¹ s⁻¹", tol=0.03)
+    6e7, "kcat/Km = (3×10⁴)/(5×10⁻⁴) = 6×10⁷ M⁻¹ s⁻¹ — approaching, but below, the diffusion limit.", unit="M⁻¹ s⁻¹", tol=0.03, hints=["Catalytic efficiency = kcat/Km.", "Divide the powers of ten carefully: 10⁴/10⁻⁴ = 10⁸."])
 mc(L2, 1, "Km is best described as",
    ["the substrate concentration that gives half-maximal velocity",
     "the maximum velocity of the enzyme",
@@ -720,9 +720,9 @@ mc(L3, 3, "Penicillin is described as a 'suicide substrate' because it",
    0, "Its β-lactam is activated in the active site of glycopeptide transpeptidase and acylates the catalytic serine — mechanism-based, irreversible inactivation.",
    ["", "It is irreversible (covalent), not simply reversible/competitive.", "It targets a wall-building transpeptidase, not the ribosome.", "It acts by covalent acylation, not metal chelation."])
 num(L3, 2, "An enzyme has Km = 2 mM. In the presence of a competitive inhibitor at [I] = 2·KI, what is the apparent Km?",
-    6, "Apparent Km = Km(1 + [I]/KI) = 2(1 + 2) = 6 mM. Vmax is unchanged.", unit="mM", tol=0.02, pool="a")
+    6, "Apparent Km = Km(1 + [I]/KI) = 2(1 + 2) = 6 mM. Vmax is unchanged.", unit="mM", tol=0.02, pool="a", hints=["A competitive inhibitor raises the apparent Km by the factor (1 + [I]/KI).", "Here 1 + [I]/KI = 1 + 2."])
 num(L3, 2, "A pure noncompetitive inhibitor is present at [I] = KI. By what factor is the apparent Vmax reduced relative to the uninhibited enzyme? (Give the divisor.)",
-    2, "Apparent Vmax = Vmax/(1 + [I]/KI) = Vmax/(1+1) = Vmax/2, so it is reduced by a factor of 2.", unit="×", tol=0.01, abs_tol=0.05)
+    2, "Apparent Vmax = Vmax/(1 + [I]/KI) = Vmax/(1+1) = Vmax/2, so it is reduced by a factor of 2.", unit="×", tol=0.01, abs_tol=0.05, hints=["A pure noncompetitive inhibitor divides Vmax by (1 + [I]/KI) and leaves Km unchanged.", "With [I] = KI, the factor is 1 + 1."])
 tf(L3, 2, "High substrate concentration can restore Vmax in the presence of a competitive inhibitor.", True,
    "True. Because S and a competitive inhibitor compete for the same site, flooding with S displaces the inhibitor and the original Vmax is reached (at a higher apparent Km).",
    pool="a")
@@ -1097,7 +1097,7 @@ mc(L1, 4, "An enzyme catalyzes a reaction whose ΔG is strongly positive (unfavo
    ["", "Spontaneity is set by ΔG, which the enzyme can't change.", "A catalyst never changes the sign of ΔG.", "Keq depends on ΔG, which is unchanged."])
 num(L2, 4, "An enzyme gives v₀ = 50 µmol·min⁻¹ at [S] = 1 mM and v₀ = 75 µmol·min⁻¹ at [S] = 3 mM. Solving the two Michaelis–Menten equations, what is Vmax?",
     100, "From 50 = Vmax·1/(Km+1) and 75 = Vmax·3/(Km+3): the first gives Vmax = 50(Km+1), the second Vmax = 25(Km+3). Setting equal → Km = 1 mM, so Vmax = 50(1+1) = 100 µmol·min⁻¹.",
-    unit="µmol·min⁻¹", tol=0.03)
+    unit="µmol·min⁻¹", tol=0.03, hints=["Write each point as v = Vmax[S]/(Km + [S]) and solve each for Vmax.", "50(Km + 1) = Vmax and 75(Km + 3)/3 = 25(Km + 3) = Vmax; set them equal to find Km first."])
 mc(L3, 4, "You add an inhibitor and find apparent Vmax falls from 100 to 50 µmol·min⁻¹ while apparent Km stays at 2 mM. On a Lineweaver–Burk plot the inhibited and uninhibited lines will",
    ["intersect on the x-axis (shared −1/Km), with the inhibited line steeper",
     "intersect on the y-axis (shared 1/Vmax)",

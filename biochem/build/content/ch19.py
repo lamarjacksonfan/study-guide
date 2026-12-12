@@ -321,7 +321,7 @@ mc(L1, 2, "Why doesn't the cell simply cleave acetate's C–C bond directly?",
    0, "So the cycle first condenses acetate with oxaloacetate and then performs β-cleavages on the larger molecule (§19.1).",
    ["", "The problem is chemical mechanism, not bond strength.", "Acetyl-CoA is made inside mitochondria.", "O₂ is consumed by the electron-transport chain, never produced by C–C cleavage."])
 num(L1, 2, "How many electrons are removed when one glucose is completely oxidized to 6 CO₂?",
-    24, "Glycolysis 4 + PDH (×2) 4 + TCA (×2) 16 = 24 (chapter introduction, §19.5).", unit="e⁻", abs_tol=0.01, kind="calc")
+    24, "Glycolysis 4 + PDH (×2) 4 + TCA (×2) 16 = 24 (chapter introduction, §19.5).", unit="e⁻", abs_tol=0.01, kind="calc", hints=["Each NADH or FADH₂ carries 2 e⁻.", "Per glucose: 2 NADH (glycolysis) + 2 NADH (PDH) + 2 × (3 NADH + 1 FADH₂) (TCA)."])
 num(L1, 2, "How many electrons does the TCA cycle remove from one acetyl group?",
     8, "3 NADH (6 e⁻) + 1 [FADH₂] (2 e⁻) = 8 electrons. The acetyl carbons go from an average oxidation number of 0 to +4 in CO₂ (2 carbons × 4 = 8).",
     unit="e⁻", abs_tol=0.01, hints=["Count 2 electrons per reduced carrier."])
@@ -592,7 +592,7 @@ num(L2, 4, "Malate is 0.22 mM and NAD⁺/NADH = 20 in a mitochondrion at 20 °C.
     unit="molecules", tol=0.08, hints=["K′eq = [OAA][NADH]/([malate][NAD⁺]).", "Convert µm³ to liters: 1 µm³ = 10⁻¹⁵ L."], kind="calc")
 num(L2, 2, "Add the eight ΔG°′ values of Table 19.1. What is ΔG°′ (kJ/mol) for one turn of the cycle?",
     -40.1, "−31.4 + 6.7 − 8.4 − 30 − 3.3 + 0.4 − 3.8 + 29.7 = −40.1 ≈ −40 kJ/mol (§19.5).",
-    unit="kJ/mol", abs_tol=0.3, kind="graph")
+    unit="kJ/mol", abs_tol=0.3, kind="graph", hints=["Keep each sign: the three irreversible steps are large and negative, and malate dehydrogenase is +29.7.", "Running sum: −31.4 + 6.7 − 8.4 − 30 − 3.3 + 0.4 − 3.8 + 29.7."])
 mc(L2, 3, "Malate dehydrogenase has ΔG°′ = +29.7 kJ/mol. How does the cycle get past this step?",
    ["Citrate synthase removes oxaloacetate so fast that [OAA] stays extremely low, bringing ΔG close to zero",
     "Malate dehydrogenase is coupled to ATP hydrolysis", "The step runs only in reverse in mitochondria",
@@ -863,7 +863,7 @@ mc(L3, 3, "Why must glyoxysomes cooperate with mitochondria?",
    ["", "Isocitrate lyase is the defining glyoxysome enzyme.", "Fatty acid oxidation supplies acetyl-CoA.", "They are membrane-bound organelles."])
 num(L3, 3, "Per turn of the glyoxylate cycle, how many acetyl-CoA are consumed to make one net four-carbon molecule?",
     2, "One acetyl-CoA enters at citrate synthase and a second at malate synthase; the net product is one succinate (§19.9, Fig. 19.22).",
-    unit="acetyl-CoA", abs_tol=0.01)
+    unit="acetyl-CoA", abs_tol=0.01, hints=["Two enzymes in the glyoxylate cycle consume acetyl-CoA. Which are they?", "Citrate synthase uses one and malate synthase uses a second."])
 mc(L3, 3, "Succinate accumulates in inflamed macrophages. Which effect does G&G describe?",
    ["It inhibits prolyl hydroxylases, stabilizing HIF-1α and promoting pro-inflammatory gene expression",
     "It activates SIRT3 to deacetylate TCA enzymes", "It is converted to itaconate, which promotes inflammation",

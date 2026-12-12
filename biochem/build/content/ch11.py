@@ -766,13 +766,13 @@ fill(L2, 1, "The mean rotation (helical twist) between successive base pairs in 
 fill(L2, 2, "Heritable, reversible changes in gene expression that don't change the nucleotide sequence (such as DNA methylation and histone modification) are the subject of ______.", ["epigenetics"],
      "Epigenetics (CpG methylation box, §11.2).", concept="Epigenetics")
 num(L2, 2, "A B-DNA segment has 150 bp. Using 0.34 nm per base pair, how long is it (nm)? If the same segment converts to the A-form (0.23 nm per bp), how long does it become?  Enter the A-form length.", 34.5,
-    "B-form: 150 × 0.34 = 51 nm. A-form: 150 × 0.23 = **34.5 nm**, shorter and broader (Table 11.2).", unit="nm", tol=0.01, pool="a", concept="Helix geometry")
+    "B-form: 150 × 0.34 = 51 nm. A-form: 150 × 0.23 = **34.5 nm**, shorter and broader (Table 11.2).", unit="nm", tol=0.01, pool="a", concept="Helix geometry", hints=["Length = number of bp × rise per bp.", "Use the A-form rise, 0.23 nm per bp."])
 num(L2, 2, "How many complete helical turns are in a 105-bp B-DNA segment that has 10.5 bp per turn?", 10,
-    "105 / 10.5 = 10 turns.", unit="turns", tol=0.001, concept="Helix geometry")
+    "105 / 10.5 = 10 turns.", unit="turns", tol=0.001, concept="Helix geometry", hints=["Turns = bp ÷ bp per turn."])
 num(L2, 3, "A novel double helix has a rise of 0.33 nm per base pair and a pitch of 3.63 nm. What is the mean rotation per base pair (degrees)?", 32.7,
-    "bp per turn = 3.63/0.33 = 11; rotation per bp = 360°/11 = **32.7°** (cf. problem 4).", unit="°", tol=0.01, concept="Helix geometry")
+    "bp per turn = 3.63/0.33 = 11; rotation per bp = 360°/11 = **32.7°** (cf. problem 4).", unit="°", tol=0.01, concept="Helix geometry", hints=["bp per turn = pitch ÷ rise.", "Rotation per bp = 360° ÷ (bp per turn)."])
 num(L2, 2, "How long (nm) is a 24-bp stretch of Z-DNA (0.38 nm per bp)?", 9.12,
-    "24 × 0.38 = **9.12 nm** (2 turns of 12 bp). The same 24 bp as B-DNA would be 24 × 0.34 = 8.16 nm.", unit="nm", tol=0.01, concept="Helix geometry")
+    "24 × 0.38 = **9.12 nm** (2 turns of 12 bp). The same 24 bp as B-DNA would be 24 × 0.34 = 8.16 nm.", unit="nm", tol=0.01, concept="Helix geometry", hints=["Length = number of bp × 0.38 nm."])
 order(L2, 2, "Order the three DNA forms from shortest (smallest rise per bp) to longest.",
       ["A-DNA (0.23 nm)", "B-DNA (0.33–0.34 nm)", "Z-DNA (0.38 nm)"], "Table 11.2: rise 2.3 Å, 3.32 Å, 3.8 Å.", kind="concept", concept="A/B/Z DNA")
 short(L2, 3, "Explain why hydrogen bonds between base pairs contribute little net stability to the double helix, and what does stabilize it.",
@@ -861,19 +861,19 @@ fill(L3, 2, "The relationship among linking number, twist and writhe is L = ____
 fill(L3, 2, "SMC2/SMC4 heterodimers are part of ______, which compacts mitotic chromosomes; SMC1/SMC3 are part of cohesin.", ["condensin"],
      "Condensin extrudes DNA loops using ATP during mitosis (§11.5c).", concept="Chromatin")
 num(L3, 2, "Using Tm = 69.3 + 0.41(% G + C), valid at 0.2 M Na⁺, what is the Tm (°C) of mouse DNA with 44% G + C?", 87.3,
-    "69.3 + 0.41 × 44 = 69.3 + 18.04 = **87.3 °C**. Rat DNA (40%) gives 85.7 °C (problem 12).", unit="°C", tol=0, abs_tol=0.1, pool="a", concept="DNA melting")
+    "69.3 + 0.41 × 44 = 69.3 + 18.04 = **87.3 °C**. Rat DNA (40%) gives 85.7 °C (problem 12).", unit="°C", tol=0, abs_tol=0.1, pool="a", concept="DNA melting", hints=["Plug % G + C = 44 into Tm = 69.3 + 0.41(% G + C)."])
 num(L3, 3, "A DNA melts at 91.0 °C in 0.2 M Na⁺. Using Tm = 69.3 + 0.41(% G + C), what is its G + C content (%)?", 52.9,
-    "% G + C = (91.0 − 69.3)/0.41 = 21.7/0.41 = **52.9%**.", unit="%", tol=0, abs_tol=0.2, concept="DNA melting")
+    "% G + C = (91.0 − 69.3)/0.41 = 21.7/0.41 = **52.9%**.", unit="%", tol=0, abs_tol=0.2, concept="DNA melting", hints=["Rearrange: % G + C = (Tm − 69.3)/0.41."])
 num(L3, 2, "Using ρ = 1.660 + 0.098(GC), where GC is the mole fraction of G + C, what is the buoyant density (g/mL) of a DNA with 42% G + C?", 1.701,
-    "1.660 + 0.098 × 0.42 = 1.660 + 0.041 = **1.701 g/mL** (problem 13).", unit="g/mL", tol=0, abs_tol=0.001, concept="Density gradients")
+    "1.660 + 0.098 × 0.42 = 1.660 + 0.041 = **1.701 g/mL** (problem 13).", unit="g/mL", tol=0, abs_tol=0.001, concept="Density gradients", hints=["GC here is a mole fraction, so 42% becomes 0.42.", "ρ = 1.660 + 0.098 × 0.42."])
 num(L3, 2, "A relaxed circular DNA of 1600 bp (10 bp per turn) receives 12 negative supercoils from DNA gyrase. What is the superhelix density σ?", -0.075,
-    "L₀ = 1600/10 = 160. ΔL = −12, so L = 148. σ = ΔL/L₀ = −12/160 = **−0.075** (problem 7 and answer).", unit="", tol=0, abs_tol=0.001, pool="a", concept="Supercoiling")
+    "L₀ = 1600/10 = 160. ΔL = −12, so L = 148. σ = ΔL/L₀ = −12/160 = **−0.075** (problem 7 and answer).", unit="", tol=0, abs_tol=0.001, pool="a", concept="Supercoiling", hints=["The relaxed linking number L₀ = bp ÷ bp per turn.", "σ = ΔL/L₀, and negative supercoils make ΔL negative."])
 num(L3, 3, "A 4200-bp plasmid (10.5 bp per turn in its relaxed state) is isolated with σ = −0.06. What is its linking number L?", 376,
-    "L₀ = 4200/10.5 = 400. ΔL = σL₀ = −0.06 × 400 = −24. L = 400 − 24 = **376**.", unit="", tol=0, abs_tol=0.5, concept="Supercoiling")
+    "L₀ = 4200/10.5 = 400. ΔL = σL₀ = −0.06 × 400 = −24. L = 400 − 24 = **376**.", unit="", tol=0, abs_tol=0.5, concept="Supercoiling", hints=["L₀ = 4200/10.5.", "ΔL = σ × L₀; then L = L₀ + ΔL."])
 num(L3, 2, "Assume one nucleosome per 200 bp and 6 × 10⁹ bp in a diploid human cell. How many nucleosomes are there? (Enter in units of 10⁷.)", 3,
-    "6 × 10⁹ / 200 = 3 × 10⁷ nucleosomes (problem 9 and answer).", unit="× 10⁷", tol=0.01, concept="Nucleosomes")
+    "6 × 10⁹ / 200 = 3 × 10⁷ nucleosomes (problem 9 and answer).", unit="× 10⁷", tol=0.01, concept="Nucleosomes", hints=["Nucleosomes = total bp ÷ bp per nucleosome.", "Express the result in units of 10⁷."])
 num(L3, 2, "How long (in meters) is 6 × 10⁹ bp of B-DNA at 0.34 nm per bp?", 2.04,
-    "6 × 10⁹ × 0.34 nm = 2.04 × 10⁹ nm = **2.04 m**: 'more than 2 meters' in a ~10-µm nucleus (§11.5, problem 9).", unit="m", tol=0.01, concept="Chromatin")
+    "6 × 10⁹ × 0.34 nm = 2.04 × 10⁹ nm = **2.04 m**: 'more than 2 meters' in a ~10-µm nucleus (§11.5, problem 9).", unit="m", tol=0.01, concept="Chromatin", hints=["Length = bp × 0.34 nm.", "1 m = 10⁹ nm."])
 order(L3, 2, "Order these steps of DNA renaturation after cooling a denatured sample.",
       ["Complementary strands collide by diffusion", "A short stretch pairs in register (nucleation, slow)", "The rest of the duplex zippers up rapidly"],
       "Nucleation is the slow, second-order, concentration-dependent step; zippering is fast (Fig. 11.22).", kind="concept", concept="Renaturation")
@@ -964,7 +964,7 @@ fill(L4, 1, "The 3′ end of every tRNA has the invariant sequence ______.", ["C
 fill(L4, 2, "Bacterial ribosomes contain ______ rRNA in the small subunit and 23S plus 5S rRNA in the large subunit.", ["16S", "16 S"],
      "16S (small); 23S + 5S (large) (§11.7c).", concept="rRNA")
 num(L4, 3, "Each coupling in a phosphoramidite synthesis is 99% efficient. What percentage of chains are full length for a 50-mer (49 couplings)?", 61.1,
-    "0.99⁴⁹ = e^(49 ln 0.99) = 0.611 → **61%**. Yield compounds over every step, which is why step efficiency and capping matter.", unit="%", tol=0.01, concept="Phosphoramidite synthesis")
+    "0.99⁴⁹ = e^(49 ln 0.99) = 0.611 → **61%**. Yield compounds over every step, which is why step efficiency and capping matter.", unit="%", tol=0.01, concept="Phosphoramidite synthesis", hints=["A chain is full length only if all 49 couplings succeed.", "Fraction = 0.99⁴⁹; use ln: 49 × ln 0.99 = 49 × (−0.01005)."])
 num(L4, 1, "A tRNA anticodon loop has seven unpaired bases. How many of them form the anticodon?", 3,
     "Three: the anticodon pairs with a three-base codon in mRNA (§11.7a).", unit="bases", tol=0, abs_tol=0.01, concept="tRNA")
 order(L4, 2, "Put the steps of one phosphoramidite cycle in order.",

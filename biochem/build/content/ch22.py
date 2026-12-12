@@ -394,14 +394,14 @@ num(L1, 3, "In mode 3 (much more NADPH than ribose-5-P needed), how many NADPH a
     12, "Net: glucose-6-P + 12 NADP⁺ + 6 H₂O → 6 CO₂ + 12 NADPH + 12 H⁺ + Pᵢ. Each of its 6 carbons leaves as CO₂ after a pass through the oxidative phase, giving 2 NADPH each time (§22.6d).",
     unit="NADPH", abs_tol=0.01, hints=["Each pass through the oxidative phase releases one carbon as CO₂ and makes 2 NADPH."])
 num(L1, 3, "In mode 2 (much more ribose-5-P than NADPH needed), how many ribose-5-P are made from 5 glucose-6-P?",
-    6, "5 glucose-6-P + ATP → 6 ribose-5-P + ADP + H⁺: 30 carbons stay 30 carbons (§22.6d).", unit="ribose-5-P", abs_tol=0.01)
+    6, "5 glucose-6-P + ATP → 6 ribose-5-P + ADP + H⁺: 30 carbons stay 30 carbons (§22.6d).", unit="ribose-5-P", abs_tol=0.01, hints=["Mode 2 bypasses the oxidative phase, so no carbon is lost as CO₂.", "Count carbons: 5 hexoses = 30 C; how many pentoses is that?"])
 num(L1, 4, "In mode 4 (NADPH and ATP needed, no ribose-5-P), 3 glucose-6-P are converted to 5 pyruvate. How many net ATP are made?",
     8, "3 glucose-6-P → 3 ribulose-5-P + 3 CO₂ + 6 NADPH. The 3 pentoses → 2 F-6-P + 1 G-3-P. Phosphofructokinase uses 2 ATP to make 2 F-1,6-BP → 4 trioses, giving 5 G-3-P in all. 5 G-3-P → 5 pyruvate yields 10 ATP and 5 NADH. Net ATP = 10 − 2 = 8 (§22.6d).",
     unit="ATP", abs_tol=0.01, hints=["The nonoxidative phase turns 3 pentoses into 2 F-6-P + 1 G-3-P.", "Each G-3-P → pyruvate gives 2 ATP; each F-6-P costs 1 ATP at PFK."], pool="a")
 num(L1, 2, "Making one palmitate needs 14 NADPH. If all of it came from the oxidative phase, how many glucose-6-P would have to pass through it?",
-    7, "Each glucose-6-P gives 2 NADPH in the oxidative phase: 14/2 = 7 (box, §22.6d).", unit="glucose-6-P", abs_tol=0.01)
+    7, "Each glucose-6-P gives 2 NADPH in the oxidative phase: 14/2 = 7 (box, §22.6d).", unit="glucose-6-P", abs_tol=0.01, hints=["Each glucose-6-P through the oxidative phase yields 2 NADPH."])
 num(L1, 3, "In liver cytosol NAD⁺/NADH ≈ 725 and NADP⁺/NADPH ≈ 0.015. By what factor do these two ratios differ? (You can type 4.8e4.)",
-    48333, "725/0.015 ≈ 4.8 × 10⁴. The NAD pool is mostly oxidized and the NADP pool mostly reduced (§22.6b).", unit="", tol=0.05)
+    48333, "725/0.015 ≈ 4.8 × 10⁴. The NAD pool is mostly oxidized and the NADP pool mostly reduced (§22.6b).", unit="", tol=0.05, hints=["Divide the larger ratio by the smaller: 725/0.015."])
 mc(L1, 3, "How does xylulose-5-P help the liver turn excess dietary carbohydrate into fat?",
    ["It activates protein phosphatase 2A, which raises fructose-2,6-bisphosphate and activates ChREBP to switch on lipogenic genes", "It inhibits glucose-6-P dehydrogenase", "It is oxidized directly to acetyl-CoA", "It activates glucose-6-phosphatase"],
    0, "PP2A dephosphorylates PFK-2/F-2,6-BPase (more F-2,6-BP: glycolysis up, gluconeogenesis down) and ChREBP (transcription of lipid-synthesis genes) (§22.6e).",

@@ -506,7 +506,7 @@ mc(L1, 2, "Which residue can adopt the widest range of φ and ψ angles?",
    "Fig. 6.4 legend: Gly is excluded from the plotted data because a wider range of angles is permitted for it.",
    ["", "Its ring restricts φ.", "Bulky side chain restricts angles.", "Valine is β-branched, so its side chain crowds the backbone and narrows the allowed φ/ψ region. Glycine, with only an H side chain, has the widest range."], concept="Ramachandran plot")
 num(L1, 3, "Twisting a peptide bond by θ costs 88 sin²θ kJ/mol (G&G §6.3a). How much energy does a 30° twist cost?",
-    22, "88 × sin²30° = 88 × 0.25 = 22 kJ/mol.", unit="kJ/mol", tol=0.03, concept="Amide plane")
+    22, "88 × sin²30° = 88 × 0.25 = 22 kJ/mol.", unit="kJ/mol", tol=0.03, concept="Amide plane", hints=["sin 30° = 0.5.", "Square it, then multiply by 88 kJ/mol."])
 fill(L1, 1, "A plot of ψ against φ for the residues of a protein is called a ______ plot.", ["Ramachandran"], "§6.3a: first described by G. N. Ramachandran.", concept="Ramachandran plot")
 mc(L1, 3, "A protein is dissolved in 50% methanol and loses its fold, though no covalent bonds are broken. Which interaction is mainly disrupted?",
    ["Hydrophobic interactions that bury nonpolar groups", "Peptide bonds", "Disulfide bonds", "Ionic interactions with metal ions only"], 0,
@@ -528,9 +528,9 @@ mc(L2, 1, "In an α-helix, the C=O of residue n is H bonded to the N–H of resi
    "Each backbone C=O of residue n bonds to the N–H of residue n + 4, four residues along the chain, with the H bonds running nearly parallel to the helix axis (G&G §6.3b, Fig. 6.6). Every backbone C=O and N–H inside the helix is satisfied.",
    ["", "That's a β-turn (residue 1 to residue 4).", "Residue n + 2 is too close; the groups can't line up across so short a stretch. With 3.6 residues per turn, the α-helix pairs C=O(n) with N–H(n + 4).", "That's a β-sheet."], concept="α-helix", mistake="Confusing the helix n+4 with the β-turn 1→4 bond.", fixed=True)
 num(L2, 2, "An α-helix rises 0.15 nm per residue. How long is a 20-residue helix?", 3.0,
-    "20 × 0.15 nm = 3.0 nm.", unit="nm", tol=0.02, concept="α-helix")
+    "20 × 0.15 nm = 3.0 nm.", unit="nm", tol=0.02, concept="α-helix", hints=["Length = number of residues × rise per residue."])
 num(L2, 2, "How many backbone H bonds are there in an α-helix of 16 residues?", 12,
-    "n − 4 = 12; the first four N–H and last four C=O have no partner within the helix (§6.3b).", unit="", abs_tol=0.01, concept="α-helix")
+    "n − 4 = 12; the first four N–H and last four C=O have no partner within the helix (§6.3b).", unit="", abs_tol=0.01, concept="α-helix", hints=["Each C=O(i) pairs with N–H(i + 4).", "The first four N–H and the last four C=O have no partner inside the helix, so count n − 4."])
 mc(L2, 2, "Negatively charged phosphate groups often bind near which end of an α-helix?",
    ["The N-terminus, which carries a partial positive charge", "The C-terminus, which carries a partial positive charge", "Either end equally", "The middle of the helix"], 0,
    "§6.3b: the helix dipole has partial + at the N-terminus.",
@@ -592,7 +592,7 @@ short(L2, 4, "Explain why the interiors of globular proteins are built almost en
       "The backbone N–H and C=O groups are polar and must be H bonded. In the nonpolar core there's no water to satisfy them, and an unpaired polar group is very costly. α-Helices and β-sheets are regular structures in which every backbone N–H and C=O has an H-bond partner (within the helix, or between strands), so they neutralize the backbone's polarity (§6.4c).",
       ["Backbone N–H and C=O are polar", "No water inside to H bond them", "Helices and sheets satisfy all backbone H bonds"], pool="a", concept="Secondary structure")
 num(L2, 3, "The α-helix has 3.6 residues per turn. How many degrees around the helix axis does each residue add?", 100,
-    "360° ÷ 3.6 = 100° per residue. That's why residues i, i+3, i+4 and i+7 fall on the same face.", unit="°", abs_tol=0.5, pool="a", concept="α-helix")
+    "360° ÷ 3.6 = 100° per residue. That's why residues i, i+3, i+4 and i+7 fall on the same face.", unit="°", abs_tol=0.5, pool="a", concept="α-helix", hints=["One full turn is 360°.", "Divide 360° by the number of residues per turn."])
 
 # ================================================================== questions: c6-tertiary
 mc(L3, 1, "What did Anfinsen's ribonuclease experiment demonstrate?",
@@ -604,9 +604,9 @@ mc(L3, 2, "In Anfinsen's experiment, β-mercaptoethanol was removed while urea r
    "§6.4h: with 8 Cys there are 105 pairings; ~1% matches 1 correct in 105.",
    ["", "Urea doesn't break covalent bonds.", "Activity returned when both were removed together, so Cys wasn't permanently modified.", "Precipitation isn't the issue. Urea kept the chain unfolded while air oxidized its Cys residues, so disulfides formed at random (105 possible pairings, only one correct)."], concept="Anfinsen")
 num(L3, 2, "A protein has 8 Cys residues that form 4 disulfide bonds. How many different ways can the 4 disulfides be paired?", 105,
-    "7 × 5 × 3 × 1 = 105 (§6.4h).", unit="", abs_tol=0.1, concept="Anfinsen")
+    "7 × 5 × 3 × 1 = 105 (§6.4h).", unit="", abs_tol=0.1, concept="Anfinsen", hints=["Pick the first Cys: it can pair with any of the other 7.", "Then the next unpaired Cys has 5 choices, then 3, then 1; multiply."])
 num(L3, 3, "Using Levinthal's assumptions (2 conformations per residue, 10⁻¹³ s per conformation), how many seconds would a 100-residue protein need to sample all conformations? Enter the answer as log₁₀(seconds).", 17.1,
-    "2¹⁰⁰ ≈ 1.27 × 10³⁰; × 10⁻¹³ s = 1.27 × 10¹⁷ s; log₁₀ = 17.1 (≈ 4 × 10⁹ years).", unit="", abs_tol=0.15, concept="Levinthal")
+    "2¹⁰⁰ ≈ 1.27 × 10³⁰; × 10⁻¹³ s = 1.27 × 10¹⁷ s; log₁₀ = 17.1 (≈ 4 × 10⁹ years).", unit="", abs_tol=0.15, concept="Levinthal", hints=["Number of conformations = 2¹⁰⁰; multiply by 10⁻¹³ s each.", "log₁₀(2¹⁰⁰) = 100 × 0.301 = 30.1; add −13."])
 mc(L3, 2, "What is the largest contribution to the stability of a folded protein, according to G&G?",
    ["The entropy increase of water released from around nonpolar residues", "Hydrogen bonds within helices", "The entropy of the polypeptide chain", "Disulfide bonds"], 0,
    "When nonpolar side chains are buried, the ordered water around them is released. That entropy gain of water is the largest single contribution to folding stability, the hydrophobic effect (G&G §6.4j). Backbone H bonds largely trade one H-bond partner (water) for another.",
@@ -684,7 +684,7 @@ mc(L4, 2, "What is the main favorable contribution to the free energy of subunit
    "§6.5b: burying up to 20 nm² gives 100–200 kJ/mol; van der Waals contacts made are nearly offset by those lost with water.",
    ["", "Numerous, but nearly as many are lost with water.", "Subunits lose entropy (80–120 kJ/mol cost).", "Subunits are not linked by peptide bonds."], concept="Subunit association", mistake="Thinking van der Waals contacts are the main glue.")
 num(L4, 2, "A dimer forms with 150 kJ/mol of favorable interactions and 95 kJ/mol of unfavorable entropy loss. What is the net free energy of association (as a positive number, kJ/mol)?", 55,
-    "150 − 95 = 55 kJ/mol favorable, inside G&G's 50–100 kJ/mol range.", unit="kJ/mol", abs_tol=0.5, concept="Subunit association")
+    "150 − 95 = 55 kJ/mol favorable, inside G&G's 50–100 kJ/mol range.", unit="kJ/mol", abs_tol=0.5, concept="Subunit association", hints=["Net free energy = favorable interactions − unfavorable entropy cost."])
 mc(L4, 2, "Which is an open quaternary structure that can polymerize indefinitely?",
    ["Tubulin forming microtubules", "Hemoglobin", "Alcohol dehydrogenase", "An antibody"], 0,
    "Tubulin αβ dimers keep adding to the ends of a microtubule, so the assembly has no fixed size: an open quaternary structure. Hemoglobin, antibodies and alcohol dehydrogenase are closed assemblies with a fixed number of subunits (G&G §6.5c).",

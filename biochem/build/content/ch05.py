@@ -490,9 +490,9 @@ mc(L2, 3, "A purified protein runs as a single 40 kDa band on SDS-PAGE but elute
    "Gel filtration measures native size; SDS-PAGE measures individual denatured chains.",
    ["", "No such systematic error.", "Disulfides don't change mass that much.", "SDS doesn't cleave peptide bonds."], kind="application", concept="Native vs denatured size")
 num(L2, 3, "Using Table 5.1, what is the specific activity (units/mg) after ion exchange chromatography (720 units, 100 mg protein)?", 7.2,
-    "Specific activity = total activity / total protein = 720/100 = 7.2 units/mg.", unit="units/mg", tol=0.02, concept="Specific activity")
+    "Specific activity = total activity / total protein = 720/100 = 7.2 units/mg.", unit="units/mg", tol=0.02, concept="Specific activity", hints=["Specific activity = total activity ÷ total protein."])
 num(L2, 3, "Using Table 5.1, what is the percent yield after the immunoaffinity step (275 units, from 2460 units in the crude extract)?", 11.2,
-    "Yield = 275/2460 × 100 = 11.2%.", unit="%", tol=0.03, concept="Yield")
+    "Yield = 275/2460 × 100 = 11.2%.", unit="%", tol=0.03, concept="Yield", hints=["Yield compares the activity left at a step with the activity in the crude extract.", "Yield (%) = 275/2460 × 100."])
 num(L2, 4, "Using Table 5.1, what is the fold purification after molecular sieve chromatography (555 units, 14.5 mg) relative to the crude extract (2460 units, 22,800 mg)?", 355,
     "SA₄ = 555/14.5 = 38.3; SA₁ = 2460/22,800 = 0.108; fold = 38.3/0.108 ≈ 355.", tol=0.03, pool="a", concept="Fold purification",
     hints=["Compute both specific activities first.", "Fold = SA(step)/SA(crude)."])
@@ -533,7 +533,7 @@ mc(L3, 2, "What is the main advantage of Edman degradation for N-terminal analys
    ["It removes and identifies one residue at a time while leaving the rest of the chain intact for further cycles.", "It sequences the C-terminus.", "It hydrolyzes all peptide bonds at once.", "It works without any free amino group."], 0,
    "Phenylisothiocyanate labels only the free N-terminal α-amino group; mild acid then releases just that residue as its PTH derivative, which is identified by chromatography. The shortened chain is left intact for the next cycle, so the sequence is read one residue at a time from the N-terminus (G&G §5.3).", ["", "It works from the N-terminus.", "That would give composition, not sequence.", "It requires a free α-amino group."], concept="Edman degradation")
 num(L3, 2, "A protein with no Pro residues has 7 Lys and 5 Arg, and its C-terminal residue is Ala. How many peptides will trypsin produce?", 13,
-    "12 cuts (one after each Lys and Arg) → 13 fragments.", tol=0, abs_tol=0.01, concept="Trypsin fragments")
+    "12 cuts (one after each Lys and Arg) → 13 fragments.", tol=0, abs_tol=0.01, concept="Trypsin fragments", hints=["Trypsin cuts after every Lys and Arg (none is followed by Pro here).", "n cuts in a linear chain give n + 1 pieces; the C-terminus is Ala, so no cut is wasted at the end."])
 order(L3, 3, "Put the steps of the classical sequencing strategy in order.",
       ["Separate the polypeptide chains", "Cleave disulfide bridges", "Identify N- and C-terminal residues", "Fragment with one specific reagent and sequence the pieces", "Fragment with a different reagent", "Reconstruct the sequence from overlaps"],
       "Chains must first be separated and their disulfides cleaved so each can be sequenced alone; end-group analysis tells you how many distinct chains and where each starts. Each chain is then cut two different ways, and the overlapping fragments from the second cut show how the first set connects (G&G §5.3b).", kind="concept", concept="Sequencing strategy")
@@ -543,7 +543,7 @@ mc(L3, 3, "Trypsin fragments of a peptide are: GYK, AFR, LMR. Chymotrypsin fragm
    ["", "Chymotrypsin piece AF must be N-terminal.", "This contains no stretch R-L-M-R-G-Y, so it can't produce the chymotrypsin fragment RLMRGY. It also puts LMR first, but chymotrypsin fragment AF must be N-terminal.", "This puts GYK in the middle, so chymotrypsin couldn't release the single K and the fragment RLMRGY isn't present."], kind="application", concept="Overlap reconstruction",
    hints=["Find the chymotrypsin fragment that ends in an aromatic residue at the N-terminus.", "Use RLMRGY to bridge the trypsin pieces."])
 num(L3, 4, "An ESI-MS peak at m/z 1001 corresponds to a protein carrying 20 protons. Using m/z = (M + n)/n with a proton mass of 1, what is M (in Da)?", 20000,
-    "M = n(m/z) − n = 20 × 1001 − 20 = 20,000 Da.", unit="Da", tol=0.005, pool="a", concept="ESI-MS")
+    "M = n(m/z) − n = 20 × 1001 − 20 = 20,000 Da.", unit="Da", tol=0.005, pool="a", concept="ESI-MS", hints=["Rearrange m/z = (M + n)/n to solve for M.", "M = n × (m/z) − n, with n = 20."])
 mc(L3, 3, "In MS/MS sequencing, two consecutive fragment ions differ by 71 amu. Using G&G's rule (56 amu backbone + side-chain mass), which residue is it?",
    ["Ala (side chain CH₃ = 15)", "Gly (side chain H = 1)", "Trp (side chain 130)", "Ser (side chain CH₂OH = 31)"], 0,
    "56 + 15 = 71 → Ala. Gly would give 57; Trp 186; Ser 87.", ["", "Gly would give 56 + 1 = 57 amu, not 71.", "Trp would give 56 + 130 = 186 amu, not 71.", "Ser would give 56 + 31 = 87 amu, not 71."], pool="a", concept="MS/MS")

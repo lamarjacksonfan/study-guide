@@ -609,11 +609,11 @@ fill(L2, 1, "Southern blotting detects ______, Northern blotting detects RNA, an
 fill(L2, 2, "Eukaryotic mRNA is purified from total RNA by ______-cellulose chromatography, which binds its poly(A) tail.", ["oligo(dT)", "oligo dT", "oligodT", "oligo-dT"],
      "Oligo(dT) base-pairs with the poly(A) tail (§12.2e).", concept="cDNA")
 num(L2, 3, "Yeast (S. cerevisiae) has a genome of 1.21 × 10⁷ bp. Using 16-kbp inserts, how many clones give a 99% chance of finding a given fragment? Use N = ln(1 − P)/ln(1 − f).", 3485,
-    "f = 16,000/1.21×10⁷ = 1.322×10⁻³; N = ln(0.01)/ln(1 − 1.322×10⁻³) = −4.605/−1.323×10⁻³ ≈ 3480 (G&G problem 6: ~3483).", unit="clones", tol=0.03, pool="a", concept="Library size")
+    "f = 16,000/1.21×10⁷ = 1.322×10⁻³; N = ln(0.01)/ln(1 − 1.322×10⁻³) = −4.605/−1.323×10⁻³ ≈ 3480 (G&G problem 6: ~3483).", unit="clones", tol=0.03, pool="a", concept="Library size", hints=["f = insert size ÷ genome size = 16,000/1.21 × 10⁷.", "N = ln(1 − 0.99)/ln(1 − f) = ln 0.01/ln(1 − f)."])
 num(L2, 2, "Starting from 10 copies, how many copies of the target are present after 20 ideal (100%-efficient) PCR cycles? (Enter in millions.)", 10.5,
-    "10 × 2²⁰ = 10 × 1.049×10⁶ = 1.05×10⁷ = 10.5 million (problem 10).", unit="million", tol=0.03, concept="PCR")
+    "10 × 2²⁰ = 10 × 1.049×10⁶ = 1.05×10⁷ = 10.5 million (problem 10).", unit="million", tol=0.03, concept="PCR", hints=["Each ideal cycle doubles the copy number.", "Copies = 10 × 2²⁰; 2²⁰ ≈ 1.05 × 10⁶."])
 num(L2, 2, "The human genome is about 3 × 10⁶ kbp. With 10-kbp inserts, f = 10/3×10⁶. About how many clones (in millions) are needed for P = 0.99?", 1.38,
-    "f = 3.33×10⁻⁶; N = ln(0.01)/ln(1 − f) ≈ 4.605/3.33×10⁻⁶ ≈ 1.38×10⁶ (§12.2a: 'almost 1.4 million').", unit="million", tol=0.04, concept="Library size")
+    "f = 3.33×10⁻⁶; N = ln(0.01)/ln(1 − f) ≈ 4.605/3.33×10⁻⁶ ≈ 1.38×10⁶ (§12.2a: 'almost 1.4 million').", unit="million", tol=0.04, concept="Library size", hints=["N = ln(1 − P)/ln(1 − f), with P = 0.99.", "For small f, ln(1 − f) ≈ −f, so N ≈ 4.605/f."])
 order(L2, 2, "Order the steps of synthesizing cDNA from eukaryotic mRNA.",
       ["Capture poly(A) mRNA on oligo(dT)-cellulose", "Prime with oligo(dT) and copy RNA with reverse transcriptase", "Degrade RNA and make the second DNA strand with DNA polymerase", "Ligate linkers and clone into a vector"],
       "Poly(A) tails let mRNA be captured on oligo(dT)-cellulose. Oligo(dT) then primes reverse transcriptase to make the first DNA strand; the RNA is removed and DNA polymerase makes the second strand; linkers are added and the double-stranded cDNA is cloned (G&G Fig. 12.11).", kind="pathway", concept="cDNA")

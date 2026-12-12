@@ -479,12 +479,12 @@ mc(L2, 3, "What is the approximate net charge of glutamic acid at pH 7?",
    "α-COO⁻ (−1) + side-chain COO⁻ (−1) + α-NH₃⁺ (+1) = −1.",
    ["", "Forgets the side-chain carboxylate.", "A positive net charge would need more protonated amines than ionized carboxylates. At pH 7, Glu has two carboxylates (−2) and one α-NH₃⁺ (+1), so the net charge is −1.", "Forgets the α-NH₃⁺."], concept="Net charge", fixed=True)
 num(L2, 3, "A glycine solution has its α-NH₃⁺ group one-third dissociated (pK₂ = 9.6). What is the pH?", 9.3,
-    "One part Gly⁻ for every two parts Gly⁰: pH = 9.6 + log(1/2) = 9.3 (G&G example).", abs_tol=0.03, concept="HH with amino acids")
+    "One part Gly⁻ for every two parts Gly⁰: pH = 9.6 + log(1/2) = 9.3 (G&G example).", abs_tol=0.03, concept="HH with amino acids", hints=["pH = pK₂ + log([Gly⁻]/[Gly⁰]).", "One-third dissociated means one part base for every two parts acid, a ratio of 1/2."])
 num(L2, 4, "What is the pH of a 0.3 M solution of leucine hydrochloride (pK₁ 2.4)?", 1.46,
     "x² = 0.3 × 10⁻²·⁴ = 1.19 × 10⁻³ → x = 3.45 × 10⁻² M → pH 1.46 (G&G p. 88).", abs_tol=0.03, pool="a", concept="pH of amino acid salts",
     hints=["Treat the fully protonated form as a weak acid with Ka = 10⁻²·⁴.", "Assume x ≪ 0.3."])
 num(L2, 4, "What is the pH of a 0.3 M solution of sodium leucinate (pK₂ 9.6)?", 11.54,
-    "Treat A⁻ as a base: pKb = 4.4, Kb = 3.98 × 10⁻⁵; x² = 0.3 Kb → [OH⁻] = 3.46 × 10⁻³ M, pOH 2.46, pH 11.54.", abs_tol=0.03, pool="a", concept="pH of amino acid salts")
+    "Treat A⁻ as a base: pKb = 4.4, Kb = 3.98 × 10⁻⁵; x² = 0.3 Kb → [OH⁻] = 3.46 × 10⁻³ M, pOH 2.46, pH 11.54.", abs_tol=0.03, pool="a", concept="pH of amino acid salts", hints=["Sodium leucinate is the conjugate base (A⁻), so the solution is basic: A⁻ + H₂O ⇌ HA + OH⁻.", "pKb = 14 − 9.6 = 4.4; [OH⁻] ≈ √(Kb × 0.3), then pH = 14 − pOH."])
 mc(L2, 3, "At pH 7, what fraction of free cysteine side chains is deprotonated (pKa 8.32)?",
    ["About 5%", "About 50%", "About 95%", "Essentially 0%"], 0,
    "1/(1 + 10^(8.32 − 7)) = 1/21.9 ≈ 0.046. G&G: 'about 5% dissociated at pH 7'.",
@@ -571,7 +571,7 @@ mc(L4, 3, "Why is the polypeptide backbone polar even though it carries no net c
    "Resonance gives the C–N bond partial double-bond character and separates charge: about +0.28 on the amide N and −0.28 on the carbonyl O (G&G §4.7). Each peptide group is a permanent dipole, so the backbone is polar along its whole length, and these dipoles are what form backbone H bonds in helices and sheets.",
    ["", "Many side chains are nonpolar.", "Peptide bonds are covalent amide bonds. The backbone is polar because resonance puts partial charges on N and O, not full ionic charges.", "α-carbons are not charged."], concept="Backbone polarity")
 num(L4, 2, "Using G&G's numbers, by how many nanometers is the peptide C–N bond shorter than a typical C–N single bond?", 0.012,
-    "0.145 − 0.133 = 0.012 nm.", unit="nm", tol=0.05, pool="a", concept="Bond lengths")
+    "0.145 − 0.133 = 0.012 nm.", unit="nm", tol=0.05, pool="a", concept="Bond lengths", hints=["G&G compares the peptide C–N bond (0.133 nm) with a normal C–N single bond.", "A typical C–N single bond is 0.145 nm; subtract."])
 mc(L4, 4, "Amino acid analysis of a protein gives large amounts of Gly and Pro, and much of the chain has the pattern Gly–X–Pro. Which protein is this most like?",
    ["Collagen", "Histone", "Hemoglobin", "Titin"], 0,
    "§4.7d names collagen's Gly–X–Pro repeats as an exception to non-repetitive composition.",
