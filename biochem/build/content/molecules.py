@@ -97,7 +97,7 @@ TEXT_SPECIES = {
     "H2O": "H₂O", "H+": "H⁺", "OH-": "OH⁻", "Pi": "P<sub>i</sub>", "PPi": "PP<sub>i</sub>", "CO2": "CO₂", "O2": "O₂",
     "e-": "e⁻", "2e-": "2e⁻", "Mg2+": "Mg²⁺", "NH4+": "NH₄⁺", "HCO3-": "HCO₃⁻", "H2CO3": "H₂CO₃", "HA": "HA", "A-": "A⁻",
     "ATP": "ATP", "ADP": "ADP", "AMP": "AMP", "GTP": "GTP", "GDP": "GDP", "NAD+": "NAD⁺", "NADH": "NADH",
-    "NADP+": "NADP⁺", "NADPH": "NADPH", "FAD": "FAD", "FADH2": "FADH₂", "[FAD]": "E‑FAD", "[FADH2]": "E‑FADH₂",
+    "NADP+": "NADP⁺", "NADPH": "NADPH", "FAD": "FAD", "FADH2": "FADH₂", "[FAD]": "[FAD]", "[FADH2]": "[FADH₂]",
     "CoA-SH": "CoA‑SH", "acetyl-CoA": "acetyl‑CoA", "succinyl-CoA": "succinyl‑CoA", "UQ": "UQ", "UQH2": "UQH₂",
     "cyt c (Fe3+)": "cyt c (Fe³⁺)", "cyt c (Fe2+)": "cyt c (Fe²⁺)", "H+(N)": "H⁺<sub>N</sub>", "H+(P)": "H⁺<sub>P</sub>",
     "TPP": "TPP", "E": "E", "S": "S", "ES": "ES", "P": "P", "EI": "EI", "ESI": "ESI", "I": "I",
@@ -106,4 +106,5 @@ TEXT_SPECIES = {
     "cytochrome c (Fe2+)": "cytochrome c (Fe²⁺)", "cytochrome c (Fe3+)": "cytochrome c (Fe³⁺)",
     "proton-motive force": "proton-motive force (ΔpH + Δψ)",
     "glutathione (GSSG)": "GSSG", "glutathione (GSH)": "2 GSH", "heat": "heat",
+    "glucose (text)": "glucose",
 }

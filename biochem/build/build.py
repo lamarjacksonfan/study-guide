@@ -102,6 +102,11 @@ def md(text, where="", inline=False):
         return f"\u0000{len(holds) - 1}\u0000"
 
     t = text
+    # A reaction on a line of its own is a display reaction: give it its own paragraph so the
+    # prose before or after it starts on a new line instead of wrapping beside the arrow.
+    # (This must run before the tokens below are swapped for placeholders.)
+    t = re.sub(r"(?m)^(\{rxn:[^}\n]*\}[ \t]*)\n(?=\S)", r"\1\n\n", t)
+    t = re.sub(r"(?m)^((?![-*+][ \t]|\d+\.[ \t])\S[^\n]*)\n(?=\{rxn:[^}\n]*\}[ \t]*$)", r"\1\n\n", t)
     t = re.sub(r"\\\[(.+?)\\\]", lambda m: hold(f"<div class='eq'>{math_html(m.group(1), True)}</div>"), t, flags=re.S)
     t = re.sub(r"\\\((.+?)\\\)", lambda m: hold(math_html(m.group(1), False)), t, flags=re.S)
     t = re.sub(r"\{rxn:([^}]*)\}", lambda m: hold(rxn(m.group(1), where)), t)
@@ -123,10 +128,6 @@ def md(text, where="", inline=False):
     # unindented, non-list line (a paragraph, a reaction, "Two kinds:"), insert the blank line
     # so the items render as a list instead of running into the paragraph.
     t = re.sub(r"(?m)^((?![-*+][ \t]|\d+\.[ \t])\S[^\n]*)\n(?=(?:[-*+]|\d+\.)[ \t])", r"\1\n\n", t)
-    # A reaction on a line of its own is a display reaction: give it its own paragraph so the
-    # prose before or after it starts on a new line instead of wrapping beside the arrow.
-    t = re.sub(r"(?m)^(\{rxn:[^}\n]*\}[ \t]*)\n(?=\S)", r"\1\n\n", t)
-    t = re.sub(r"(?m)^((?![-*+][ \t]|\d+\.[ \t])\S[^\n]*)\n(?=\{rxn:[^}\n]*\}[ \t]*$)", r"\1\n\n", t)
     if "{" in re.sub(r"\{\{c::.*?\}\}", "", t) and re.search(r"\{[a-zA-Z]+:", t):
         warnings.append(f"{where}: unprocessed token in {t[:60]!r}")
     MD.reset()

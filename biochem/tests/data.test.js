@@ -98,6 +98,25 @@ test("no unrendered authoring tokens leak into the app", () => {
   fail(bad, "fields with raw tokens");
 });
 
+test("a reaction that opens a paragraph stands alone (prose after it starts a new paragraph)", () => {
+  /* A reaction written on its own line is displayed as a block; if prose follows in the same
+     <p>, the text wraps beside the arrow. md() separates them; this guards that rule. */
+  const bad = [];
+  const tailAfterSpan = p => {
+    const body = p.replace(/^<p>/, "").replace(/<\/p>$/, "");
+    let depth = 0, i = 0;
+    for (; i < body.length; i++) {
+      if (body.startsWith("<span", i)) depth++;
+      else if (body.startsWith("</span>", i) && --depth === 0) { i += 7; break; }
+    }
+    return strip(body.slice(i));
+  };
+  for (const l of D.lessons) for (const k of ["big", "found", "detail", "why", "visual", "clinical"])
+    for (const p of (typeof l[k] === "string" && l[k].match(/<p>[^]*?<\/p>/g)) || [])
+      if (/^<p><span class='rxn'>/.test(p) && tailAfterSpan(p)) bad.push(`${l.id}.${k}: ${tailAfterSpan(p).slice(0, 50)}`);
+  fail(bad, "reactions glued to the following prose");
+});
+
 test("markdown lists render as lists, not as dashes inside a paragraph", () => {
   // Python-Markdown needs a blank line before a list; build.py inserts it. A "- item"
   // line left inside a <p> means a list ran into the preceding paragraph.
