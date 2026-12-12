@@ -13,6 +13,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 #app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
 #nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--sunk);border-right:1px solid var(--line);padding:18px 12px 14px max(14px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:12px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.plat{display:flex;align-items:center;gap:6px;padding:0 6px}
 .brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;padding:2px 6px}
 .brand b{font:600 19px/1.1 var(--serif);display:block}
 .brand small{color:var(--muted);font-size:12.5px}
