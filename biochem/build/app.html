@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Second Pass: Biochemistry</title>
+<meta name="claude:search" content="An interactive biochemistry study app for pre-studying a university course that uses Garrett and Grisham's Biochemistry, 7th edition. You read lessons, drill amino acids, rebuild metabolic pathways, solve enzyme-kinetics and thermodynamics problems, and review flashcards on a spaced-repetition schedule. Clean journal-style pages with a left navigation rail, structure drawings and interactive graphs. Similar to a course companion, a flashcard app like Anki, or a question bank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <aside id="nav" aria-label="Sections">
+    <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">2°</span><span><b>Second Pass</b><small>Biochemistry · G&amp;G 7e</small></span></a>
+    <nav id="navlinks"></nav>
+    <div class="sync" id="sync" role="status">Loading progress…</div>
+  </aside>
+  <main id="view" tabindex="-1"><p class="muted" style="padding:40px">Loading the course…</p></main>
+</div>
+<dialog id="dlg"><form method="dialog"><div id="dlg-body"></div><div class="row end"><button class="btn" id="dlg-cancel">Cancel</button><button class="btn pri" id="dlg-ok">OK</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>const D = /*DATA*/;</script>
+<script>/*JS*/</script>
+</body>
+</html>
