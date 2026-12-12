@@ -191,6 +191,20 @@ fig("fit", fit_fig(),
 # ================================================================== LESSON 1
 L1 = lesson(
     id="c13-features", ch=13, sec="13.1–13.2", pages="434–441", minutes=40,
+    socratic=[
+        ("An enzyme speeds a reaction 10¹⁰-fold. Does it change how much product is present at equilibrium?",
+         "No. It lowers ΔG‡, the barrier shared by the forward and reverse reactions, so both rates rise by the same factor. Keq depends only on ΔG°′ (the difference between reactants and products), which the enzyme does not touch; equilibrium is just reached sooner."),
+        ("Doubling [A] doubles the rate of A + B → P, but doubling [B] changes nothing. What is the rate law, and what might explain B's behavior?",
+         "v = k[A]: first order in A and zero order in B under these conditions. B could be present in large excess (pseudo-first-order conditions), or it could enter after the slowest step, so its concentration does not limit the rate. Kinetics alone cannot tell you which; it can only rule mechanisms out."),
+        ("Raising the temperature by 10 °C roughly doubles most reaction rates. Why can't a cell use heat as its catalyst?",
+         "Heat speeds every reaction indiscriminately, including unwanted ones, and above physiological temperature proteins denature. An enzyme lowers ΔG‡ for one specific reaction, at body temperature, and can be regulated."),
+    ],
+    feynman=[
+        "Draw a reaction coordinate diagram and label ΔG‡ and ΔG; show what a catalyst changes and what it leaves alone.",
+        "Explain the difference between reaction order and molecularity with an example.",
+        "State the three properties that set enzymes apart from other catalysts: rate enhancement, specificity, regulation.",
+        "Explain why 'cofactor' and 'coenzyme' are not synonyms.",
+    ],
     prereq=["c6-tertiary", "c1-life"], related=["c13-mm", "c5-function", "c14-ts", "c15-allo"],
     title="What enzymes are: catalytic power, specificity, regulation, and the language of kinetics",
     objectives=[
@@ -364,6 +378,20 @@ cards(L1, "cloze", [
 # ================================================================== LESSON 2
 L2 = lesson(
     id="c13-mm", ch=13, sec="13.3", pages="441–449", minutes=50,
+    socratic=[
+        ("At [S] = Km, what fraction of Vmax is reached? At [S] = 9Km?",
+         "At [S] = Km, v = Vmax/2 by the definition of Km in the Michaelis–Menten equation. At [S] = 9Km, v = 9Km·Vmax/(Km + 9Km) = 0.9 Vmax. Saturation is approached slowly: going from 50% to 90% takes a ninefold increase in [S]."),
+        ("Two enzymes have the same Km, but one has a tenfold higher kcat. Which is the better catalyst at low [S], and why?",
+         "The one with the higher kcat. At [S] ≪ Km, v ≈ (kcat/Km)[E][S], so kcat/Km, the specificity constant, measures catalytic efficiency; with Km equal, the higher kcat gives the larger ratio."),
+        ("Why is a Lineweaver–Burk plot useful, and what is its weakness?",
+         "It turns the hyperbola into a straight line (1/v versus 1/[S]) whose intercepts give 1/Vmax and −1/Km, and it distinguishes inhibitor types. Its weakness is that it gives the most weight to points at low [S], where 1/v is largest and the measurement error is magnified."),
+    ],
+    feynman=[
+        "Derive the Michaelis–Menten equation from the steady-state assumption, naming each assumption.",
+        "Explain what Km, Vmax, kcat and kcat/Km each mean physically.",
+        "Explain why kcat/Km cannot exceed about 10⁸–10⁹ M⁻¹s⁻¹.",
+        "Read Km and Vmax off a Lineweaver–Burk plot.",
+    ],
     prereq=["c13-features"], related=["c13-inhib", "c13-bisub", "c15-allo", "c15-hb"],
     title="Michaelis–Menten kinetics: Km, Vmax, kcat, catalytic efficiency and the Lineweaver–Burk plot",
     objectives=[
@@ -545,6 +573,19 @@ cards(L2, "cloze", [
 # ================================================================== LESSON 3
 L3 = lesson(
     id="c13-inhib", ch=13, sec="13.4", pages="449–455", minutes=50,
+    socratic=[
+        ("A competitive inhibitor raises the apparent Km but leaves Vmax unchanged. Explain both effects from what it binds.",
+         "It binds only free E, competing with S for the active site. At high enough [S], S outcompetes it, so Vmax is unchanged; but more S is needed to reach half-saturation, so the apparent Km rises by α = 1 + [I]/KI."),
+        ("An uncompetitive inhibitor lowers both Vmax and Km by the same factor. Why does a lower Km not mean the enzyme works better?",
+         "It binds only the ES complex. Pulling ES out of the free-enzyme equilibrium makes S appear to bind more tightly (lower apparent Km), but the trapped ESI cannot react, so Vmax falls too. Rate at any [S] is still lower than without inhibitor."),
+        ("How could you tell an irreversible inhibitor from a tight-binding reversible one in the lab?",
+         "Remove the free inhibitor, for example by dialysis or gel filtration. A reversible inhibitor dissociates and activity returns; an irreversible inhibitor stays covalently attached and activity does not return."),
+    ],
+    feynman=[
+        "Sketch Lineweaver–Burk plots for competitive, uncompetitive and pure noncompetitive inhibition and explain each pattern.",
+        "Explain why methanol poisoning is treated with ethanol.",
+        "Explain what makes a suicide (mechanism-based) inhibitor so specific.",
+    ],
     prereq=["c13-mm"], related=["c13-features", "c13-bisub", "c14-serine", "c15-allo"],
     title="Enzyme inhibition: competitive, noncompetitive, mixed, uncompetitive and irreversible",
     objectives=[
@@ -718,6 +759,19 @@ cards(L3, "cloze", [
 # ================================================================== LESSON 4
 L4 = lesson(
     id="c13-bisub", ch=13, sec="13.5", pages="455–461", minutes=40,
+    socratic=[
+        ("In a sequential mechanism, both substrates bind before any product leaves. What is the difference between ordered and random sequential?",
+         "In ordered binding a leading substrate must bind first, often because it creates the site for the second. In random binding either substrate can bind first. Both give Lineweaver–Burk lines that intersect left of the 1/v axis."),
+        ("Why do ping-pong mechanisms give parallel lines on a double-reciprocal plot?",
+         "The first product leaves before the second substrate binds, leaving a modified enzyme (E′). Because the two substrates never sit on the enzyme together, changing [B] alters the slope and intercept in proportion, giving parallel lines. Aminotransferases are the classic example."),
+        ("What kind of evidence beyond initial-rate plots can distinguish ordered from random binding?",
+         "Product inhibition patterns and isotope exchange. A ping-pong enzyme can exchange isotope between one substrate and its product without the second substrate present."),
+    ],
+    feynman=[
+        "Explain the difference between single- and double-displacement reactions in words and with a diagram.",
+        "State the Lineweaver–Burk pattern that distinguishes sequential from ping-pong mechanisms.",
+        "Give one example of each mechanism from G&G.",
+    ],
     prereq=["c13-mm"], related=["c13-inhib", "c13-specific", "c15-hb"],
     title="Two-substrate reactions: sequential (random and ordered) vs ping-pong mechanisms",
     objectives=[
@@ -863,6 +917,19 @@ cards(L4, "cloze", [
 # ================================================================== LESSON 5
 L5 = lesson(
     id="c13-specific", ch=13, sec="13.6–13.8", pages="461–468", minutes=40,
+    socratic=[
+        ("Hexokinase binds glucose and closes around it. Why doesn't it simply hydrolyze ATP using water, which also has an OH?",
+         "Induced fit: only a substrate large enough to trigger the closure brings the catalytic groups into position. Water is too small to induce the conformational change, so the enzyme rarely wastes ATP."),
+        ("Lock-and-key and induced fit both explain specificity. What can induced fit explain that lock-and-key cannot?",
+         "Why some molecules bind but are not converted, and why a binding site can exclude a smaller analog that would fit a rigid lock. The conformational change is part of catalysis and of specificity."),
+        ("Ribozymes catalyze reactions. Why does that matter for ideas about the origin of life?",
+         "RNA can carry genetic information and also catalyze reactions, so an early 'RNA world' could have replicated and evolved before proteins existed."),
+    ],
+    feynman=[
+        "Explain induced fit using hexokinase as your example.",
+        "Explain why a catalytic antibody is raised against a transition-state analog.",
+        "Name one RNA enzyme and the reaction it catalyzes.",
+    ],
     prereq=["c13-mm"], related=["c13-features", "c14-ts", "c11-rna", "c6-tertiary"],
     title="Specificity: lock-and-key vs induced fit, and the enzymes that aren't proteins (ribozymes, abzymes)",
     objectives=[

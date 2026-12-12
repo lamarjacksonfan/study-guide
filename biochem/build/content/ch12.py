@@ -616,7 +616,7 @@ num(L2, 2, "The human genome is about 3 × 10⁶ kbp. With 10-kbp inserts, f = 1
     "f = 3.33×10⁻⁶; N = ln(0.01)/ln(1 − f) ≈ 4.605/3.33×10⁻⁶ ≈ 1.38×10⁶ (§12.2a: 'almost 1.4 million').", unit="million", tol=0.04, concept="Library size")
 order(L2, 2, "Order the steps of synthesizing cDNA from eukaryotic mRNA.",
       ["Capture poly(A) mRNA on oligo(dT)-cellulose", "Prime with oligo(dT) and copy RNA with reverse transcriptase", "Degrade RNA and make the second DNA strand with DNA polymerase", "Ligate linkers and clone into a vector"],
-      "G&G Fig. 12.11.", kind="pathway", concept="cDNA")
+      "Poly(A) tails let mRNA be captured on oligo(dT)-cellulose. Oligo(dT) then primes reverse transcriptase to make the first DNA strand; the RNA is removed and DNA polymerase makes the second strand; linkers are added and the double-stranded cDNA is cloned (G&G Fig. 12.11).", kind="pathway", concept="cDNA")
 short(L2, 3, "Explain how PCR can amplify a specific segment a million-fold in a few hours, and what you must know in advance.",
       "PCR cycles denaturation (95 °C), primer annealing, and extension by a heat-stable polymerase (Taq). Two primers flank the target, each complementary to one 3′ end, added in large excess. Each cycle doubles the target (2ⁿ), because after a few cycles almost all products run exactly from one primer to the other; ~20 cycles gives ~10⁶-fold. You must know enough flanking sequence to design the two primers.",
       ["Cycles: denature, anneal primers, extend with Taq", "Doubling each cycle, 2ⁿ", "Products become primer-to-primer", "Need flanking sequence for primer design"], pool="a", concept="PCR")

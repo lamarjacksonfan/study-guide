@@ -6,11 +6,11 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 |---|---|---|---|---|---|---|---|---|
 | 1 | Chemistry Is the Logic of Biological Phenomena | 2 | 1,663 | 15 | 6 | 6/7/5/3 | 14 | built |
 | 2 | Water: The Medium of Life | 3 | 2,955 | 31 | 14 | 6/16/14/9 | 31 | built |
-| 4 | Amino Acids and the Peptide Bond | 4 | 3,224 | 36 | 15 | 12/18/12/9 | 34 | built |
+| 4 | Amino Acids and the Peptide Bond | 4 | 3,224 | 43 | 15 | 12/23/14/9 | 34 | built |
 | 5 | Proteins: Primary Structure and Biological Functions | 4 | 3,512 | 33 | 16 | 8/19/13/9 | 32 | built |
 | 6 | Proteins: Secondary, Tertiary, and Quaternary Structure | 4 | 2,963 | 53 | 15 | 8/39/16/5 | 41 | built |
-| 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 4 | 3,402 | 45 | 13 | 8/37/9/4 | 38 | built |
-| 10 | Nucleotides and Nucleic Acids | 3 | 2,509 | 32 | 9 | 6/26/5/4 | 25 | built |
+| 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 4 | 3,402 | 49 | 13 | 8/40/10/4 | 38 | built |
+| 10 | Nucleotides and Nucleic Acids | 3 | 2,509 | 37 | 9 | 6/31/5/4 | 25 | built |
 | 11 | Structure of Nucleic Acids | 4 | 4,753 | 56 | 27 | 13/51/15/4 | 56 | built |
 | 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 4 | 3,824 | 34 | 25 | 12/35/11/1 | 43 | built |
 | 13 | Enzymes: Kinetics and Specificity | 5 | 4,465 | 50 | 22 | 14/37/16/5 | 69 | built |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 45 lessons · 639 questions (190 held out for chapter assessments) · 481 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 98 rendered structures · 44 figures.
+**Totals:** 45 lessons · 655 questions (190 held out for chapter assessments) · 481 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 98 rendered structures · 44 figures.

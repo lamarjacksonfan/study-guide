@@ -439,7 +439,7 @@ mc(L1, 1, "Which level of protein structure is the amino acid sequence?",
    ["", "Local backbone patterns.", "The fold of one chain.", "The arrangement of subunits."], concept="Levels of structure", fixed=True)
 mc(L1, 1, "Which property is typical of globular proteins?",
    ["Compact, roughly spherical, hydrophobic side chains inside, usually water soluble", "Long and fibrous, insoluble, structural", "Hydrophobic side chains on the outside, needing detergent", "No tertiary structure"], 0,
-   "§5.1a, Fig. 5.1b (myoglobin).", ["", "That describes fibrous proteins.", "That describes membrane proteins.", "Their fold is their tertiary structure."], concept="Protein classes")
+   "Globular proteins such as myoglobin fold into compact, roughly spherical shapes that bury hydrophobic side chains and display polar ones, so most are water soluble (G&G §5.1a, Fig. 5.1b). Enzymes, transport proteins and antibodies are globular.", ["", "That describes fibrous proteins.", "That describes membrane proteins.", "Their fold is their tertiary structure."], concept="Protein classes")
 mc(L1, 2, "Which forces mainly stabilize secondary, tertiary and quaternary structure?",
    ["Noncovalent interactions: H bonds and ionic, van der Waals and hydrophobic interactions", "Peptide bonds only", "Disulfide bonds only", "Phosphodiester bonds"], 0,
    "§5.1c. 1° structure is covalent; higher levels depend mainly on weak forces (disulfides contribute in some proteins).",
@@ -463,7 +463,7 @@ short(L1, 4, "Explain the difference between conformation and configuration, and
       "**Configuration** is a fixed arrangement of atoms that can only be changed by breaking and remaking covalent bonds: converting L-alanine to D-alanine, or D- to L-glyceraldehyde. **Conformation** is the 3-D shape reached by rotation about single bonds without breaking any: unfolding and refolding a protein, or rotating about the C–C bond of 1,2-dichloroethane (Fig. 5.6).",
       ["Configuration requires breaking covalent bonds", "Conformation changes by bond rotation", "A correct example of each"], pool="a", concept="Conformation vs configuration")
 mc(L1, 2, "Which protein does G&G identify as the most abundant protein in mammals?",
-   ["Collagen", "Hemoglobin", "Myoglobin", "Insulin"], 0, "Fig. 5.1a.", ["", "Abundant in blood but not the most abundant overall.", "Muscle only.", "A small hormone."], pool="a", concept="Fibrous proteins")
+   ["Collagen", "Hemoglobin", "Myoglobin", "Insulin"], 0, "Collagen, the fibrous structural protein of skin, tendon, cartilage and bone, is the most abundant protein in mammals (G&G Fig. 5.1a). Structural proteins are made in bulk; hemoglobin dominates only one tissue (blood).", ["", "Abundant in blood but not the most abundant overall.", "Muscle only.", "A small hormone."], pool="a", concept="Fibrous proteins")
 
 # ================================================================== questions: c5-purify
 mc(L2, 1, "In size-exclusion (gel filtration) chromatography, which proteins elute first?",
@@ -480,7 +480,7 @@ mc(L2, 2, "At what pH is a protein typically least soluble?",
    ["", "Depends on the protein's pI.", "Strongly charged (positive), so more soluble.", "Strongly charged (negative)."], concept="Solubility")
 mc(L2, 2, "What happens to most globular proteins as salt concentration rises above about 1 M?",
    ["They salt out: ions compete for water of solvation and the protein precipitates.", "They salt in and become more soluble.", "They are hydrolyzed.", "Nothing."], 0,
-   "§5.2a.", ["", "Salting in happens at lower salt.", "Salt doesn't break peptide bonds.", "Solubility changes."], concept="Salting out")
+   "At high ionic strength the salt ions bind so much water that too little is left to solvate the protein's surface. Protein–protein interactions then win and the protein precipitates (salting out, G&G §5.2a). Ammonium sulfate fractionation uses this, because proteins salt out at different salt concentrations.", ["", "Salting in happens at lower salt.", "Salt doesn't break peptide bonds.", "Solubility changes."], concept="Salting out")
 mc(L2, 2, "Why is SDS-PAGE able to separate proteins by molecular weight?",
    ["SDS unfolds chains and coats them with negative charge in proportion to length, so only size affects mobility through the gel.", "SDS gives each protein its natural charge.", "SDS separates proteins by pI.", "SDS cross-links proteins of the same size."], 0,
    "Mobility is inversely proportional to log(MW). A reducing agent breaks disulfides so chains run separately.",
@@ -517,26 +517,26 @@ short(L2, 4, "Explain the difference between salting in and salting out in terms
 # ================================================================== questions: c5-sequence
 mc(L3, 1, "Trypsin cleaves peptide bonds on the C-terminal side of which residues?",
    ["Arg and Lys", "Phe, Trp and Tyr", "Met", "Asp and Glu"], 0,
-   "Table 5.2.", ["", "Chymotrypsin.", "CNBr.", "Staphylococcal protease."], concept="Trypsin specificity")
+   "Trypsin's S1 pocket has an Asp at its base that pairs with the positive side chain of Arg or Lys, so it cuts on the C-terminal side of those residues (G&G Table 5.2). It does not cut when the next residue is Pro.", ["", "Cleavage after the aromatic residues Phe, Trp and Tyr is chymotrypsin's specificity.", "Cleavage after Met is done chemically by cyanogen bromide, not by trypsin.", "Cleavage after Asp and Glu is the specificity of staphylococcal (V8) protease, not trypsin."], concept="Trypsin specificity")
 mc(L3, 1, "Cyanogen bromide (CNBr) cleaves on the C-terminal side of:",
    ["Met", "Cys", "Arg", "Trp"], 0,
    "The Met sulfur attacks CNBr; the product leaves a C-terminal homoserine lactone (Fig. 5.11).",
-   ["", "No.", "Trypsin and clostripain.", "Chymotrypsin."], concept="CNBr")
+   ["", "Cys is not a CNBr target; the reaction requires the thioether sulfur of Met, which Cys (a thiol) does not have.", "Trypsin and clostripain.", "Chymotrypsin."], concept="CNBr")
 mc(L3, 2, "Why must reduction of disulfides with DTT be followed by alkylation with iodoacetate?",
    ["To block the free –SH groups so disulfides can't re-form", "To cleave peptide bonds", "To label the N-terminus", "To remove the C-terminal residue"], 0,
-   "§5.3d, Fig. 5.9b.", ["", "Iodoacetate doesn't cleave the backbone.", "That is Edman reagent.", "That is carboxypeptidase."], concept="Disulfide cleavage")
+   "Reduction converts each disulfide into two free –SH groups, which reoxidize in air to re-form disulfides, possibly wrong ones. Iodoacetate alkylates each –SH to a stable carboxymethyl derivative, so the chains stay separated for sequencing (G&G §5.3d, Fig. 5.9b).", ["", "Iodoacetate doesn't cleave the backbone.", "That is Edman reagent.", "That is carboxypeptidase."], concept="Disulfide cleavage")
 mc(L3, 2, "Which carboxypeptidase cleaves only C-terminal Arg or Lys?",
    ["Carboxypeptidase B", "Carboxypeptidase A", "Carboxypeptidase Y", "Trypsin"], 0,
    "§5.3e: A cleaves all except P, D, E, R, K; B only R or K; Y any residue.",
    ["", "A won't cleave Arg or Lys.", "Y cleaves any residue.", "Trypsin is an endopeptidase, not a carboxypeptidase."], concept="Carboxypeptidases")
 mc(L3, 2, "What is the main advantage of Edman degradation for N-terminal analysis?",
    ["It removes and identifies one residue at a time while leaving the rest of the chain intact for further cycles.", "It sequences the C-terminus.", "It hydrolyzes all peptide bonds at once.", "It works without any free amino group."], 0,
-   "§5.3e.", ["", "It works from the N-terminus.", "That would give composition, not sequence.", "It requires a free α-amino group."], concept="Edman degradation")
+   "Phenylisothiocyanate labels only the free N-terminal α-amino group; mild acid then releases just that residue as its PTH derivative, which is identified by chromatography. The shortened chain is left intact for the next cycle, so the sequence is read one residue at a time from the N-terminus (G&G §5.3).", ["", "It works from the N-terminus.", "That would give composition, not sequence.", "It requires a free α-amino group."], concept="Edman degradation")
 num(L3, 2, "A protein with no Pro residues has 7 Lys and 5 Arg, and its C-terminal residue is Ala. How many peptides will trypsin produce?", 13,
     "12 cuts (one after each Lys and Arg) → 13 fragments.", tol=0, abs_tol=0.01, concept="Trypsin fragments")
 order(L3, 3, "Put the steps of the classical sequencing strategy in order.",
       ["Separate the polypeptide chains", "Cleave disulfide bridges", "Identify N- and C-terminal residues", "Fragment with one specific reagent and sequence the pieces", "Fragment with a different reagent", "Reconstruct the sequence from overlaps"],
-      "§5.3b lists these six steps.", kind="concept", concept="Sequencing strategy")
+      "Chains must first be separated and their disulfides cleaved so each can be sequenced alone; end-group analysis tells you how many distinct chains and where each starts. Each chain is then cut two different ways, and the overlapping fragments from the second cut show how the first set connects (G&G §5.3b).", kind="concept", concept="Sequencing strategy")
 mc(L3, 3, "Trypsin fragments of a peptide are: GYK, AFR, LMR. Chymotrypsin fragments: AF, RLMRGY, K. What is the sequence?",
    ["A-F-R-L-M-R-G-Y-K", "G-Y-K-A-F-R-L-M-R", "L-M-R-A-F-R-G-Y-K", "A-F-R-G-Y-K-L-M-R"], 0,
    "AF ends the first chymotryptic piece, so AFR is first. RLMRGY then shows LMR follows AFR and GY(K) follows LMR. K is last.",
@@ -546,7 +546,7 @@ num(L3, 4, "An ESI-MS peak at m/z 1001 corresponds to a protein carrying 20 prot
     "M = n(m/z) − n = 20 × 1001 − 20 = 20,000 Da.", unit="Da", tol=0.005, pool="a", concept="ESI-MS")
 mc(L3, 3, "In MS/MS sequencing, two consecutive fragment ions differ by 71 amu. Using G&G's rule (56 amu backbone + side-chain mass), which residue is it?",
    ["Ala (side chain CH₃ = 15)", "Gly (side chain H = 1)", "Trp (side chain 130)", "Ser (side chain CH₂OH = 31)"], 0,
-   "56 + 15 = 71 → Ala. Gly would give 57; Trp 186; Ser 87.", ["", "57.", "186.", "87."], pool="a", concept="MS/MS")
+   "56 + 15 = 71 → Ala. Gly would give 57; Trp 186; Ser 87.", ["", "Gly would give 56 + 1 = 57 amu, not 71.", "Trp would give 56 + 130 = 186 amu, not 71.", "Ser would give 56 + 31 = 87 amu, not 71."], pool="a", concept="MS/MS")
 tf(L3, 2, "Trypsin will not cleave a Lys–Pro bond.", True,
    "Table 5.2 footnote: trypsin and chymotrypsin don't cleave when Pro contributes the N-atom.", concept="Pro rule")
 mc(L3, 4, "A peptide treated with CNBr gives three fragments, two of which end in homoserine lactone. What can you conclude?",
@@ -567,13 +567,13 @@ mc(L4, 1, "Cytochrome c from humans and from yeast is an example of:",
    "Same protein, different species, common ancestral gene (§5.4a).", ["", "Paralogs are in one species.", "Not a protein relationship.", "Not related."], concept="Orthologs")
 mc(L4, 2, "How many residues differ between human and carp cytochrome c (G&G)?",
    ["18", "0", "10", "> 40"], 0, "§5.4a: chimp 0, sheep 10, rattlesnake 14, carp 18, snail 29, moth 31, yeast/cauliflower > 40.",
-   ["", "Chimpanzee.", "Sheep.", "Yeast or cauliflower."], concept="Cytochrome c")
+   ["", "Zero differences is the chimpanzee, our closest relative in G&G's list.", "Ten differences is the sheep, a fellow mammal; a fish (carp) is more distant.", "More than 40 differences is the distance to yeast or cauliflower, far more distant relatives than a fish."], concept="Cytochrome c")
 mc(L4, 2, "In Merrifield solid-phase synthesis, which end of the peptide is attached to the resin?",
    ["The C-terminus; residues are added at the free N-terminus", "The N-terminus", "A side chain", "Both ends"], 0,
-   "§5.5b. The chain grows C → N.", ["", "The opposite.", "Side chains are protected, not anchored.", "Only one end is anchored."], concept="Solid-phase synthesis")
+   "The C-terminal amino acid is anchored to the resin through its carboxyl. Each new N-protected amino acid is coupled to the free α-amino group, so the chain grows C → N, opposite to ribosomal synthesis. Washing away excess reagent after each step is what makes the solid support useful (G&G §5.5b).", ["", "The opposite.", "Side chains are protected, not anchored.", "Only one end is anchored."], concept="Solid-phase synthesis")
 mc(L4, 2, "Which modification is attached to Ser, Thr or Tyr?",
    ["Phosphorylation", "Prenylation", "Methylation", "Adenylylation"], 0,
-   "Table 5.4.", ["", "Cys (e.g., Ras).", "Lys and Arg.", "Tyr only (glutamine synthetase)."], concept="PTMs")
+   "Kinases transfer the γ-phosphate of ATP to the hydroxyl of Ser, Thr or Tyr (G&G Table 5.4). The three are the only common residues with a side-chain –OH, which is why they are the phosphorylation sites; the added 2− charge is what switches protein activity.", ["", "Cys (e.g., Ras).", "Lys and Arg.", "Tyr only (glutamine synthetase)."], concept="PTMs")
 mc(L4, 2, "Heme in hemoglobin and FAD in flavoproteins are examples of:",
    ["Prosthetic groups in conjugated proteins", "Post-translational cleavage", "Amino acid side chains", "Signal sequences"], 0,
    "Nonprotein parts that participate in function are prosthetic groups (Table 5.5).",

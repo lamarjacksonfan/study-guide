@@ -235,6 +235,19 @@ fig("bohr", bohr_fig(),
 # ================================================================== LESSON 1
 L1 = lesson(
     id="c15-factors", ch=15, sec="15.1", pages="511–516", minutes=45,
+    socratic=[
+        ("Most enzymes have Km close to the cellular substrate concentration. Why is that useful for control?",
+         "At [S] ≈ Km the rate is sensitive to changes in [S]: if substrate rises or falls, so does the rate. An enzyme saturated far above Km would ignore changes in supply."),
+        ("A cell can change enzyme activity by making more enzyme or by changing each enzyme's activity. When would it use each?",
+         "Changing the amount (gene expression, degradation) takes hours and suits long-term adaptation such as diet. Allosteric and covalent control act within seconds to minutes and suit rapid responses such as exercise or a hormone signal."),
+        ("Why does feedback inhibition usually act at the first committed step of a pathway?",
+         "Blocking the first committed step stops the whole pathway without building up intermediates that would be wasted or toxic, and it saves the energy and carbon that later steps would consume."),
+    ],
+    feynman=[
+        "List the control mechanisms G&G names and rank them by speed and reversibility.",
+        "Explain zymogen activation and why it is irreversible.",
+        "Explain how LDH isozymes suit heart and skeletal muscle.",
+    ],
     prereq=["c13-mm"], related=["c15-allo", "c15-covalent", "c14-serine"],
     title="What controls enzyme activity: availability, genetics, allostery, covalent modification, zymogens and isozymes",
     objectives=[
@@ -378,6 +391,19 @@ cards(L1, "cloze", [
 # ================================================================== LESSON 2
 L2 = lesson(
     id="c15-allo", ch=15, sec="15.2", pages="516–519", minutes=55,
+    socratic=[
+        ("In the MWC model, substrate binds only the R state. How does that produce cooperativity?",
+         "Each substrate bound shifts the T⇌R equilibrium toward R. Because all subunits switch together, the remaining empty sites are now more likely to be in the high-affinity R form, so later substrates bind more easily: a sigmoid curve."),
+        ("An allosteric inhibitor raises K₀.₅. In MWC terms, what is it doing?",
+         "It binds the T state preferentially, pulling the equilibrium toward low-affinity T, so more substrate is needed to reach half-saturation."),
+        ("Which model can explain negative cooperativity, and why can the other not?",
+         "Only KNF. In KNF, binding induces a change in one subunit that can lower its neighbors' affinity. MWC assumes ligand only selects among pre-existing states, which can only increase the affinity of the remaining sites."),
+    ],
+    feynman=[
+        "Explain cooperativity in your own words using a sigmoid curve.",
+        "State the assumptions of the MWC model and of the KNF model, then compare them.",
+        "Explain why a sigmoid response makes an enzyme a better switch than a hyperbolic one.",
+    ],
     prereq=["c15-factors"], related=["c15-covalent", "c15-hb", "c13-mm"],
     title="Allosteric regulation: sigmoid kinetics, cooperativity, and the MWC and KNF models",
     objectives=[
@@ -537,6 +563,19 @@ cards(L2, "cloze", [
 # ================================================================== LESSON 3
 L3 = lesson(
     id="c15-covalent", ch=15, sec="15.4", pages="519–528", minutes=60,
+    socratic=[
+        ("Glycogen phosphorylase b is activated by AMP. Phosphorylase a is active almost regardless of AMP. Why does this make sense physiologically?",
+         "AMP signals low energy inside the muscle cell, so phosphorylase b responds to local need. Phosphorylation, triggered by hormones such as epinephrine, overrides that local control to release glucose for fight-or-flight."),
+        ("How does a hormone acting on the cell surface produce a huge increase in glycogen breakdown inside?",
+         "Through a cascade: one hormone-bound receptor activates many G proteins, each adenylyl cyclase makes many cAMP, each PKA phosphorylates many phosphorylase kinase molecules, and each of those activates many phosphorylase molecules. Each step multiplies the signal."),
+        ("Why must every phosphorylation switch have a phosphatase?",
+         "To turn the signal off. Without dephosphorylation (PP1 for phosphorylase), the enzyme would stay locked in one state after the hormone was gone."),
+    ],
+    feynman=[
+        "Explain how PKA's regulatory subunits keep it inactive and how cAMP releases the catalytic subunits.",
+        "Walk through the epinephrine → glycogen breakdown cascade, naming each enzyme.",
+        "Explain how phosphorylation of Ser14 switches phosphorylase from T to R.",
+    ],
     prereq=["c15-allo"], related=["c15-hb", "c14-serine", "c7-poly"],
     title="Covalent modification: reversible phosphorylation, protein kinases, and glycogen phosphorylase as the combined example",
     objectives=[
@@ -709,6 +748,20 @@ cards(L3, "mechanism", [
 # ================================================================== LESSON 4
 L4 = lesson(
     id="c15-hb", ch=15, sec="15.6", pages="528–540", minutes=65,
+    socratic=[
+        ("Why is a sigmoid O₂-binding curve better for O₂ delivery than myoglobin's hyperbola?",
+         "Hemoglobin's curve is steep between lung and tissue pO₂, so it loads almost fully in the lungs and releases a large fraction in tissues. Myoglobin, with P₅₀ ≈ 1 torr, would stay nearly saturated in tissues and deliver little."),
+        ("During exercise, muscle produces CO₂ and H⁺. How does that help O₂ delivery?",
+         "H⁺ protonates His β146 and other groups that form salt bridges in the T state, and CO₂ forms carbamates on the N-termini. Both stabilize T, lowering O₂ affinity (the Bohr effect), so more O₂ is released where it is needed."),
+        ("Fetal hemoglobin binds 2,3-BPG weakly. Why does that matter?",
+         "HbF has γ chains with Ser instead of His at position 143, removing a positive charge in the BPG pocket. With BPG bound less, HbF stays in a higher-affinity state and can take O₂ from maternal HbA across the placenta."),
+    ],
+    feynman=[
+        "Explain cooperativity in hemoglobin starting from the iron moving into the heme plane.",
+        "Explain the Bohr effect, CO₂ and 2,3-BPG as three ways to stabilize the T state.",
+        "Explain how the Glu β6 → Val mutation causes sickling.",
+        "Use the Hill equation to estimate saturation in lungs (100 torr) and tissues (40 torr).",
+    ],
     prereq=["c15-allo"], related=["c15-covalent", "c6-quaternary", "c5-function"],
     title="Hemoglobin and myoglobin: cooperative O₂ binding, the T→R switch, the Bohr effect and 2,3-BPG",
     objectives=[

@@ -203,6 +203,33 @@ for l in LESSONS:
     ))
 
 # ------------------------------------------------------------------ questions
+# Practice drills filter on tags. A question keeps its authored kind and also gains
+# tags inferred from what it actually asks: a drawn molecule in the stem or choices
+# (structure), reading a plot (graph), interpreting a lab result (experiment), or a
+# patient/drug scenario (clinical). Authors can add tags=[...] explicitly.
+TAG_RX = {
+    "graph": re.compile(r"\b(plot(ted)?|graph|curve|Lineweaver|double-reciprocal|[xy]-intercept|slope|sigmoid(al)?|hyperbol(a|ic))\b", re.I),
+    "experiment": re.compile(r"\b(experiment\w*|researcher|investigator|assay(ed)?|you (measure|observe|add|mix|run|treat|isolate)|measured|gel|electrophoresis|chromatograph\w*|SDS|sequencing|is observed|results?|data)\b", re.I),
+    "clinical": re.compile(r"\b(patient|disease|deficien\w*|disorder|syndrome|drug|clinical(ly)?|diagnos\w*|an(a)?emia|diabet\w*|poison\w*|antibiotic|toxin|cancer|tumou?r)\b", re.I),
+}
+
+
+def infer_tags(q, out):
+    tags = {q["kind"]} | set(q.get("tags", []))
+    txt = plain(q["stem"]) + " " + " ".join(plain(c) for c in q.get("choices", []))
+    drawn = lambda h: "<svg" in h or "class='m" in h
+    if drawn(out["stem"]) or any(drawn(c) for c in out.get("choices", [])):
+        tags.add("structure")
+    if q["t"] == "num":
+        tags.add("calc")
+    if q["t"] == "order":
+        tags.add("sequence")
+    for k, rx in TAG_RX.items():
+        if rx.search(txt):
+            tags.add(k)
+    return sorted(tags)
+
+
 q_out = []
 LV_OK = {1, 2, 3, 4}
 for q in QUESTIONS:
@@ -221,6 +248,9 @@ for q in QUESTIONS:
             errors.append(f"{w}: wrong-explanations length {len(q['wrong'])} != choices {len(q['choices'])}")
         if len(set(q["choices"])) != len(q["choices"]):
             errors.append(f"{w}: duplicate choices")
+        for i, x in enumerate(q["wrong"]):
+            if i != q["ans"] and not plain(x).strip():
+                errors.append(f"{w}: distractor {i} ({plain(q['choices'][i])[:40]}) has no explanation")
         # Authors may list the key first; the order is permuted deterministically (seeded by the
         # stable question id) so the correct letter is spread across A-D. fixed=True keeps order
         # for choices that refer to each other ("both A and B") or are naturally ordered.
@@ -253,6 +283,7 @@ for q in QUESTIONS:
         base.update(items=[mdi(x, w) for x in q["items"]])
     else:
         errors.append(f"{w}: unknown type {q['t']}")
+    base["tags"] = infer_tags(q, base)
     q_out.append(base)
 
 # ------------------------------------------------------------------ cards

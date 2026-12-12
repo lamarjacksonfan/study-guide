@@ -460,7 +460,7 @@ mc(L2, 1, "What is the net charge of glycine at pH 1?",
    ["", "That is the zwitterion, between pH ~2.3 and ~9.6.", "That is above pH 9.6.", "Glycine has only one positive group."], concept="Net charge", fixed=True)
 mc(L2, 1, "Typical pKa values of the α-COOH and α-NH₃⁺ groups of amino acids are, respectively:",
    ["about 2 and about 9–10", "about 4.8 and about 7", "about 9 and about 2", "about 7 and about 14"], 0,
-   "Table 4.1: pK₁ 2.0–2.4, pK₂ 9.0–9.8.",
+   "G&G Table 4.1: pK₁ (α-COOH) is 2.0–2.4 and pK₂ (α-NH₃⁺) is 9.0–9.8. The nearby positive α-amino group makes the carboxyl far more acidic than acetic acid (pKa 4.76). At pH 7 both groups are therefore ionized and free amino acids are zwitterions.",
    ["", "4.76 is acetic acid; α-COOH is much more acidic.", "Reversed.", "Not amino acid values."], concept="pKa values")
 num(L2, 2, "Calculate the isoelectric point of glycine (pK₁ 2.3, pK₂ 9.6).", 5.95,
     "pI = (2.3 + 9.6)/2 = 5.95.", abs_tol=0.03, concept="pI", hints=["No ionizable side chain: average the two pKa values."])
@@ -507,7 +507,7 @@ mc(L2, 3, "Which amino acid has a pI closest to 7.6?",
 mc(L3, 1, "Which common amino acid is not chiral?",
    ["Glycine", "Alanine", "Proline", "Cysteine"], 0,
    "Glycine's α-carbon carries two H atoms, so it has only three different groups.",
-   ["", "Chiral (CH₃, H, NH₃⁺, COO⁻).", "Chiral.", "Chiral (and R in CIP terms)."], concept="Chirality")
+   ["", "Chiral (CH₃, H, NH₃⁺, COO⁻).", "Proline's α-carbon carries four different groups (H, COO⁻, the ring N and a ring CH₂), so it is chiral even though its side chain loops back onto the amino N.", "Chiral (and R in CIP terms)."], concept="Chirality")
 mc(L3, 2, "An L-amino acid rotates plane-polarized light to the right. What can you conclude?",
    ["Nothing about D/L from the rotation: L-amino acids can be (+) or (−).", "It must actually be D.", "All L-amino acids are dextrorotatory.", "Its R/S label must be R."], 0,
    "§4.4a: optical rotation depends on the side chain and pH; it isn't tied to configuration (e.g., L(+)-leucine).",
@@ -515,7 +515,7 @@ mc(L3, 2, "An L-amino acid rotates plane-polarized light to the right. What can 
 mc(L3, 2, "Where are D-amino acids found in nature, according to G&G?",
    ["Peptide antibiotics such as gramicidin and actinomycin D, and some bacterial cell walls", "All human enzymes", "Hemoglobin", "Histones"], 0,
    "§4.4b: natural proteins use L; D-residues appear in peptide antibiotics and microbial cell walls.",
-   ["", "Human proteins use L.", "L only.", "L only."], concept="D-amino acids")
+   ["", "Human proteins use L.", "Hemoglobin is made on ribosomes like every other human protein, so all its residues are L.", "Histones are ordinary ribosomally made proteins, built only from L-amino acids."], concept="D-amino acids")
 fill(L3, 2, "In the (R,S) system, L-threonine is (2S,3___)-threonine.", ["R"], "G&G §4.4b: L-threonine = (2S,3R)-threonine.", concept="R/S nomenclature")
 mc(L3, 3, "Most L-amino acids are (S), but L-cysteine is (R). Why?",
    ["The side chain's sulfur gives –CH₂SH a higher priority than –COO⁻, changing the order of priorities, not the geometry.", "L-cysteine has the opposite geometry to other L-amino acids.", "Cysteine is not chiral.", "R/S depends on optical rotation."], 0,
@@ -529,7 +529,7 @@ tf(L3, 2, "Some amino acids absorb visible light, which is why protein solutions
    "None of the amino acids absorb visible light (§4.5). Colored proteins owe their color to bound groups such as heme.", concept="Spectroscopy")
 mc(L3, 2, "Which amino acids have two chiral centers?",
    ["Isoleucine, threonine, hydroxyproline and hydroxylysine", "Glycine and alanine", "Serine and cysteine", "Leucine and valine"], 0,
-   "§4.4b names these four.",
+   "Isoleucine and threonine have a second stereocenter at Cβ (four different groups there), and the modified residues 4-hydroxyproline and 5-hydroxylysine gain one where the OH is added (G&G §4.4b). Leu and Val have two identical methyls at the branch, so only Cα is chiral.",
    ["", "Gly has none; Ala has one.", "One each.", "One each: Leu's and Val's β/γ carbons carry identical methyl groups."], concept="Stereoisomers")
 mc(L3, 3, "Which method does G&G describe for identifying the PTH-amino acids released in Edman sequencing?",
    ["Reversed-phase HPLC with UV detection", "Optical rotation", "NMR of the intact protein", "Mass spectrometry of the whole cell"], 0,
@@ -557,7 +557,7 @@ mc(L4, 2, "How many backbone rotational degrees of freedom does each amino acid 
    "The C–N peptide bond can't rotate freely, leaving N–Cα and Cα–C (§4.7a). These are φ and ψ in Ch 6.",
    ["", "The C–N bond is restricted.", "There are two.", "Two bonds rotate."], concept="Backbone flexibility")
 tf(L4, 1, "In water, the equilibrium for peptide bond formation favors hydrolysis, so making peptide bonds requires energy input.", True,
-   "§4.1b.", concept="Peptide bond thermodynamics")
+   "True. Forming a peptide bond releases water, and in aqueous solution the equilibrium lies toward hydrolysis (G&G §4.1b). Cells therefore pay for peptide bonds with energy input (activated aminoacyl-tRNAs on the ribosome). Peptides persist anyway because uncatalyzed hydrolysis is extremely slow.", concept="Peptide bond thermodynamics")
 mc(L4, 3, "A protein is hydrolyzed in 6 N HCl at 110 °C for 24 h. Which result is expected?",
    ["Asn and Gln appear as Asp and Glu, with released NH₄⁺, and Trp is destroyed.", "All 20 amino acids are recovered unchanged.", "Asp is converted to Asn.", "Val–Ile bonds hydrolyze fastest."], 0,
    "§4.7d: amide side chains are acid-labile; Trp is destroyed; Ser/Thr are slowly destroyed; Val and Ile bonds hydrolyze slowly.",
@@ -568,7 +568,7 @@ mc(L4, 2, "Hemoglobin has two α chains and two β chains. How is it classified?
    ["", "That would need identical chains.", "It has four chains.", "It is a large protein."], concept="Quaternary terms")
 mc(L4, 3, "Why is the polypeptide backbone polar even though it carries no net charge between the termini?",
    ["Resonance puts partial charges of about +0.28 on the amide N and −0.28 on the carbonyl O, giving each peptide group a permanent dipole.", "Every residue's side chain is charged.", "Peptide bonds are ionic.", "The α-carbons carry negative charges."], 0,
-   "§4.7b.",
+   "Resonance gives the C–N bond partial double-bond character and separates charge: about +0.28 on the amide N and −0.28 on the carbonyl O (G&G §4.7). Each peptide group is a permanent dipole, so the backbone is polar along its whole length, and these dipoles are what form backbone H bonds in helices and sheets.",
    ["", "Many side chains are nonpolar.", "They are covalent.", "α-carbons are not charged."], concept="Backbone polarity")
 num(L4, 2, "Using G&G's numbers, by how many nanometers is the peptide C–N bond shorter than a typical C–N single bond?", 0.012,
     "0.145 − 0.133 = 0.012 nm.", unit="nm", tol=0.05, pool="a", concept="Bond lengths")
@@ -633,3 +633,53 @@ cards(L4, "basic", [
 cards(L4, "compare", [
     ("Homomultimer vs heteromultimer", "Homo: identical chains (α₂). Hetero: different chains (α₂β₂)."),
 ])
+
+
+# ------------------------------------------------------------------ structure reading
+# Each item shows a drawn structure (pH 7 forms, as G&G draws them) and asks the
+# student to read it. These feed the Structures drill.
+mc(L1, 2, "{M:Histidine (pH 7)}\n\nWhich amino acid is drawn (side chain shown at pH 7)?",
+   ["Histidine", "Tryptophan", "Proline", "Lysine"], 0,
+   "The side chain is a five-membered imidazole ring (two ring N atoms) attached through a CH₂: histidine. Its ring pKa is about 6.0, so at pH 7 most side chains are neutral, as drawn.",
+   ["", "Tryptophan's side chain is the larger indole: a benzene ring fused to a five-membered ring with only one N.",
+    "Proline's ring includes the backbone α-N itself; here the α-amino group is free and the ring hangs off the side chain.",
+    "Lysine's side chain is a straight four-carbon chain ending in –NH₃⁺, with no ring."], kind="structure")
+mc(L1, 2, "{M:Tryptophan (pH 7)}\n\nWhich amino acid is drawn?",
+   ["Tryptophan", "Phenylalanine", "Tyrosine", "Histidine"], 0,
+   "The side chain is an indole (a benzene ring fused to a five-membered ring containing N–H): tryptophan, the largest amino acid and the main absorber at 280 nm.",
+   ["", "Phenylalanine has a single benzene ring with no N in the side chain.",
+    "Tyrosine is a single benzene ring carrying an –OH (phenol), with no fused second ring.",
+    "Histidine has one five-membered imidazole ring with two N atoms, not a fused bicyclic system."], kind="structure")
+mc(L1, 2, "{M:Aspartic acid (pH 7)}\n\nWhich amino acid is drawn?",
+   ["Aspartate", "Glutamate", "Asparagine", "Glutamine"], 0,
+   "One CH₂ separates the α-carbon from a side-chain carboxylate (–COO⁻): aspartate. Glutamate has two CH₂ groups.",
+   ["", "Glutamate's side chain has two CH₂ groups before the carboxylate (–CH₂–CH₂–COO⁻).",
+    "Asparagine has an amide (–CONH₂) where this structure has a charged carboxylate.",
+    "Glutamine has both an extra CH₂ and an amide instead of a carboxylate."], kind="structure")
+mc(L1, 2, "{M:Glutamine (pH 7)}\n\nWhich amino acid is drawn?",
+   ["Glutamine", "Glutamate", "Asparagine", "Lysine"], 0,
+   "Two CH₂ groups lead to a side-chain amide (–CONH₂): glutamine. The amide is polar but uncharged at any physiological pH.",
+   ["", "Glutamate ends in a charged carboxylate (–COO⁻), not an amide.",
+    "Asparagine's amide is one CH₂ closer to the α-carbon.",
+    "Lysine ends in an amine (–NH₃⁺) after four CH₂ groups, not an amide."], kind="structure")
+mc(L1, 2, "{M:Cysteine (pH 7)}\n\nWhich amino acid is drawn?",
+   ["Cysteine", "Serine", "Methionine", "Threonine"], 0,
+   "The side chain is –CH₂–SH, a thiol: cysteine. Two cysteines can be oxidized to a disulfide (cystine).",
+   ["", "Serine has –CH₂–OH: the same shape but O instead of S.",
+    "Methionine's sulfur is a thioether inside the chain (–CH₂–CH₂–S–CH₃), not a terminal –SH.",
+    "Threonine has a hydroxyl on a branched β-carbon (–CH(OH)–CH₃) and no sulfur."], kind="structure")
+mc(L3, 3, "{M:Isoleucine (pH 7)}\n\nHow many chiral centers does the amino acid drawn have?",
+   ["Two", "One", "None", "Three"], 0,
+   "This is isoleucine. Cα carries H, NH₃⁺, COO⁻ and the side chain, and Cβ carries H, CH₃, CH₂CH₃ and Cα: four different groups each, so two stereocenters (G&G §4.4b).",
+   ["", "Cα is not the only stereocenter: Cβ also carries four different groups (H, CH₃, ethyl, Cα).",
+    "Only glycine has no chiral center; this molecule has two.",
+    "The remaining carbons each carry two or three H atoms, so none of them is a stereocenter."], kind="structure")
+mc(L4, 3, "{M:Proline (pH 7)}\n\nWhen the amino acid drawn is in the middle of an α-helix, it tends to break the helix. Which structural feature explains this?",
+   ["Its α-amino N is part of the ring, so as a residue it has no N–H to donate a helix H bond and its φ angle is locked",
+    "It has no chiral center",
+    "Its side chain is charged at pH 7",
+    "It cannot form peptide bonds"], 0,
+   "This is proline: its side chain bonds back to the α-N, forming a ring. In a peptide the N has no H, so the backbone H bond of the helix is missing, and the ring fixes φ near −60°, causing a kink (G&G §6.3).",
+   ["", "Proline's α-carbon carries four different groups, so it is chiral (L-proline).",
+    "The ring is a saturated hydrocarbon; proline's side chain is nonpolar and uncharged.",
+    "Proline forms ordinary peptide bonds; its N becomes a tertiary amide."], kind="structure")

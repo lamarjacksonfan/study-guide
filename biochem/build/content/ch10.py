@@ -350,36 +350,36 @@ Why does mild acid strip purines but leave the backbone? Under these gentle cond
 
 # ================================================================== questions: c10-bases
 mc(L1, 1, "Which bases are purines?",
-   ["Adenine and guanine", "Cytosine and thymine", "Uracil and cytosine", "Adenine and cytosine"], 0, "§10.1a.",
+   ["Adenine and guanine", "Cytosine and thymine", "Uracil and cytosine", "Adenine and cytosine"], 0, "Purines have a fused two-ring (pyrimidine + imidazole) skeleton: adenine and guanine. Cytosine, thymine and uracil are single-ring pyrimidines (G&G §10.1a).",
    ["", "Pyrimidines.", "Pyrimidines.", "Cytosine is a pyrimidine."], concept="Bases", fixed=True)
 mc(L1, 1, "Thymine differs from uracil by…",
-   ["A methyl group at C-5", "An amino group at C-4", "A second ring", "A hydroxyl at C-2′"], 0, "§10.1a: thymine is 5-methyluracil.",
+   ["A methyl group at C-5", "An amino group at C-4", "A second ring", "A hydroxyl at C-2′"], 0, "Thymine is 5-methyluracil: the same pyrimidine ring with a methyl group at C-5 (G&G §10.1a). DNA uses T while RNA uses U.",
    ["", "That makes cytosine.", "Both are one-ring pyrimidines.", "That's a sugar position, not a base."], concept="Bases", fixed=True)
 mc(L1, 2, "To which base atom is C-1′ of the sugar attached in a purine nucleoside?",
-   ["N-9", "N-1", "N-3", "N-7"], 0, "§10.2.",
+   ["N-9", "N-1", "N-3", "N-7"], 0, "The β-N-glycosidic bond joins C-1′ of the sugar to N-9 of a purine or N-1 of a pyrimidine (G&G §10.2).",
    ["", "That's the pyrimidine attachment site.", "Not the glycosidic N.", "N-7 is in the imidazole ring but isn't the attachment site."], concept="Nucleosides", mistake="Using N-1 for purines.")
 mc(L1, 2, "Which compound is a nucleoside?",
-   ["Adenosine", "Adenine", "AMP", "ATP"], 0, "§10.2: base + sugar.",
+   ["Adenosine", "Adenine", "AMP", "ATP"], 0, "A nucleoside is a base joined to a pentose by an N-glycosidic bond, with no phosphate: adenosine (G&G §10.2). Adding phosphate makes a nucleotide (AMP, ATP).",
    ["", "Just the base.", "A nucleotide (has phosphate).", "A nucleotide."], concept="Nucleosides")
 mc(L1, 2, "At pH 7, which statement about tautomers is correct?",
-   ["The keto forms of U, T and G strongly predominate", "The enol forms predominate", "Cytosine is mainly in its imino form", "Tautomers have identical H-bonding patterns"], 0, "§10.1b.",
+   ["The keto forms of U, T and G strongly predominate", "The enol forms predominate", "Cytosine is mainly in its imino form", "Tautomers have identical H-bonding patterns"], 0, "At neutral pH the keto (lactam) forms of uracil, thymine and guanine and the amino forms of adenine and cytosine strongly predominate (G&G §10.1b). Watson–Crick pairing depends on these forms; a rare tautomer would mispair.",
    ["", "The opposite.", "The amino form predominates (N-3 pKa 4.5).", "Different tautomers have different donor/acceptor patterns."], concept="Tautomers")
 mc(L1, 2, "Why do nucleic acid solutions absorb UV light near 260 nm?",
-   ["The aromatic purine and pyrimidine rings absorb there", "The phosphate groups absorb there", "Ribose absorbs there", "The phosphodiester bonds absorb there"], 0, "§10.1b.",
+   ["The aromatic purine and pyrimidine rings absorb there", "The phosphate groups absorb there", "Ribose absorbs there", "The phosphodiester bonds absorb there"], 0, "The aromatic, conjugated rings of the purines and pyrimidines absorb strongly near 260 nm (G&G §10.1b). This is the basis of measuring DNA concentration at A₂₆₀ and of the hyperchromic effect on melting.",
    ["", "Phosphate doesn't absorb near 260 nm.", "Sugars don't absorb there.", "Not the chromophore."], concept="UV absorbance")
 mc(L1, 2, "What is the net charge of a nucleoside 5′-monophosphate at pH 7.4?",
    ["About −2", "0", "−1", "+1"], 0, "§10.3: pK₁ ≤ 1, pK₂ ≈ 6, so both phosphate protons are mostly off above pH 6.",
    ["", "The phosphate is ionized.", "Above pK₂ ≈ 6, the second proton is mostly off too.", "Phosphate is negative."], concept="Nucleotides")
 mc(L1, 2, "In ATP, which bonds are phosphoric anhydride bonds?",
-   ["α–β and β–γ phosphate linkages", "The sugar–α-phosphate bond", "The N-glycosidic bond", "The 3′-OH ester"], 0, "§10.3b.",
+   ["α–β and β–γ phosphate linkages", "The sugar–α-phosphate bond", "The N-glycosidic bond", "The 3′-OH ester"], 0, "The α-phosphate is esterified to the 5′-OH of ribose; the α–β and β–γ linkages join two phosphoric acids and are anhydrides (G&G §10.3b). Their hydrolysis releases the large free energy used in metabolism.",
    ["", "That's a phosphate ester.", "That joins base and sugar.", "ATP's phosphates are on 5′."], concept="NTPs")
 mc(L1, 2, "Which NTP is used mainly to drive protein synthesis?",
-   ["GTP", "ATP", "CTP", "UTP"], 0, "§10.3d.",
+   ["GTP", "ATP", "CTP", "UTP"], 0, "G&G §10.3d: ATP is the central energy currency, GTP powers protein synthesis (and signaling G proteins), UTP activates sugars (UDP-glucose), and CTP drives lipid synthesis (CDP-intermediates).",
    ["", "Central energy metabolism.", "Phospholipid synthesis.", "Activated sugars."], concept="NTPs")
 mc(L1, 3, "Why are pyrimidine nucleosides always in the anti conformation?",
-   ["The 2-O of the pyrimidine would clash with the sugar in syn", "Pyrimidines lack N-9", "Anti is required for phosphorylation", "Pyrimidines are not planar"], 0, "Fig. 10.9 legend.",
+   ["The 2-O of the pyrimidine would clash with the sugar in syn", "Pyrimidines lack N-9", "Anti is required for phosphorylation", "Pyrimidines are not planar"], 0, "In the syn orientation the C-2 carbonyl O of a pyrimidine would sit over the sugar and clash with it, so pyrimidine nucleosides adopt anti (G&G Fig. 10.9). Purines can rotate to syn, as G does in Z-DNA.",
    ["", "True but not the reason.", "Not the reason.", "Pyrimidines are planar."], pool="a", concept="Nucleosides")
-fill(L1, 1, "A nucleotide in which one phosphate is esterified to both the 3′- and 5′-OH groups of ribose is a ______ nucleotide.", ["cyclic"], "§10.3a: cAMP, cGMP.", concept="Cyclic nucleotides")
+fill(L1, 1, "A nucleotide in which one phosphate is esterified to both the 3′- and 5′-OH groups of ribose is a ______ nucleotide.", ["cyclic"], "A single phosphate esterified to both the 3′- and 5′-OH forms a ring: a cyclic nucleotide such as cAMP or cGMP, the classic second messengers (G&G §10.3a).", concept="Cyclic nucleotides")
 num(L1, 3, "Using G&G's pKa of 4.5 for N-3 of cytosine, what fraction of cytosine is protonated at N-3 at pH 7.5? (Enter as a percentage.)", 0.1,
     "Ratio protonated/unprotonated = 10^(pKa − pH) = 10⁻³, so ≈ 0.1%. N-3 is essentially unprotonated and acts as an H-bond acceptor.", unit="%", abs_tol=0.02, pool="a", concept="Tautomers")
 tf(L1, 2, "The base of an NTP is directly involved in phosphoryl group transfer reactions.", False,
@@ -390,10 +390,10 @@ short(L1, 4, "Explain why ATP, GTP, CTP and UTP have similar energy content yet 
 
 # ================================================================== questions: c10-na
 mc(L2, 1, "Nucleotides in a nucleic acid are joined by…",
-   ["3′→5′ phosphodiester bridges", "Peptide bonds", "Glycosidic bonds between bases", "2′→5′ anhydride bonds"], 0, "§10.4.",
+   ["3′→5′ phosphodiester bridges", "Peptide bonds", "Glycosidic bonds between bases", "2′→5′ anhydride bonds"], 0, "Each phosphate is esterified to the 3′-OH of one nucleotide's sugar and the 5′-OH of the next, a 3′→5′ phosphodiester bridge that forms the sugar–phosphate backbone (G&G §10.4).",
    ["", "Proteins.", "Bases aren't linked to each other covalently.", "Not the standard linkage."], concept="Backbone", fixed=True)
 mc(L2, 1, "By convention, nucleic acid sequences are written…",
-   ["5′ → 3′", "3′ → 5′", "N → C", "Either way, unlabeled"], 0, "§10.4.",
+   ["5′ → 3′", "3′ → 5′", "N → C", "Either way, unlabeled"], 0, "Sequences are written from the 5′ end (free 5′-phosphate) to the 3′ end (free 3′-OH), the direction in which nucleic acids are synthesized (G&G §10.4).",
    ["", "Opposite of convention.", "That's proteins.", "The convention is 5′ → 3′."], concept="Backbone")
 num(L2, 2, "A double-stranded DNA contains 22% guanine. What percentage is adenine?", 28,
     "G = C = 22%, so G + C = 44%; A + T = 56%; A = 28%.", unit="%", abs_tol=0.2, concept="Chargaff")
@@ -404,66 +404,66 @@ mc(L2, 2, "Why must base pairs in the double helix be one purine with one pyrimi
    ["Only purine–pyrimidine pairs give the constant ~1.1 nm backbone-to-backbone distance", "Purines can't form H bonds with each other", "Pyrimidines are charged", "Purines only exist in RNA"], 0, "§10.5a: A:T 1.11 nm, G:C 1.08 nm.",
    ["", "Purines can H bond, but a Pur–Pur pair is too wide.", "Bases are uncharged at pH 7.", "Both nucleic acids contain purines."], concept="Base pairing")
 mc(L2, 2, "Every tRNA ends at its 3′ terminus with…",
-   ["-CCA, with the amino acid esterified to the 3′-OH of the terminal A", "A poly(A) tail", "A 5′ cap", "-UUU"], 0, "§10.5b.",
-   ["", "That's eukaryotic mRNA.", "Not described for tRNA here.", "No."], concept="tRNA")
+   ["-CCA, with the amino acid esterified to the 3′-OH of the terminal A", "A poly(A) tail", "A 5′ cap", "-UUU"], 0, "All tRNAs end in 3′-CCA, and the amino acid is attached as an ester to the 3′-OH (or 2′-OH) of the terminal adenosine (G&G §10.5b).",
+   ["", "That's eukaryotic mRNA.", "Not described for tRNA here.", "There is no –UUU end on tRNAs; all tRNAs share the 3′-CCA acceptor sequence."], concept="tRNA")
 mc(L2, 2, "How does a miRNA differ from an siRNA?",
-   ["miRNA blocks translation without degrading the mRNA; siRNA leads to mRNA degradation", "miRNA is much longer (> 200 nt)", "miRNA catalyzes peptide bonds", "siRNA acts only on DNA"], 0, "§10.5b.",
+   ["miRNA blocks translation without degrading the mRNA; siRNA leads to mRNA degradation", "miRNA is much longer (> 200 nt)", "miRNA catalyzes peptide bonds", "siRNA acts only on DNA"], 0, "Both are ~22-nt RNAs loaded into RNA-induced silencing complexes. miRNAs pair imperfectly with mRNA and mainly block translation; siRNAs pair perfectly and direct cleavage of the target mRNA (G&G §10.5b).",
    ["", "Both are ~21–23 nt; lncRNAs are > 200.", "That's rRNA.", "siRNAs target mRNAs."], concept="Regulatory RNA")
 mc(L2, 2, "Which RNA makes up more than 80% of cellular RNA?",
-   ["rRNA", "mRNA", "tRNA", "snRNA"], 0, "§10.5b.",
+   ["rRNA", "mRNA", "tRNA", "snRNA"], 0, "Ribosomal RNA accounts for more than 80% of total cellular RNA, because each cell has very many ribosomes (G&G §10.5b). mRNA is a few percent despite its central role.",
    ["", "A small fraction.", "Abundant but less than rRNA.", "1–10% of ribosome numbers."], concept="RNA classes")
 mc(L2, 3, "Why does DNA contain thymine rather than uracil?",
-   ["So that U arising from cytosine deamination can be recognized and repaired", "Thymine pairs with G", "Uracil can't be made by cells", "Thymine absorbs more UV"], 0, "§10.5c.",
+   ["So that U arising from cytosine deamination can be recognized and repaired", "Thymine pairs with G", "Uracil can't be made by cells", "Thymine absorbs more UV"], 0, "Cytosine spontaneously deaminates to uracil. Because DNA normally uses T, any U found in DNA is recognized as damage and repaired; if U were a normal DNA base, these mutations could not be told apart (G&G §10.5c).",
    ["", "T pairs with A.", "Cells make uracil (RNA).", "Not the reason."], concept="DNA vs RNA")
 mc(L2, 3, "Which feature makes RNA susceptible to alkaline hydrolysis?",
-   ["The 2′-OH, which attacks the adjacent phosphorus", "Uracil", "Single-strandedness", "The 5′-phosphate"], 0, "§10.5c, Fig. 10.26.",
+   ["The 2′-OH, which attacks the adjacent phosphorus", "Uracil", "Single-strandedness", "The 5′-phosphate"], 0, "In base the 2′-OH of RNA is deprotonated and attacks the neighboring phosphorus, forming a 2′,3′-cyclic phosphate and cutting the chain. DNA has no 2′-OH and is stable in base (G&G §10.5c, Fig. 10.26).",
    ["", "Bases aren't involved.", "Not the chemical reason.", "Not the attacking group."], concept="DNA vs RNA")
 mc(L2, 2, "How do histones bind DNA?",
-   ["Their many Arg and Lys residues interact electrostatically with the phosphates", "Covalent bonds to bases", "Hydrophobic insertion between base pairs", "Disulfide bonds to the sugars"], 0, "§10.5a.",
-   ["", "No.", "No.", "No."], pool="a", concept="Chromosomes")
+   ["Their many Arg and Lys residues interact electrostatically with the phosphates", "Covalent bonds to bases", "Hydrophobic insertion between base pairs", "Disulfide bonds to the sugars"], 0, "Histones are rich in Arg and Lys, whose positive side chains pair with the negatively charged phosphate backbone, so about 150 bp of DNA can wrap around each histone octamer (G&G §10.5a).",
+   ["", "Histone–DNA binding is noncovalent, so nucleosomes can be remodeled.", "Histones do not intercalate between base pairs; they wrap DNA around their surface.", "DNA sugars have no thiols, so disulfide bonds to them are impossible."], pool="a", concept="Chromosomes")
 num(L2, 2, "The E. coli chromosome has 4.64 × 10⁶ bp. If each base pair adds 0.34 nm along the helix, how long is it in mm?", 1.58,
     "4.64 × 10⁶ × 0.34 nm = 1.58 × 10⁶ nm = 1.58 mm (G&G: ~1.6 mm). The 0.34-nm rise per bp is given in Ch 11.", unit="mm", tol=0.03, pool="a", concept="DNA size")
 tf(L2, 2, "Eukaryotic mRNAs typically encode several different polypeptides.", False,
    "§10.5b: eukaryotic mRNAs encode one polypeptide; prokaryotic mRNAs can encode several.", pool="a", concept="mRNA")
 order(L2, 2, "Order the steps from a eukaryotic gene to its protein, as G&G describes them.",
       ["The gene is transcribed into hnRNA containing introns", "snRNPs splice out the introns (and a poly(A) tail is added after transcription)", "Mature mRNA is translated on ribosomes"],
-      "§10.5b.", kind="concept", concept="mRNA")
+      "The gene is transcribed in the nucleus into a primary transcript, which is processed (capped, spliced, polyadenylated) into mRNA. The mRNA is exported to the cytoplasm and translated on ribosomes (G&G §10.5b).", kind="concept", concept="mRNA")
 short(L2, 4, "Explain how Chargaff's rules follow from the double-helix structure, and why the A/G ratio differs among species.",
       "In the double helix each A in one strand pairs with a T in the other and each G with a C. Counting both strands, A = T and G = C, and therefore purines (A + G) = pyrimidines (T + C). Nothing in the structure limits the sequence of one strand, so the proportion of A:T vs G:C pairs (and thus A/G) can differ among species (human A/G 1.56; E. coli 1.05).",
       ["Complementary pairing gives A = T, G = C", "Pur = Pyr follows", "Any sequence allowed → A/G varies"], concept="Chargaff")
 
 # ================================================================== questions: c10-hydro
 mc(L3, 1, "What happens when RNA is treated with dilute NaOH?",
-   ["It is hydrolyzed to a mixture of 2′- and 3′-nucleotides", "Nothing; RNA is stable in base", "Its purines are removed", "It forms a double helix"], 0, "§10.6a, Fig. 10.26.",
-   ["", "That's DNA.", "That's mild acid on DNA.", "No."], concept="Alkaline hydrolysis", fixed=True)
+   ["It is hydrolyzed to a mixture of 2′- and 3′-nucleotides", "Nothing; RNA is stable in base", "Its purines are removed", "It forms a double helix"], 0, "The 2′-OH attacks the adjacent phosphate, forming 2′,3′-cyclic nucleotides that open to a mixture of 2′- and 3′-nucleotides (G&G §10.6a, Fig. 10.26). DNA lacks the 2′-OH and survives the same treatment.",
+   ["", "That's DNA.", "That's mild acid on DNA.", "Base does not make RNA pair into a double helix; it breaks the backbone."], concept="Alkaline hydrolysis", fixed=True)
 mc(L3, 2, "Gentle treatment of DNA with 1 mM HCl produces…",
-   ["Apurinic acid (purines removed, backbone intact)", "Free nucleotides", "Apyrimidinic acid", "2′,3′-cyclic phosphates"], 0, "§10.6a.",
+   ["Apurinic acid (purines removed, backbone intact)", "Free nucleotides", "Apyrimidinic acid", "2′,3′-cyclic phosphates"], 0, "Mild acid hydrolyzes the purine N-glycosidic bonds of DNA, releasing purines and leaving the sugar–phosphate backbone intact: apurinic acid (G&G §10.6a).",
    ["", "The backbone stays intact.", "Pyrimidine glycosidic bonds are unaffected.", "That's RNA in base."], concept="Acid hydrolysis")
 mc(L3, 2, "Why are type II restriction enzymes the ones used for cloning?",
-   ["They cut at specific recognition sequences without needing ATP or methylating DNA", "They cut randomly", "They require ATP", "They only act on RNA"], 0, "§10.6d–e.",
+   ["They cut at specific recognition sequences without needing ATP or methylating DNA", "They cut randomly", "They require ATP", "They only act on RNA"], 0, "Type II enzymes cut within or right at their recognition site, need only Mg²⁺ (no ATP), and have no methylase activity, so they give reproducible, predictable fragments (G&G §10.6d–e).",
    ["", "That's type I.", "Types I and III need ATP.", "They cut dsDNA."], concept="Restriction enzymes")
 mc(L3, 2, "PstI recognizes 5′-CTGCAG-3′ and cuts between A and G. What ends result?",
    ["3′ overhangs (sticky)", "5′ overhangs (sticky)", "Blunt ends", "No cut"], 0, "§10.6e: cutting near the 3′ end of the site on both strands leaves 3′ protrusions.",
    ["", "EcoRI gives 5′ overhangs.", "SmaI gives blunt ends.", "It does cut."], concept="Sticky ends", mistake="Assuming every sticky end is a 5′ overhang.")
 mc(L3, 2, "What does it mean that the EcoRI site GAATTC has twofold symmetry?",
-   ["The sequence read 5′→3′ is the same on both strands", "It contains two G residues", "It is cut twice on each strand", "It is found twice in every gene"], 0, "§10.6e.",
+   ["The sequence read 5′→3′ is the same on both strands", "It contains two G residues", "It is cut twice on each strand", "It is found twice in every gene"], 0, "GAATTC read 5′→3′ on the top strand is also GAATTC 5′→3′ on the bottom strand: the site is a palindrome with a twofold rotation axis (G&G §10.6e). The homodimeric enzyme uses one subunit per strand.",
    ["", "Not the meaning.", "Each strand is cut once.", "Not a property of the site."], concept="Palindromes")
 num(L3, 2, "Assuming random sequence with equal base frequencies, on average how often (in bp) does a given 4-bp recognition site occur?", 256,
     "4⁴ = 256 bp (§10.6e).", unit="bp", abs_tol=0.5, concept="Fragment size")
 num(L3, 3, "On average, how many cuts would a 6-cutter make in a 50-kbp DNA with random sequence?", 12.2,
     "50,000 / 4096 ≈ 12.2.", unit="cuts", tol=0.03, concept="Fragment size")
 mc(L3, 2, "A nuclease that cuts on the b side of each phosphate yields products with…",
-   ["3′-phosphates", "5′-phosphates", "2′,3′-cyclic phosphates", "No phosphates"], 0, "§10.6b, Fig. 10.27.",
+   ["3′-phosphates", "5′-phosphates", "2′,3′-cyclic phosphates", "No phosphates"], 0, "Nucleases are classed by which side of the phosphate they cut. Cleaving the b side (between the phosphate and the 5′-O of the next nucleotide) leaves the phosphate on the 3′-end of the upstream product: 3′-phosphates. a-side cleavage gives 5′-phosphates (G&G §10.6b, Fig. 10.27).",
    ["", "That's a-side cleavage.", "That's alkaline RNA hydrolysis.", "The phosphate stays on one product."], concept="Nucleases")
 mc(L3, 2, "What does the name EcoRI indicate?",
-   ["The first restriction enzyme isolated from Escherichia coli strain R", "An enzyme that cuts at E-C-O sequences", "The first type I enzyme", "An enzyme from E. coli ribosomes"], 0, "Table 10.2 notes.",
-   ["", "No.", "It is type II.", "No."], pool="a", concept="Restriction enzymes")
+   ["The first restriction enzyme isolated from Escherichia coli strain R", "An enzyme that cuts at E-C-O sequences", "The first type I enzyme", "An enzyme from E. coli ribosomes"], 0, "Restriction enzymes are named for their source: E (genus Escherichia), co (species coli), R (strain), I (first enzyme found in that strain) (G&G Table 10.2).",
+   ["", "The name does not describe a sequence; EcoRI recognizes GAATTC.", "It is type II.", "Restriction enzymes are not ribosomal; the R comes from the bacterial strain."], pool="a", concept="Restriction enzymes")
 mc(L3, 4, "A 10-kbp linear DNA: enzyme A gives 7 + 3 kbp; enzyme B gives 8.5 + 1.0 + 0.5 kbp; A + B gives 6.5 + 2 + 1 + 0.5 kbp. Measuring from the end nearest the 7-kbp A fragment's start, where are the B sites?",
    ["0.5 kbp and 9.0 kbp", "6.5 kbp and 8.0 kbp", "1.0 kbp and 1.5 kbp", "8.5 kbp and 9.5 kbp"], 0,
    "§10.6f: the 6.5-kbp double-digest piece is A's 7-kbp fragment minus 0.5 kbp, so one B site is 0.5 kbp in. The 3-kbp A fragment (7–10) is split 2 + 1, so the other B site is at 9.0. Check B alone: 0.5, 8.5, 1.0. ✓",
    ["", "B alone would give 6.5, 1.5 and 2.0.", "B alone would give 1.0, 0.5 and 8.5 ✓, but A + B would give 1.0, 0.5, 5.5 and 3 ✗.", "A + B would give 7, 1.5, 1.0 and 0.5 ✗."], kind="application", pool="a", concept="Restriction mapping")
 tf(L3, 2, "Type II restriction endonucleases produce fragments with 5′-phosphate and 3′-OH ends (with one known exception).", True,
-   "Table 10.2 notes (NciI is the exception).", pool="a", concept="Restriction enzymes")
+   "True. Type II restriction enzymes hydrolyze the phosphodiester bond to leave 5′-phosphate and 3′-OH ends, which DNA ligase can rejoin. G&G notes NciI as the exception (Table 10.2).", pool="a", concept="Restriction enzymes")
 short(L3, 4, "Explain why RNA is hydrolyzed by dilute alkali but DNA is not, and name the products.",
       "In RNA, the ribose 2′-OH is next to the 3′-phosphodiester. Hydroxide removes the 2′-OH proton; the 2′-O⁻ attacks the phosphorus, breaking the bond to the next nucleotide's 5′-O and forming a 2′,3′-cyclic phosphodiester. This intermediate is then hydrolyzed randomly to give a mixture of 2′- and 3′-nucleoside monophosphates. DNA's deoxyribose has no 2′-OH, so there is no internal nucleophile and the backbone is stable in dilute alkali.",
       ["2′-OH deprotonated, attacks P", "2′,3′-cyclic phosphate intermediate", "Products 2′- and 3′-NMPs", "DNA lacks 2′-OH"], concept="Alkaline hydrolysis")
@@ -504,3 +504,45 @@ cards(L3, "basic", [
     ("Expected spacing of 4- and 6-bp sites?", "256 bp; 4096 bp."),
     ("Nuclease a vs b side?", "a: products with 5′-phosphates. b: products with 3′-phosphates."),
 ])
+
+
+# ------------------------------------------------------------------ structure reading
+mc(L1, 2, "{M:guanine}\n\nWhich base is drawn?",
+   ["Guanine", "Adenine", "Hypoxanthine", "Cytosine"], 0,
+   "A purine (fused six- and five-membered rings) with a C-6 carbonyl and a C-2 amino group: guanine (G&G §10.1a).",
+   ["", "Adenine has an amino group at C-6 and no carbonyl.",
+    "Hypoxanthine has the C-6 carbonyl but no amino group at C-2.",
+    "Cytosine is a pyrimidine: one six-membered ring only."], kind="structure")
+mc(L1, 2, "{M:thymine}\n\nWhich base is drawn?",
+   ["Thymine", "Uracil", "Cytosine", "Guanine"], 0,
+   "A pyrimidine with carbonyls at C-2 and C-4 and a methyl group at C-5: thymine (5-methyluracil).",
+   ["", "Uracil has the same two carbonyls but an H at C-5, not a methyl.",
+    "Cytosine has an amino group at C-4 instead of a carbonyl, and no methyl.",
+    "Guanine is a purine with two fused rings."], kind="structure")
+mc(L1, 2, "{M:cAMP}\n\nThe molecule drawn is best described as a…",
+   ["Cyclic nucleotide: one phosphate esterified to both the 3′- and 5′-OH of ribose",
+    "Nucleoside: base plus sugar, no phosphate",
+    "Nucleoside triphosphate",
+    "Dinucleotide joined by a phosphodiester bond"], 0,
+   "There is one base (adenine), one ribose, and one phosphate bridging the sugar's 3′-O and 5′-O in a ring: 3′,5′-cyclic AMP, a second messenger (G&G §10.3a).",
+   ["", "A phosphate is present, so it is a nucleotide, not a nucleoside.",
+    "Only one phosphorus is present; a triphosphate would have three in a chain.",
+    "Only one base and one sugar are present; a dinucleotide has two of each."], kind="structure")
+mc(L1, 2, "{M:adenosine}\n\nIs the molecule drawn a nucleoside or a nucleotide, and what sugar does it contain?",
+   ["A nucleoside containing ribose (it has a 2′-OH and no phosphate)",
+    "A nucleotide containing ribose",
+    "A nucleoside containing 2-deoxyribose",
+    "A free base with no sugar"], 0,
+   "Adenine joined by an N-glycosidic bond to a pentose that carries OH groups at 2′, 3′ and 5′, with no phosphate: adenosine, a ribonucleoside (G&G §10.2).",
+   ["", "There is no phosphate group, so it is not a nucleotide.",
+    "The sugar has an OH at C-2′; 2-deoxyribose lacks it.",
+    "A sugar ring is attached at N-9 of adenine."], kind="structure")
+mc(L1, 2, "{M:deoxyadenosine}\n\nWhich nucleic acid uses this sugar–base unit, and how can you tell from the drawing?",
+   ["DNA: the sugar has no 2′-OH (2-deoxyribose)",
+    "RNA: the sugar is ribose",
+    "Both: the sugar is the same in DNA and RNA",
+    "Neither: the base is not found in nucleic acids"], 0,
+   "The C-2′ of the sugar carries two H atoms instead of an OH, so the sugar is 2-deoxyribose: this is deoxyadenosine, a DNA nucleoside (G&G §10.2).",
+   ["", "RNA's ribose has an OH on C-2′, which is missing here.",
+    "DNA and RNA differ exactly in this 2′ position.",
+    "Adenine is found in both DNA and RNA."], kind="structure")

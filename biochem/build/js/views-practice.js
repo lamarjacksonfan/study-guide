@@ -76,7 +76,7 @@ function gradeQ(q, st) {
   if (q.t === "tf") return st.given === q.ans ? 1 : 0;
   if (q.t === "num") return Core.checkNum(st.given, q.ans, q.tol, q.abs_tol) ? 1 : 0;
   if (q.t === "fill") return Core.checkFill(st.given, q.answers) ? 1 : 0;
-  if (q.t === "order") return Core.checkOrder(st.ord) ? 1 : +Core.orderCredit(st.ord).toFixed(2) * 0.5; // half credit for partial order
+  if (q.t === "order") return !st.ord ? 0 : Core.checkOrder(st.ord) ? 1 : +Core.orderCredit(st.ord).toFixed(2) * 0.5; // half credit for partial order
   return 0;
 }
 function record(q, f, conf, ctx = {}) {
@@ -121,7 +121,7 @@ Object.assign(ACT, {
   qconf: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); const st = qstate(box.dataset.key, q); st.conf = +el.dataset.c; $$(".conf .chip", box).forEach(c => c.setAttribute("aria-pressed", c === el)); },
   qup: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); const st = qstate(box.dataset.key, q); const p = +el.dataset.p; [st.ord[p - 1], st.ord[p]] = [st.ord[p], st.ord[p - 1]]; st.given = 1; rerenderQ(el); },
   qdown: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); const st = qstate(box.dataset.key, q); const p = +el.dataset.p; [st.ord[p + 1], st.ord[p]] = [st.ord[p], st.ord[p + 1]]; st.given = 1; rerenderQ(el); },
-  qreason: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); const st = qstate(box.dataset.key, q); st.reason = el.dataset.r; S.errlog.push({t: nowT(), q: q.id, r: el.dataset.r}); save(); $$(".reason .chip", box).forEach(c => c.setAttribute("aria-pressed", c === el)); toast("Logged to your weakness tracker."); },
+  qreason: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); const st = qstate(box.dataset.key, q); st.reason = el.dataset.r; if (st.reasonAt != null && S.errlog[st.reasonAt]?.q === q.id) S.errlog[st.reasonAt].r = el.dataset.r; else { S.errlog.push({t: nowT(), q: q.id, r: el.dataset.r}); st.reasonAt = S.errlog.length - 1; } save(); $$(".reason .chip", box).forEach(c => c.setAttribute("aria-pressed", c === el)); toast("Logged to your weakness tracker."); },
 });
 const ON = {
   qtype: el => { const box = el.closest(".qbox"); const q = qById(box.dataset.q); qstate(box.dataset.key, q).given = el.value; },
@@ -210,7 +210,7 @@ function autoLevels(ch) {
 }
 function filterQs(f) {
   return allQuestions().filter(q => q.pool !== "a" || q.custom).filter(q =>
-    (!f.ch || q.ch === +f.ch) && (!f.lesson || q.lesson === f.lesson) && (!f.t || q.t === f.t) && (!f.kind || q.kind === f.kind) &&
+    (!f.ch || q.ch === +f.ch) && (!f.lesson || q.lesson === f.lesson) && (!f.t || q.t === f.t) && (!f.kind || (q.tags || [q.kind]).includes(f.kind)) &&
     (f.lvl === "auto" || !f.lvl || q.lvl === +f.lvl) &&
     (f.only !== "new" || !S.ans[q.id]) && (f.only !== "missed" || (S.ans[q.id] && !S.ans[q.id].slice(-1)[0][1])));
 }
@@ -227,7 +227,7 @@ VIEWS.practice = () => {
   const chs = builtChapters();
   const ls = f.ch ? lessonsOf(+f.ch) : [];
   const n = filterQs(f).length;
-  const kinds = [...new Set(D.questions.map(q => q.kind))].sort();
+  const kinds = [...new Set(D.questions.flatMap(q => q.tags || [q.kind]))].sort();
   return `
   <h1>Practice</h1>
   <p class="lede">Questions with immediate, explained feedback. "Auto" difficulty starts with recall and understanding, then shifts toward application and integration as your chapter score rises. Assessment items are held back for chapter assessments.</p>
@@ -241,7 +241,7 @@ VIEWS.practice = () => {
     <label>Questions <input type="number" min="1" max="60" value="${f.n}" data-on="change:pf" data-k="n"></label>
   </div><div class="row">${btn(`Start (${Math.min(n, +f.n)} of ${n} available)`, "startPractice", {}, "pri")}</div></section>
   <section class="sect"><h2>Quick drills</h2><div class="grid">
-    ${[["calc", "Calculations", "Numeric problems from the chapters plus freshly generated ones in the Calculation Lab"], ["structure", "Structures", "Identify molecules and features from drawn structures"], ["pathway", "Pathways", "Order steps, name enzymes and intermediates"], ["clinical", "Clinical", "Disease and drug scenarios that test the mechanism"], ["experiment", "Experiments", "Interpret lab data and methods"], ["graph", "Graphs", "Read kinetics plots, titration and binding curves"]].map(([k, t, d]) => `<button class="panel card-link left" data-act="drill" data-kind="${k}"><h3>${t}</h3><p class="small muted">${d}</p><span class="small">${D.questions.filter(q => q.kind === k && q.pool === "p").length} questions</span></button>`).join("")}
+    ${[["calc", "Calculations", "Numeric problems from the chapters plus freshly generated ones in the Calculation Lab"], ["structure", "Structures", "Identify molecules and features from drawn structures"], ["pathway", "Pathways", "Order steps, name enzymes and intermediates"], ["clinical", "Clinical", "Disease and drug scenarios that test the mechanism"], ["experiment", "Experiments", "Interpret lab data and methods"], ["graph", "Graphs", "Read kinetics plots, titration and binding curves"]].map(([k, t, d]) => { const n = D.questions.filter(q => (q.tags || [q.kind]).includes(k) && q.pool === "p").length; return `<button class="panel card-link left" data-act="drill" data-kind="${k}" ${n ? "" : "disabled"}><h3>${t}</h3><p class="small muted">${d}</p><span class="small">${n ? n + " questions" : "no questions yet"}</span></button>`; }).join("")}
   </div></section>`;
 };
 Object.assign(ON, {
@@ -251,7 +251,7 @@ Object.assign(ACT, {
   startPractice: () => { const f = V.pf; startSession(pickPractice(f), f.lesson ? "Practice · " + LBY[f.lesson].title : f.ch ? "Practice · " + chName(+f.ch) : "Mixed practice"); },
   practiceLesson: (el, ev) => { ev && ev.preventDefault(); const id = el.dataset.lesson; V.pf = Object.assign(V.pf, {ch: String(LBY[id].ch), lesson: id}); startSession(pickPractice(Object.assign({}, V.pf, {n: 10})), "Practice · " + LBY[id].title); },
   practiceChapter: el => { V.pf = Object.assign(V.pf, {ch: el.dataset.ch, lesson: ""}); startSession(pickPractice(Object.assign({}, V.pf, {n: 15})), "Practice · " + chName(+el.dataset.ch)); },
-  drill: el => { const k = el.dataset.kind; startSession(Core.shuffle(D.questions.filter(q => q.kind === k && q.pool === "p").map(q => q.id)).slice(0, 15), "Drill · " + k); },
+  drill: el => { const k = el.dataset.kind; startSession(Core.shuffle(D.questions.filter(q => (q.tags || [q.kind]).includes(k) && q.pool === "p").map(q => q.id)).slice(0, 15), "Drill · " + k); },
   repair: () => {
     const weak = weakest(5).map(x => x.l.id);
     const missed = Object.entries(S.ans).filter(([id, a]) => qById(id) && !a[a.length - 1][1]).map(([id]) => id);
@@ -365,8 +365,10 @@ function finishAssess(s) {
   for (const q of qs) {
     const st = qstate(s.key, q);
     if (q.t === "short") { st.rev = true; items.push([q.id, null]); continue; }
-    st.rev = true; st.f = st.given == null && q.t !== "order" ? 0 : gradeQ(q, st);
-    if (st.given == null && q.t === "order") st.f = 0;
+    st.rev = true;
+    // unanswered counts as wrong; an ordering question never opened has no arrangement yet
+    st.f = st.given == null || (q.t === "order" && !st.ord) ? 0 : gradeQ(q, st);
+    if (q.t === "order" && !st.ord) st.ord = q.items.map((_, i) => i).reverse();
     record(q, st.f, st.conf);
     items.push([q.id, st.f]);
   }

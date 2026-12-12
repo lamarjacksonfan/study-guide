@@ -236,6 +236,19 @@ fig("protease", protease_fig(),
 # ================================================================== LESSON 1
 L1 = lesson(
     id="c14-ts", ch=14, sec="14.1–14.4", pages="475–482", minutes=45,
+    socratic=[
+        ("Why must an enzyme bind the transition state more tightly than the substrate?",
+         "Rate depends on the energy gap from ES to EX‡. If the enzyme stabilized ES and EX‡ equally, the gap would be unchanged. Only binding X‡ more tightly (KT ≪ KS) lowers the climb from ES; the rate enhancement is about KS/KT."),
+        ("Binding energy makes ES form. Why is a very deep ES energy well bad for catalysis?",
+         "Every bit of extra stability in ES adds to the barrier from ES to EX‡. Enzymes spend part of the binding energy on destabilizing ES (strain, desolvation, electrostatic stress, entropy loss), which the transition state then relieves."),
+        ("Why are transition-state analogs often extremely potent inhibitors?",
+         "They resemble the species the enzyme has evolved to bind most tightly. Even a partial mimic can bind thousands of times more tightly than the substrate, which is how many drugs are designed."),
+    ],
+    feynman=[
+        "Use a free-energy diagram to explain ke/ku ≈ KS/KT.",
+        "Name the sources of ES destabilization G&G lists and how each raises the energy of ES.",
+        "Explain what a transition-state analog is and why it inhibits.",
+    ],
     prereq=["c13-mm", "c13-specific"], related=["c13-features", "c14-mech", "c14-serine", "c13-inhib"],
     title="How enzymes really work: transition-state stabilization, ES destabilization, and transition-state analogs",
     objectives=[
@@ -389,6 +402,19 @@ cards(L1, "cloze", [
 # ================================================================== LESSON 2
 L2 = lesson(
     id="c14-mech", ch=14, sec="14.5", pages="483–491", minutes=50,
+    socratic=[
+        ("Histidine is the most common general acid–base catalyst in active sites. Why?",
+         "Its imidazole pKa (about 6–7) is near physiological pH, so it is roughly half protonated: it can donate or accept a proton with little energy cost. Most other side chains are fully protonated or deprotonated at pH 7."),
+        ("What is the difference between covalent catalysis and general acid–base catalysis?",
+         "In covalent catalysis an enzyme nucleophile forms a transient covalent bond with the substrate, creating a new, faster pathway. In general acid–base catalysis a group only transfers a proton in the transition state, without forming a covalent intermediate."),
+        ("How do metal ions help catalysis?",
+         "They can bind and orient substrates, stabilize negative charge in the transition state (acting like a 'super acid'), and lower the pKa of bound water so that hydroxide forms at neutral pH."),
+    ],
+    feynman=[
+        "List G&G's catalytic mechanisms and give one enzyme example for each.",
+        "Explain why general acid–base catalysis by histidine works best near pH 7.",
+        "Explain how near-attack conformations reduce the entropy cost of a reaction.",
+    ],
     prereq=["c14-ts"], related=["c14-serine", "c14-aspartic", "c4-acidbase", "c13-features"],
     title="The catalytic toolkit: near-attack conformations, covalent, acid–base, metal-ion and low-barrier-H-bond catalysis",
     objectives=[
@@ -556,6 +582,19 @@ cards(L2, "cloze", [
 # ================================================================== LESSON 3
 L3 = lesson(
     id="c14-serine", ch=14, sec="14.6", pages="491–503", minutes=60,
+    socratic=[
+        ("Mixing chymotrypsin with p-nitrophenylacetate gives a fast 'burst' of yellow product, then a slow steady rate. What does the burst tell you?",
+         "A first product (p-nitrophenolate) is released quickly as the acyl-enzyme forms; the second step, deacylation by water, is slower and limits turnover. The burst size equals the number of active sites, and the burst proves a covalent intermediate."),
+        ("In the catalytic triad, what would happen to activity if Asp102 were changed to Asn?",
+         "Activity falls about 10⁴-fold. Asp102 orients His57 and stabilizes its positive charge after it takes the proton from Ser195; without that charge the His is a poor general base and Ser195 is a poor nucleophile."),
+        ("Trypsin, chymotrypsin and elastase share a mechanism. What makes them cut different bonds?",
+         "Their S1 specificity pockets: trypsin has Asp189 at the bottom to bind Lys/Arg; chymotrypsin's pocket is deep and hydrophobic for aromatics; elastase's is blocked by Val and Thr, so it accepts only small side chains."),
+    ],
+    feynman=[
+        "Walk through acylation and deacylation, naming every intermediate and the role of each triad residue.",
+        "Explain how the oxyanion hole stabilizes the tetrahedral intermediate.",
+        "Explain why digestive proteases are made as zymogens and how trypsin activates the rest.",
+    ],
     prereq=["c14-mech"], related=["c14-ts", "c14-aspartic", "c13-mm", "c13-bisub"],
     title="Serine proteases: the catalytic triad, covalent acyl-enzyme, burst kinetics, specificity and zymogens",
     objectives=[
@@ -733,6 +772,19 @@ cards(L3, "cloze", [
 # ================================================================== LESSON 4
 L4 = lesson(
     id="c14-aspartic", ch=14, sec="14.6", pages="503–510", minutes=45,
+    socratic=[
+        ("Aspartic proteases use two Asp residues. How can one be the general base and the other the general acid?",
+         "At the working pH one Asp is protonated and the other is not. The ionized Asp pulls a proton from water, activating it to attack the carbonyl, while the protonated Asp donates a proton to the carbonyl O and later to the leaving amine."),
+        ("Why do aspartic proteases not show burst kinetics like chymotrypsin?",
+         "No covalent acyl-enzyme forms: water attacks the peptide directly in a single displacement. With no intermediate building up, there is no fast first-product release."),
+        ("HIV-1 protease is a homodimer. Why does that make it a good drug target?",
+         "The virus needs it to process its polyprotein into working proteins. Its active site is built from one Asp from each subunit, and transition-state analog inhibitors (saquinavir and related drugs) bind it far more tightly than substrate."),
+    ],
+    feynman=[
+        "Explain the aspartic protease mechanism step by step without a covalent intermediate.",
+        "Contrast serine and aspartic proteases in nucleophile, intermediate and pH optimum.",
+        "Explain how drug-resistant HIV protease mutants arise and why combination therapy helps.",
+    ],
     prereq=["c14-serine"], related=["c14-mech", "c14-ts", "c13-inhib"],
     title="Aspartic proteases: two aspartates, a water nucleophile, and HIV-1 protease",
     objectives=[
@@ -809,7 +861,9 @@ mc(L4, 1, "The nucleophile that attacks the peptide carbonyl in an aspartic prot
 mc(L4, 1, "How many catalytic aspartate residues form the active site of a typical aspartic protease?",
    ["Two", "One", "Three", "Four"],
    0, "Two aspartates face each other; one protonated, one deprotonated at the working pH.",
-   ["", "A single Asp cannot provide both the general base and general acid roles.", "", ""],
+   ["", "A single Asp cannot provide both the general base and general acid roles.",
+    "Aspartic proteases use an Asp dyad; there is no third catalytic Asp (contrast the serine-protease triad of Ser, His and Asp).",
+    "No aspartic protease uses four catalytic Asp residues; even the HIV-1 protease homodimer contributes one Asp per subunit, two in total."],
    pool="a")
 mc(L4, 2, "The central mechanistic difference between serine and aspartic proteases is that aspartic proteases",
    ["do not form a covalent enzyme–substrate intermediate",

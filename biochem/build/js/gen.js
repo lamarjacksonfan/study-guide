@@ -89,15 +89,15 @@ const GEN = {
   mm_v() {
     const Vm = rnd(20, 200, 0), Km = rnd(0.5, 10, 1), S0 = pickOne([Km / 4, Km / 2, Km, 2 * Km, 4 * Km, 9 * Km, rnd(0.2, 20, 1)]);
     const s = +S0.toFixed(2); const ans = Core.mm(Vm, Km, s);
-    return {stem: `An enzyme has V<sub>max</sub> = ${Vm} µmol/min and K<sub>m</sub> = ${Km} mM. What is v₀ at [S] = ${s} mM?`, ans, tol: 0.015, unit: "µmol/min", ansText: f2(ans, 1),
+    return {stem: `An enzyme has V<sub>max</sub> = ${Vm} µmol/min and K<sub>m</sub> = ${Km} mM. What is v₀ at [S] = ${s} mM?`, ans, tol: 0.015, unit: "µmol/min", ansText: sig(ans),
       hints: ["v₀ = V<sub>max</sub>[S]/(K<sub>m</sub> + [S]).", `[S]/K<sub>m</sub> = ${f2(s / Km)}, so expect v₀/V<sub>max</sub> = ${f2(s / (Km + s), 3)}.`],
-      solution: `<p>v₀ = ${Vm} × ${s}/(${Km} + ${s}) = <b>${f2(ans, 1)} µmol/min</b> (${f2(100 * s / (Km + s), 0)}% of V<sub>max</sub>).</p>`};
+      solution: `<p>v₀ = ${Vm} × ${s}/(${Km} + ${s}) = <b>${sig(ans)} µmol/min</b> (${f2(100 * s / (Km + s), 0)}% of V<sub>max</sub>).</p>`};
   },
   mm_s() {
     const Km = rnd(0.2, 8, 1), frac = pickOne([0.1, 0.2, 0.25, 0.5, 0.75, 0.8, 0.9, 0.95]); const ans = frac * Km / (1 - frac);
-    return {stem: `K<sub>m</sub> = ${Km} mM. What substrate concentration gives v₀ = ${frac * 100}% of V<sub>max</sub>?`, ans, tol: 0.02, unit: "mM", ansText: f2(ans, 2) + " mM",
+    return {stem: `K<sub>m</sub> = ${Km} mM. What substrate concentration gives v₀ = ${frac * 100}% of V<sub>max</sub>?`, ans, tol: 0.02, unit: "mM", ansText: sig(ans) + " mM",
       hints: ["Set v₀/V<sub>max</sub> = f = [S]/(K<sub>m</sub> + [S]) and solve for [S].", "[S] = f·K<sub>m</sub>/(1 − f)."],
-      solution: `<p>[S] = f K<sub>m</sub>/(1 − f) = ${frac} × ${Km}/(${f2(1 - frac)}) = <b>${f2(ans, 2)} mM</b>. Reaching 90% of V<sub>max</sub> takes [S] = 9 K<sub>m</sub>: saturation is approached slowly.</p>`};
+      solution: `<p>[S] = f K<sub>m</sub>/(1 − f) = ${frac} × ${Km}/(${f2(1 - frac)}) = <b>${sig(ans)} mM</b>. Reaching 90% of V<sub>max</sub> takes [S] = 9 K<sub>m</sub>: saturation is approached slowly.</p>`};
   },
   kcat() {
     const Vm = rnd(1, 50, 1), Et = pickOne([1, 2, 5, 10, 20, 50]), Km = rnd(0.01, 5, 2);
@@ -113,12 +113,12 @@ const GEN = {
     const {Vapp, Kapp} = Core.inhib(type, 100, Km, I, Ki, Ki);
     if (type === "competitive" || Math.random() < 0.5) {
       const ans = Kapp;
-      return {stem: `A ${type === "pure" ? "pure noncompetitive" : type} inhibitor (K<sub>I</sub> = ${Ki} mM) is present at ${I} mM. The enzyme's K<sub>m</sub> = ${Km} mM and V<sub>max</sub> = 100 µM/min. What is the <b>apparent K<sub>m</sub></b>?`, ans, tol: 0.02, unit: "mM", ansText: f2(ans, 2) + " mM",
+      return {stem: `A ${type === "pure" ? "pure noncompetitive" : type} inhibitor (K<sub>I</sub> = ${Ki} mM) is present at ${I} mM. The enzyme's K<sub>m</sub> = ${Km} mM and V<sub>max</sub> = 100 µM/min. What is the <b>apparent K<sub>m</sub></b>?`, ans, tol: 0.02, unit: "mM", ansText: sig(ans) + " mM",
         hints: ["α = 1 + [I]/K<sub>I</sub>.", "Competitive: K<sub>m,app</sub> = αK<sub>m</sub>. Uncompetitive: K<sub>m</sub>/α′. Pure noncompetitive: unchanged."],
-        solution: `<p>α = 1 + ${I}/${Ki} = ${f2(1 + I / Ki, 3)}.</p><p>${type === "competitive" ? `K<sub>m,app</sub> = αK<sub>m</sub> = <b>${f2(ans, 2)} mM</b> (V<sub>max</sub> unchanged).` : type === "uncompetitive" ? `K<sub>m,app</sub> = K<sub>m</sub>/α′ = <b>${f2(ans, 2)} mM</b> (V<sub>max</sub> also falls to ${f2(Vapp, 1)}).` : `Pure noncompetitive inhibitors leave K<sub>m</sub> unchanged: <b>${f2(ans, 2)} mM</b> (V<sub>max</sub> falls to ${f2(Vapp, 1)}).`}</p>`};
+        solution: `<p>α = 1 + ${I}/${Ki} = ${f2(1 + I / Ki, 3)}.</p><p>${type === "competitive" ? `K<sub>m,app</sub> = αK<sub>m</sub> = <b>${sig(ans)} mM</b> (V<sub>max</sub> unchanged).` : type === "uncompetitive" ? `K<sub>m,app</sub> = K<sub>m</sub>/α′ = <b>${sig(ans)} mM</b> (V<sub>max</sub> also falls to ${f2(Vapp, 1)}).` : `Pure noncompetitive inhibitors leave K<sub>m</sub> unchanged: <b>${f2(ans, 2)} mM</b> (V<sub>max</sub> falls to ${f2(Vapp, 1)}).`}</p>`};
     }
-    return {stem: `A ${type === "pure" ? "pure noncompetitive" : type} inhibitor (K<sub>I</sub> = ${Ki} mM) is present at ${I} mM. V<sub>max</sub> without inhibitor = 100 µM/min. What is the <b>apparent V<sub>max</sub></b>?`, ans: Vapp, tol: 0.02, unit: "µM/min", ansText: f2(Vapp, 1),
-      hints: ["α′ = 1 + [I]/K<sub>I</sub>′.", "Inhibitors that bind ES lower V<sub>max</sub> by the factor α′."], solution: `<p>α′ = ${f2(1 + I / Ki, 3)}; V<sub>max,app</sub> = 100/${f2(1 + I / Ki, 3)} = <b>${f2(Vapp, 1)} µM/min</b>.</p>`};
+    return {stem: `A ${type === "pure" ? "pure noncompetitive" : type} inhibitor (K<sub>I</sub> = ${Ki} mM) is present at ${I} mM. V<sub>max</sub> without inhibitor = 100 µM/min. What is the <b>apparent V<sub>max</sub></b>?`, ans: Vapp, tol: 0.02, unit: "µM/min", ansText: sig(Vapp),
+      hints: ["α′ = 1 + [I]/K<sub>I</sub>′.", "Inhibitors that bind ES lower V<sub>max</sub> by the factor α′."], solution: `<p>α′ = ${f2(1 + I / Ki, 3)}; V<sub>max,app</sub> = 100/${f2(1 + I / Ki, 3)} = <b>${sig(Vapp)} µM/min</b>.</p>`};
   },
   hill() {
     const which = pickOne([["hemoglobin", 26, 2.8], ["myoglobin", 1, 1]]); const p = pickOne([1, 5, 10, 20, 26, 40, 60, 100]);

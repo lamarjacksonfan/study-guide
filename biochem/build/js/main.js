@@ -62,3 +62,6 @@ loadLocal();
 applyTheme();
 route();
 initCaps();
+
+/* Read-only handle used by the automated browser test (tests/e2e.js). */
+window.__bio = {get S() { return S; }, get V() { return V; }, D, TODAY, startSession, save};

@@ -436,14 +436,14 @@ Why does O-glycosylation make mucins stiff? Bulky sugars on closely spaced Ser a
 
 # ================================================================== questions: c7-mono
 mc(L1, 1, "Glucose has an aldehyde group and six carbons. How is it classified?",
-   ["Aldohexose", "Ketohexose", "Aldopentose", "Ketopentose"], 0, "§7.2a.",
-   ["", "Ketoses have a ketone (fructose is a ketohexose).", "Pentoses have five carbons.", "Wrong on both counts."], concept="Classification", fixed=True)
+   ["Aldohexose", "Ketohexose", "Aldopentose", "Ketopentose"], 0, "Monosaccharides are named by carbonyl type (aldose or ketose) plus carbon number. An aldehyde group and six carbons make glucose an aldohexose (G&G §7.2a).",
+   ["", "Ketoses have a ketone (fructose is a ketohexose).", "Pentoses have five carbons.", "Glucose is neither: it has an aldehyde (not a ketone) and six carbons (not five)."], concept="Classification", fixed=True)
 mc(L1, 1, "What determines whether a monosaccharide is D or L?",
    ["The configuration of the highest-numbered chiral carbon (OH on the right in a Fischer projection = D)", "The direction it rotates plane-polarized light", "The configuration at C-2", "Whether it forms a pyranose or furanose"], 0,
-   "§7.2b.", ["", "That's (+)/(−); D-fructose is (−).", "Only for glyceraldehyde, where C-2 is the only chiral carbon.", "Ring size doesn't define D/L."],
+   "D and L are defined by comparison with glyceraldehyde at the chiral carbon farthest from the carbonyl: C-5 in hexoses. If its OH points right in the Fischer projection the sugar is D (G&G §7.2b). The sign of optical rotation is a separate, measured property.", ["", "That's (+)/(−); D-fructose is (−).", "Only for glyceraldehyde, where C-2 is the only chiral carbon.", "Ring size doesn't define D/L."],
    concept="D/L", mistake="Equating D with dextrorotatory.")
 mc(L1, 2, "D-Glucose and D-galactose are…",
-   ["Epimers (they differ only at C-4)", "Anomers", "Enantiomers", "Not stereoisomers"], 0, "§7.2b, Fig. 7.2.",
+   ["Epimers (they differ only at C-4)", "Anomers", "Enantiomers", "Not stereoisomers"], 0, "Glucose and galactose have the same formula and differ in configuration at only one carbon, C-4, which makes them epimers (G&G §7.2b, Fig. 7.2). Epimerases interconvert such sugars, as UDP-galactose 4-epimerase does in galactose metabolism.",
    ["", "Anomers differ only at the anomeric carbon.", "Enantiomers are mirror images (D- vs L-glucose).", "Same formula, different configuration: stereoisomers."], concept="Stereoisomers")
 mc(L1, 2, "D-Glucose and D-talose differ in configuration at C-2 and C-4. They are…",
    ["Diastereomers but not epimers", "Epimers", "Enantiomers", "Anomers"], 0, "§7.2b: epimers differ at only one chiral centre.",
@@ -452,30 +452,30 @@ mc(L1, 2, "Which OH attacks the carbonyl carbon to form the pyranose ring of D-g
    ["C-5 OH", "C-4 OH", "C-6 OH", "C-2 OH"], 0, "§7.2c: C-5 OH + C-1 aldehyde → six-membered ring.",
    ["", "Would give a five-membered (furanose) ring.", "Would give a strained seven-membered ring.", "Would give a three-membered ring."], concept="Cyclization")
 mc(L1, 2, "In a Haworth projection of a D-aldohexose, the α anomer has its anomeric OH…",
-   ["Below the ring, on the opposite side from the C-6 CH₂OH", "Above the ring, on the same side as the CH₂OH", "In the plane of the ring", "On C-2"], 0, "§7.2d.",
+   ["Below the ring, on the opposite side from the C-6 CH₂OH", "Above the ring, on the same side as the CH₂OH", "In the plane of the ring", "On C-2"], 0, "For D-sugars drawn in the standard Haworth orientation, the C-6 CH₂OH points up. In the α anomer the anomeric OH at C-1 points down, on the opposite side; in β it points up, on the same side (G&G §7.2d).",
    ["", "That's β.", "Haworth substituents point up or down.", "The anomeric carbon is C-1."], concept="Anomers", mistake="Swapping α and β.", fixed=True)
 num(L1, 3, "Specific rotations: α-D-glucose +112.2°, β-D-glucose +18.7°, equilibrium mixture +52.5°. Ignoring the open-chain form (< 1%), what percentage of the equilibrium mixture is β?", 63.9,
     "Let x = fraction β: 112.2(1 − x) + 18.7x = 52.5 → 93.5x = 59.7 → x = 0.639, so about 64% β.", unit="%", tol=0.01, concept="Mutarotation")
 mc(L1, 2, "Why is β-D-glucose the most common hexose unit in nature?",
-   ["In the chair conformation all its bulky groups can be equatorial", "It is the only sugar that forms a pyranose", "Its open-chain form is the most stable", "It is the only reducing sugar"], 0, "§7.2d, Fig. 7.8.",
+   ["In the chair conformation all its bulky groups can be equatorial", "It is the only sugar that forms a pyranose", "Its open-chain form is the most stable", "It is the only reducing sugar"], 0, "In the chair form of β-D-glucopyranose every bulky substituent (all OH groups and the CH₂OH) can be equatorial, the least strained arrangement (G&G §7.2d, Fig. 7.8). No other D-aldohexose can do this.",
    ["", "Many sugars form pyranoses.", "Rings dominate (> 99%).", "Many sugars are reducing."], concept="Conformation")
 mc(L1, 2, "Which is a reducing sugar?",
-   ["Glucose (it has a free anomeric carbon)", "Methyl-β-D-glucoside", "Sorbitol", "Sucrose"], 0, "§7.2e.",
+   ["Glucose (it has a free anomeric carbon)", "Methyl-β-D-glucoside", "Sorbitol", "Sucrose"], 0, "A reducing sugar has a free anomeric carbon, so the ring can open to an aldehyde (or ketone) that reduces Cu²⁺ or Ag⁺ (G&G §7.2e). Free glucose qualifies; glycosides, alditols and sucrose do not.",
    ["", "A glycoside: its anomeric carbon is locked in an acetal.", "An alditol has no carbonyl.", "Both anomeric carbons are in the glycosidic bond."], concept="Reducing sugars")
 mc(L1, 2, "Oxidation of glucose at C-6 (not C-1) gives…",
-   ["A uronic acid (glucuronic acid)", "An aldonic acid (gluconic acid)", "An alditol (sorbitol)", "A deoxy sugar"], 0, "§7.2e, Fig. 7.9.",
+   ["A uronic acid (glucuronic acid)", "An aldonic acid (gluconic acid)", "An alditol (sorbitol)", "A deoxy sugar"], 0, "Oxidizing the C-6 primary alcohol to a carboxylic acid gives a uronic acid, here D-glucuronic acid; oxidizing C-1 instead gives an aldonic acid (G&G §7.2e, Fig. 7.9). Glucuronic acid is a GAG building block and is used by the liver to conjugate drugs.",
    ["", "Oxidation at C-1.", "Reduction, not oxidation.", "Removal of an OH, not oxidation."], concept="Derivatives")
 mc(L1, 2, "Which sugar derivative is a component of DNA?",
-   ["2-Deoxy-D-ribose", "L-Fucose", "Sorbitol", "N-acetylmuramic acid"], 0, "§7.2e.",
+   ["2-Deoxy-D-ribose", "L-Fucose", "Sorbitol", "N-acetylmuramic acid"], 0, "DNA's sugar is 2-deoxy-D-ribose: ribose missing the 2′-OH (G&G §7.2e). The absent 2′-OH is why DNA resists alkaline hydrolysis, which RNA does not.",
    ["", "A 6-deoxy sugar in glycoproteins and cell walls.", "A sugar alcohol.", "Bacterial cell walls."], concept="Derivatives")
-fill(L1, 1, "The carbon that was the carbonyl carbon before ring closure is called the ______ carbon.", ["anomeric"], "§7.2c.", concept="Anomers")
-fill(L1, 2, "Sialic acids are N-acetyl or N-glycolyl derivatives of ______ acid.", ["neuraminic"], "§7.2e, Fig. 7.15.", pool="a", concept="Derivatives")
+fill(L1, 1, "The carbon that was the carbonyl carbon before ring closure is called the ______ carbon.", ["anomeric"], "When the C-5 OH attacks the C-1 carbonyl, C-1 becomes a new stereocenter, the anomeric carbon, which can be α or β (G&G §7.2c).", concept="Anomers")
+fill(L1, 2, "Sialic acids are N-acetyl or N-glycolyl derivatives of ______ acid.", ["neuraminic"], "Sialic acids are acylated derivatives of neuraminic acid, a nine-carbon amino sugar acid (G&G §7.2e, Fig. 7.15). N-acetylneuraminic acid often caps glycoprotein and ganglioside chains.", pool="a", concept="Derivatives")
 tf(L1, 2, "In aqueous solution, most glucose molecules are in the open-chain aldehyde form.", False,
    "§7.2c: cyclic forms dominate; the open chain is generally much less than 1%.", concept="Cyclization")
 tf(L1, 2, "D-fructose rotates plane-polarized light to the left.", True,
    "§7.2b: it is D(−)-fructose. D/L does not predict the sign of rotation.", pool="a", concept="D/L")
 mc(L1, 3, "A sugar's ring opens and recloses, and its anomeric OH switches from α to β. Which statement is true?",
-   ["This is mutarotation and requires a free (hemiacetal) anomeric carbon", "Covalent bonds at C-2 to C-5 must break", "It converts the sugar from D to L", "It happens only in glycosides"], 0, "§7.2c.",
+   ["This is mutarotation and requires a free (hemiacetal) anomeric carbon", "Covalent bonds at C-2 to C-5 must break", "It converts the sugar from D to L", "It happens only in glycosides"], 0, "Interconversion of α and β anomers through the open-chain form is mutarotation. Only the hemiacetal bond at the anomeric carbon opens and re-forms, so it needs a free anomeric carbon; glycosides are locked (G&G §7.2c).",
    ["", "Only the C-1–O5 hemiacetal bond opens and recloses.", "D/L is set by C-5, which is unchanged.", "Glycosides can't mutarotate."], pool="a", kind="application", concept="Mutarotation")
 short(L1, 4, "Explain why glucose exists as two anomers in solution and why a methyl glucoside does not interconvert between them.",
       "Glucose forms a cyclic hemiacetal when its C-5 OH attacks the C-1 aldehyde. Attack from either face of the carbonyl makes C-1 a new chiral centre with OH down (α) or up (β). Because a hemiacetal can reopen to the aldehyde and reclose, α and β interconvert (mutarotation) until equilibrium. In a methyl glucoside the anomeric OH has become an acetal (OCH₃), which can't reopen under normal conditions, so its α or β configuration is locked.",
@@ -483,16 +483,16 @@ short(L1, 4, "Explain why glucose exists as two anomers in solution and why a me
 
 # ================================================================== questions: c7-oligo
 mc(L2, 1, "What is the glycosidic linkage in maltose?",
-   ["Glcα(1→4)Glc", "Glcβ(1→4)Glc", "Glcα(1→6)Glc", "Galβ(1→4)Glc"], 0, "§7.3a.",
+   ["Glcα(1→4)Glc", "Glcβ(1→4)Glc", "Glcα(1→6)Glc", "Galβ(1→4)Glc"], 0, "Maltose, the repeating unit released from starch by amylase, is two glucoses joined α(1→4) (G&G §7.3a).",
    ["", "Cellobiose.", "Isomaltose.", "Lactose."], concept="Disaccharides", fixed=True)
 mc(L2, 1, "Lactose is composed of…",
-   ["Galactose β(1→4) glucose", "Glucose α(1→4) glucose", "Glucose α1↔β2 fructose", "Galactose α(1→6) glucose"], 0, "§7.3a.",
-   ["", "Maltose.", "Sucrose.", "Not lactose."], concept="Disaccharides", fixed=True)
+   ["Galactose β(1→4) glucose", "Glucose α(1→4) glucose", "Glucose α1↔β2 fructose", "Galactose α(1→6) glucose"], 0, "Lactose, milk sugar, is galactose linked β(1→4) to glucose (G&G §7.3a). Lactase cleaves this β bond; people who lose lactase cannot digest it.",
+   ["", "Maltose.", "Sucrose.", "Galactose α(1→6) glucose is melibiose, a different disaccharide; lactose's linkage is β(1→4)."], concept="Disaccharides", fixed=True)
 mc(L2, 2, "Why is sucrose not a reducing sugar?",
-   ["Both anomeric carbons are in the glycosidic bond, so neither ring can open", "It contains fructose, which can't be oxidized", "It has no hydroxyl groups", "It is too large"], 0, "§7.3a.",
+   ["Both anomeric carbons are in the glycosidic bond, so neither ring can open", "It contains fructose, which can't be oxidized", "It has no hydroxyl groups", "It is too large"], 0, "Sucrose joins glucose C-1 to fructose C-2, both anomeric carbons (α1↔β2). With neither anomeric carbon free, neither ring can open to a carbonyl, so sucrose is nonreducing (G&G §7.3a).",
    ["", "Free fructose is a reducing sugar.", "It has many OH groups.", "Size isn't the reason; lactose is the same size and reducing."], concept="Reducing sugars")
 mc(L2, 2, "Maltose and cellobiose differ in…",
-   ["Only the configuration of the glycosidic bond (α vs β)", "Their monosaccharides", "The carbons joined", "Ring size"], 0, "§7.3a.",
+   ["Only the configuration of the glycosidic bond (α vs β)", "Their monosaccharides", "The carbons joined", "Ring size"], 0, "Both are glucose(1→4)glucose. Maltose's bond is α and cellobiose's is β (G&G §7.3a). That single difference decides digestibility: human enzymes cut α(1→4) (starch) but not β(1→4) (cellulose).",
    ["", "Both are Glc–Glc.", "Both are 1→4.", "Both are pyranoses."], concept="Disaccharides")
 mc(L2, 2, "Which enzyme's name comes from the change in sign of optical rotation when it acts?",
    ["Invertase (sucrose → glucose + fructose)", "Lactase", "Amylase", "Cellulase"], 0, "§7.3a: sucrose +66.5° → mixture with net negative rotation.",
@@ -500,17 +500,17 @@ mc(L2, 2, "Which enzyme's name comes from the change in sign of optical rotation
 num(L2, 3, "Sucrose is completely hydrolyzed to an equimolar mixture of glucose ([α] = +52.5°) and fructose ([α] = −92°). Estimate the specific rotation of the mixture (assume rotations average by mass; glucose and fructose have the same mass).", -19.75,
     "(52.5 + (−92)) / 2 = −19.75°. The sign has inverted from +66.5°.", unit="°", abs_tol=0.5, concept="Inversion")
 mc(L2, 2, "Which disaccharide has a free anomeric carbon?",
-   ["Lactose", "Sucrose", "Trehalose", "None of these"], 0, "§7.3a.",
+   ["Lactose", "Sucrose", "Trehalose", "None of these"], 0, "In lactose, galactose's anomeric carbon is in the bond but glucose's C-1 is free, so lactose is reducing. Sucrose and trehalose bond through both anomeric carbons (G&G §7.3a).",
    ["", "Both anomeric carbons are bonded.", "Nonreducing (Deeper Look).", "Lactose does."], concept="Reducing sugars")
-fill(L2, 2, "The end of an oligosaccharide with a free anomeric carbon is called the ______ end.", ["reducing"], "§7.3a.", concept="Reducing sugars")
+fill(L2, 2, "The end of an oligosaccharide with a free anomeric carbon is called the ______ end.", ["reducing"], "The end with the free anomeric carbon can open and reduce metal ions, so it is the reducing end; the other end is the nonreducing end (G&G §7.3a).", concept="Reducing sugars")
 mc(L2, 3, "An adult develops cramps and diarrhea after drinking milk but not after eating table sugar. Which enzyme is most likely deficient?",
    ["Lactase", "Sucrase", "Salivary amylase", "Invertase"], 0, "§7.3a: lactase falls after infancy in most adults.",
    ["", "Table sugar is tolerated.", "Starch digestion, unrelated.", "A yeast/bee enzyme, not intestinal."], kind="clinical", concept="Lactose intolerance")
 mc(L2, 3, "A patient develops hives and anaphylaxis hours after eating beef, months after a tick bite. Which carbohydrate is the antigen?",
-   ["Galactose-α-1,3-galactose (alpha-gal)", "Sialic acid", "Lactose", "Heparin"], 0, "Deeper Look: Alpha-Gal and Red Meat Allergy.",
+   ["Galactose-α-1,3-galactose (alpha-gal)", "Sialic acid", "Lactose", "Heparin"], 0, "Lone Star tick bites can sensitize people to galactose-α-1,3-galactose (alpha-gal), a sugar made by non-primate mammals but not by humans. IgE against it then reacts to red meat, with a characteristic delay of hours (G&G Deeper Look: Alpha-Gal and Red Meat Allergy).",
    ["", "Humans make sialic acid; it's not foreign.", "Milk sugar, unrelated.", "An anticoagulant GAG."], kind="clinical", pool="a", concept="Alpha-gal")
 mc(L2, 2, "Write cellobiose in shorthand.",
-   ["Glcβ1–4Glc", "Glcα1–4Glc", "Glcα1–6Glc", "Galβ1–4Glc"], 0, "§7.3a.",
+   ["Glcβ1–4Glc", "Glcα1–4Glc", "Glcα1–6Glc", "Galβ1–4Glc"], 0, "Cellobiose, the repeating disaccharide of cellulose, is Glcβ1–4Glc (G&G §7.3a).",
    ["", "Maltose.", "Isomaltose.", "Lactose."], pool="a", concept="Disaccharides")
 short(L2, 4, "Explain why humans digest maltose and lactose but not cellobiose, even though all three are 1→4-linked disaccharides.",
       "Glycosidases are specific for both the sugars and the anomeric configuration of the bond. Maltose's α(1→4) bond is cleaved by maltase; lactose's Galβ(1→4)Glc bond is cleaved by lactase, which recognizes galactose. Cellobiose has a Glcβ(1→4)Glc bond, and humans have no enzyme that cleaves a β-glucosidic bond of this kind (the same reason we can't digest cellulose).",
@@ -518,83 +518,83 @@ short(L2, 4, "Explain why humans digest maltose and lactose but not cellobiose, 
 
 # ================================================================== questions: c7-poly
 mc(L3, 1, "What are the linkages in amylopectin?",
-   ["α(1→4) chains with α(1→6) branches", "α(1→4) only", "β(1→4) only", "α(1→6) chains with 1→3 branches"], 0, "§7.4c.",
+   ["α(1→4) chains with α(1→6) branches", "α(1→4) only", "β(1→4) only", "α(1→6) chains with 1→3 branches"], 0, "Amylopectin is α(1→4)-linked glucose chains with α(1→6) branch points about every 12–30 residues (G&G §7.4c). α-Amylose is the unbranched α(1→4) form.",
    ["", "That's α-amylose.", "That's cellulose.", "Closer to dextran."], concept="Storage polysaccharides", fixed=True)
 mc(L3, 2, "How does glycogen differ from amylopectin?",
-   ["Glycogen branches more often (every 8–12 residues)", "Glycogen has β(1→4) bonds", "Glycogen is unbranched", "Glycogen contains galactose"], 0, "§7.4c.",
+   ["Glycogen branches more often (every 8–12 residues)", "Glycogen has β(1→4) bonds", "Glycogen is unbranched", "Glycogen contains galactose"], 0, "Glycogen has the same α(1→4) chains and α(1→6) branches as amylopectin but branches more often, every 8–12 residues (G&G §7.4c). More branches give more nonreducing ends for rapid glucose release.",
    ["", "Both are α(1→4).", "It is highly branched.", "Both are glucose only."], concept="Storage polysaccharides")
 mc(L3, 2, "Why do organisms store glucose as polysaccharides rather than as free glucose?",
-   ["A polymer lowers osmotic pressure, which depends on the number of molecules", "Free glucose is toxic", "Polymers can't be broken down", "Polymers are more reducing"], 0, "§7.4c.",
-   ["", "Not the reason given.", "They are mobilized readily.", "Not relevant."], concept="Osmotic pressure")
+   ["A polymer lowers osmotic pressure, which depends on the number of molecules", "Free glucose is toxic", "Polymers can't be broken down", "Polymers are more reducing"], 0, "Osmotic pressure depends on the number of dissolved particles, not their size. Packing thousands of glucose units into one glycogen molecule stores the same fuel with a tiny osmotic effect (G&G §7.4c).",
+   ["", "G&G's reason is osmotic: the same glucose as free monomers would raise the cell's osmotic pressure enormously.", "They are mobilized readily.", "A polymer has only one reducing end, so it is less reducing than the free glucose it contains; reducing power is not why cells store polymers."], concept="Osmotic pressure")
 mc(L3, 2, "Why does iodine turn α-amylose blue?",
-   ["Iodine inserts into the hydrophobic core of the amylose helix", "Iodine oxidizes the reducing end", "Iodine breaks α(1→4) bonds", "Iodine binds branch points"], 0, "§7.4c.",
-   ["", "Not the color reaction.", "It doesn't cleave.", "Branched amylopectin gives red-violet instead."], concept="Storage polysaccharides")
+   ["Iodine inserts into the hydrophobic core of the amylose helix", "Iodine oxidizes the reducing end", "Iodine breaks α(1→4) bonds", "Iodine binds branch points"], 0, "α-Amylose coils into a left-handed helix with a hydrophobic interior. Iodine slips into that core, and the complex absorbs strongly, giving the blue color (G&G §7.4c).",
+   ["", "Iodine does not oxidize the reducing end; the color comes from iodine held inside the helix.", "It doesn't cleave.", "Branched amylopectin gives red-violet instead."], concept="Storage polysaccharides")
 mc(L3, 2, "What is the product of glycogen phosphorylase or starch phosphorylase?",
-   ["Glucose-1-phosphate", "Free glucose", "Maltose", "Glucose-6-phosphate"], 0, "§7.4c, Fig. 7.22: phosphorolysis.",
+   ["Glucose-1-phosphate", "Free glucose", "Maltose", "Glucose-6-phosphate"], 0, "Phosphorylase cleaves the α(1→4) bond at a nonreducing end with inorganic phosphate instead of water (phosphorolysis), releasing glucose-1-phosphate (G&G §7.4c, Fig. 7.22). The sugar leaves already phosphorylated, saving an ATP.",
    ["", "That's hydrolysis (α-amylase on glycogen).", "That's β-amylase.", "Formed later, not by phosphorylase."], concept="Phosphorolysis")
 mc(L3, 2, "Which feature of cellulose explains its strength and insolubility?",
-   ["β(1→4) links give extended ribbons that H-bond to each other in staggered sheets", "α(1→4) links give helices", "Frequent α(1→6) branches", "Covalent crosslinks between chains"], 0, "§7.4d, Figs. 7.23–7.24.",
+   ["β(1→4) links give extended ribbons that H-bond to each other in staggered sheets", "α(1→4) links give helices", "Frequent α(1→6) branches", "Covalent crosslinks between chains"], 0, "β(1→4) links make each cellulose chain a straight, extended ribbon. Parallel chains H bond to one another into sheets that stack into microfibrils, giving great tensile strength and leaving little surface for water (G&G §7.4d, Figs. 7.23–7.24).",
    ["", "That's amylose.", "Cellulose is unbranched.", "The sheets are held by H bonds, not covalent crosslinks."], concept="Cellulose")
 mc(L3, 2, "How do cattle obtain glucose from cellulose?",
-   ["Rumen bacteria secrete cellulase, a β-glucosidase", "Their salivary amylase cleaves β bonds", "They secrete their own cellulase from the pancreas", "They absorb cellulose intact"], 0, "§7.4d.",
+   ["Rumen bacteria secrete cellulase, a β-glucosidase", "Their salivary amylase cleaves β bonds", "They secrete their own cellulase from the pancreas", "They absorb cellulose intact"], 0, "Vertebrates make no enzyme that cleaves β(1→4) glucose linkages. Ruminants host bacteria in the rumen that secrete cellulase, and the animal absorbs the released sugars and fermentation products (G&G §7.4d).",
    ["", "Amylase cuts α(1→4).", "The enzyme comes from bacteria.", "Too large to absorb."], concept="Cellulose")
 mc(L3, 1, "What is the repeating unit of chitin?",
-   ["N-acetyl-D-glucosamine in β(1→4) linkage", "Glucose in β(1→4) linkage", "Galactose and 3,6-anhydrogalactose", "Glucuronic acid and GlcNAc"], 0, "§7.4d.",
+   ["N-acetyl-D-glucosamine in β(1→4) linkage", "Glucose in β(1→4) linkage", "Galactose and 3,6-anhydrogalactose", "Glucuronic acid and GlcNAc"], 0, "Chitin, in arthropod exoskeletons and fungal walls, is N-acetyl-D-glucosamine in β(1→4) linkage: cellulose with the C-2 OH replaced by an acetamido group (G&G §7.4d).",
    ["", "That's cellulose.", "That's agarose.", "That's hyaluronate."], concept="Chitin")
 mc(L3, 2, "Which glycosaminoglycan has the highest net negative charge and acts as an anticoagulant?",
-   ["Heparin", "Hyaluronate", "Keratan sulfate", "Chondroitin sulfate"], 0, "§7.4d; binds antithrombin III.",
+   ["Heparin", "Hyaluronate", "Keratan sulfate", "Chondroitin sulfate"], 0, "Heparin carries more sulfate groups per disaccharide than any other GAG, giving it the highest negative charge density. It binds antithrombin III and activates it to inhibit clotting proteases, which is why it is used as an anticoagulant (G&G §7.4d).",
    ["", "Lubricant in synovial fluid and vitreous humor.", "Connective tissue.", "Cartilage."], concept="GAGs")
 mc(L3, 2, "How are the peptides of peptidoglycan crosslinked in gram-positive bacteria?",
-   ["A pentaglycine bridge from Lys ε-NH₂ to D-Ala", "A direct Lys–D-Ala amide bond", "Disulfide bonds", "Phosphodiester bonds"], 0, "§7.4e, Fig. 7.29.",
+   ["A pentaglycine bridge from Lys ε-NH₂ to D-Ala", "A direct Lys–D-Ala amide bond", "Disulfide bonds", "Phosphodiester bonds"], 0, "In gram-positive bacteria such as S. aureus, a pentaglycine bridge links the ε-amino group of Lys on one tetrapeptide to the D-Ala of a neighbor. Gram-negative cells use a direct amide bond instead (G&G §7.4e, Fig. 7.29).",
    ["", "That's gram-negative.", "Not in peptidoglycan.", "Those link teichoic acid units."], concept="Cell walls")
 mc(L3, 2, "Which feature is characteristic of gram-negative bacteria?",
-   ["A thin peptidoglycan layer between inner and outer membranes, with lipopolysaccharide outside", "A thick (~25 nm) multilayer peptidoglycan", "Teichoic acids making up half the wall", "No peptidoglycan at all"], 0, "§7.4e.",
+   ["A thin peptidoglycan layer between inner and outer membranes, with lipopolysaccharide outside", "A thick (~25 nm) multilayer peptidoglycan", "Teichoic acids making up half the wall", "No peptidoglycan at all"], 0, "Gram-negative cells have a thin peptidoglycan layer in the periplasm between the inner and outer membranes, and lipopolysaccharide on the outer membrane's surface. Gram-positive cells have a thick peptidoglycan wall with teichoic acids (G&G §7.4e).",
    ["", "Gram-positive.", "Gram-positive.", "Nearly all bacteria have peptidoglycan."], concept="Cell walls")
 num(L3, 3, "A glycogen molecule has an α(1→6) branch on average every 10 glucose residues. What fraction of its residues are branch points (as a %)?", 10,
     "1 in 10 = 10%. (G&G gives every 8–12 residues, i.e., ~8–12%.)", unit="%", abs_tol=0.5, pool="a", concept="Storage polysaccharides")
 mc(L3, 3, "Glycogen has many more nonreducing ends than amylose of the same mass. Why does that matter?",
    ["Phosphorylase removes glucose from nonreducing ends, so more ends allow faster mobilization", "Nonreducing ends make glycogen insoluble", "Reducing ends are where glycogen is broken down", "It has no effect"], 0, "Inference from §7.4c: branches multiply chain ends where glucose is added and removed.",
    ["", "Branching increases solubility of the granule.", "Not where phosphorylase acts.", "It does."], pool="a", kind="application", concept="Storage polysaccharides")
-tf(L3, 2, "Agarose gels can hold up to 99.5% water.", True, "§7.4d.", pool="a", concept="Agarose")
+tf(L3, 2, "Agarose gels can hold up to 99.5% water.", True, "True. Agarose and agaropectin form gels containing up to 99.5% water, and agarose gels are used to separate macromolecules by size (G&G §7.4d).", pool="a", concept="Agarose")
 short(L3, 4, "Glucose is the only monosaccharide in both starch and cellulose. Explain why starch is a digestible fuel and cellulose a rigid structural material.",
       "Starch uses α(1→4) (and α(1→6)) links. The α(1→4) bond has a natural bend, so amylose coils into a helix; the chains are accessible and amylase cleaves them, so starch is a fuel. Cellulose uses β(1→4) links; each glucose flips 180°, giving straight extended ribbons that line up and H-bond to neighbours in staggered sheets. These are strong and insoluble, and humans lack an enzyme for the β bond.",
       ["α(1→4): bent → helix → enzyme access", "β(1→4): 180° flips → extended ribbons", "Interchain H bonds → strong sheets", "No human cellulase"], pool="a", concept="Cellulose")
 
 # ================================================================== questions: c7-glyco
 mc(L4, 1, "N-linked oligosaccharides are attached to which amino acid?",
-   ["Asparagine (amide N)", "Serine (OH)", "Threonine (OH)", "Glutamine (amide N)"], 0, "§7.5a.",
-   ["", "O-linked.", "O-linked.", "Not a glycosylation site."], concept="Glycosylation", mistake="Confusing Asn with Gln.", fixed=True)
+   ["Asparagine (amide N)", "Serine (OH)", "Threonine (OH)", "Glutamine (amide N)"], 0, "N-linked sugars attach through GlcNAc to the side-chain amide N of Asn, usually in an Asn-X-Ser/Thr sequence. O-linked sugars attach to the OH of Ser or Thr (G&G §7.5a).",
+   ["", "O-linked.", "O-linked.", "Gln also has a side-chain amide, but N-glycosylation uses Asn in the sequon Asn-X-Ser/Thr; Gln is not a site."], concept="Glycosylation", mistake="Confusing Asn with Gln.", fixed=True)
 mc(L4, 2, "What core structure do all N-linked oligosaccharides share?",
-   ["Two N-acetylglucosamines linked to a branched mannose triad", "A single N-acetylgalactosamine", "A sialic acid cap", "A Gal-GalNAc disaccharide"], 0, "§7.5a, Fig. 7.32.",
+   ["Two N-acetylglucosamines linked to a branched mannose triad", "A single N-acetylgalactosamine", "A sialic acid cap", "A Gal-GalNAc disaccharide"], 0, "Every N-linked chain starts with the same core: two GlcNAc residues (the first attached to Asn) and a branched trimannose. High-mannose, complex and hybrid chains differ only in what is added beyond this core (G&G §7.5a, Fig. 7.32).",
    ["", "Typical first sugar of O-linked chains.", "Usually at the ends, not the core.", "Antifreeze glycoprotein disaccharide."], concept="Glycosylation")
 mc(L4, 2, "Why do mucins form viscous protective networks even at low concentration?",
-   ["Clusters of O-linked sugars make the protein rigid and extended, so molecules tangle", "They are covalently crosslinked by disulfides", "They are highly hydrophobic", "They are N-glycosylated on every Asn"], 0, "§7.5c.",
+   ["Clusters of O-linked sugars make the protein rigid and extended, so molecules tangle", "They are covalently crosslinked by disulfides", "They are highly hydrophobic", "They are N-glycosylated on every Asn"], 0, "Mucins carry dense clusters of O-linked oligosaccharides on Ser/Thr-rich stretches. The bulky sugars hold the chain rigid and extended, so even dilute mucin molecules overlap and tangle into a viscous gel (G&G §7.5c).",
    ["", "Not the textbook's explanation.", "Glycosylated, hydrophilic.", "Mucins are rich in O-linked sugars."], concept="O-linked")
 mc(L4, 2, "What happens to a circulating glycoprotein as its terminal sialic acids are removed?",
-   ["Exposed galactose is bound by the liver's asialoglycoprotein receptor and the protein is degraded", "It becomes more stable and circulates longer", "It is converted to a proteoglycan", "It gains new N-linked chains"], 0, "§7.5g.",
-   ["", "The opposite.", "No.", "No."], concept="Sialic acid timer")
+   ["Exposed galactose is bound by the liver's asialoglycoprotein receptor and the protein is degraded", "It becomes more stable and circulates longer", "It is converted to a proteoglycan", "It gains new N-linked chains"], 0, "Sialic acid caps protect circulating glycoproteins. As they are trimmed, galactose is exposed, and the liver's asialoglycoprotein receptor binds it and removes the protein for degradation (G&G §7.5g). The sugar coat acts as a clock for protein lifetime.",
+   ["", "The opposite.", "A proteoglycan carries long glycosaminoglycan chains; removing sialic acid does not make one.", "Losing sialic acid does not add new N-linked chains; glycosylation happens in the ER and Golgi, not in circulation."], concept="Sialic acid timer")
 mc(L4, 2, "Which is NOT a function G&G lists for N-linked oligosaccharides?",
-   ["Storing genetic information", "Stabilizing protein conformation", "Protecting against proteolysis", "Directing proteins to their destinations"], 0, "§7.5e.",
-   ["", "Listed.", "Listed.", "Listed."], concept="N-linked", fixed=True)
+   ["Storing genetic information", "Stabilizing protein conformation", "Protecting against proteolysis", "Directing proteins to their destinations"], 0, "N-linked oligosaccharides affect folding, stability, protease resistance, targeting and recognition (G&G §7.5e). Genetic information is stored in nucleic acids, not in glycans.",
+   ["", "Listed by G&G: N-linked sugars help stabilize protein conformation.", "Listed by G&G: the sugar coat shields the protein surface from proteases.", "Listed by G&G: sugar tags such as mannose-6-phosphate sort proteins to destinations like the lysosome."], concept="N-linked", fixed=True)
 mc(L4, 2, "How are glycosaminoglycans attached in proteoglycans?",
-   ["O-linked to Ser in Ser-Gly sequences", "N-linked to Asn", "Through disulfides", "Through phosphodiester bonds"], 0, "§7.6.",
-   ["", "That's N-glycosylation.", "No.", "No."], concept="Proteoglycans")
+   ["O-linked to Ser in Ser-Gly sequences", "N-linked to Asn", "Through disulfides", "Through phosphodiester bonds"], 0, "GAG chains are O-linked to Ser residues in Ser-Gly sequences of the core protein, through a linker tetrasaccharide (G&G §7.6).",
+   ["", "That's N-glycosylation.", "Disulfides join two Cys residues; they do not attach carbohydrate chains.", "Phosphodiester bonds link nucleotides in nucleic acids; GAG chains are attached by glycosidic bonds to the core protein."], concept="Proteoglycans")
 mc(L4, 2, "GAG-binding sites on proteins often contain the motif BBXB. What is B, and why?",
-   ["A basic residue (Lys, Arg) that neutralizes the GAG's negative charges", "A bulky hydrophobic residue", "A β-branched residue", "Any residue"], 0, "§7.6a.",
-   ["", "Binding is largely charge-based.", "Not the point.", "B is specifically basic."], concept="Proteoglycans")
+   ["A basic residue (Lys, Arg) that neutralizes the GAG's negative charges", "A bulky hydrophobic residue", "A β-branched residue", "Any residue"], 0, "B is a basic residue (Lys or Arg). GAGs are heavily negatively charged by sulfate and carboxylate groups, so binding sites are built from clustered positive charges (G&G §7.6a).",
+   ["", "Binding is largely charge-based.", "B means basic, not β-branched; Val, Ile and Thr carry no charge to bind the anionic GAG.", "B is specifically basic."], concept="Proteoglycans")
 mc(L4, 3, "What gives cartilage its shock-absorbing quality?",
-   ["Highly hydrated polyanionic proteoglycan–hyaluronate aggregates release water under load and reabsorb it", "Covalent collagen–cellulose crosslinks", "Air pockets in the matrix", "Disulfide-bonded keratin"], 0, "§7.6c, Fig. 7.39.",
+   ["Highly hydrated polyanionic proteoglycan–hyaluronate aggregates release water under load and reabsorb it", "Covalent collagen–cellulose crosslinks", "Air pockets in the matrix", "Disulfide-bonded keratin"], 0, "Aggrecan proteoglycans bound along hyaluronate form huge, highly negatively charged aggregates that hold large amounts of water. Compression squeezes water out; when the load is removed the fixed charges pull it back in (G&G §7.6c, Fig. 7.39).",
    ["", "Cellulose isn't in animals.", "Not the mechanism.", "Keratin is in hair and nails."], concept="Cartilage")
 mc(L4, 2, "Which selectin is found on leukocytes?",
-   ["L-selectin", "P-selectin", "E-selectin", "Galectin-1"], 0, "§7.7b.",
+   ["L-selectin", "P-selectin", "E-selectin", "Galectin-1"], 0, "Selectins are named for where they occur: L-selectin on leukocytes, E-selectin on endothelium, P-selectin on platelets and endothelium (G&G §7.7b). They bind sugars to slow leukocytes rolling along vessel walls during inflammation.",
    ["", "On endothelium.", "On endothelium.", "Not a selectin."], concept="Selectins")
 mc(L4, 3, "How many different hexamers can be built from 20 amino acids, compared with the 1.44 × 10¹⁵ hexasaccharides from 20 hexoses?",
    ["6.4 × 10⁷", "4096", "1.44 × 10¹⁵", "20⁶ × 6"], 0, "§7.7: 20⁶ = 6.4 × 10⁷. Sugars allow far more because of linkage position, α/β and branching.",
    ["", "That's hexanucleotides (4⁶).", "That's the sugar number.", "Not a meaningful count."], concept="Sugar code")
 num(L4, 2, "How many different hexanucleotides can be made from 4 nucleotides?", 4096, "4⁶ = 4096 (§7.7).", unit="", abs_tol=0.5, pool="a", concept="Sugar code")
 mc(L4, 2, "What sugar is attached to each Thr in fish antifreeze glycoproteins?",
-   ["β-Galactosyl-(1→3)-α-N-acetylgalactosamine", "Sialic acid", "Mannose triad", "Glucose"], 0, "§7.5d, Fig. 7.34.",
-   ["", "Not in AFGPs.", "N-linked core.", "No."], pool="a", concept="O-linked")
+   ["β-Galactosyl-(1→3)-α-N-acetylgalactosamine", "Sialic acid", "Mannose triad", "Glucose"], 0, "AFGPs are repeats of Ala-Ala-Thr with the disaccharide β-galactosyl-(1→3)-α-N-acetylgalactosamine O-linked to each Thr (G&G §7.5d, Fig. 7.34). The sugars bind to ice-crystal surfaces and stop crystal growth.",
+   ["", "Sialic acid is not part of the AFGP repeat; each Thr carries Gal-β(1→3)-GalNAc.", "The mannose triad belongs to the N-linked core on Asn; AFGP sugars are O-linked to Thr.", "AFGPs carry a disaccharide on each Thr, not single glucose units."], pool="a", concept="O-linked")
 tf(L4, 2, "Glycan structures are encoded directly by genes in the same way as protein sequences.", False,
    "§7.4f, §7.7: they are built by glycosyltransferases and glycosidases; the genes encode those enzymes, not the glycan sequence itself.", pool="a", concept="Sugar code")
 short(L4, 4, "Compare O-linked and N-linked glycosylation: attachment residue, first sugar or core, and one characteristic function of each.",
@@ -656,3 +656,39 @@ cards(L4, "basic", [
     ("Galectins bind?", "β-Galactosides."),
     ("Sugar-code numbers?", "Hexasaccharides 1.44 × 10¹⁵; hexapeptides 6.4 × 10⁷; hexanucleotides 4096."),
 ])
+
+
+# ------------------------------------------------------------------ structure reading
+mc(L1, 2, "{M:β-D-fructofuranose}\n\nWhich description fits the sugar drawn?",
+   ["A ketohexose in a five-membered (furanose) ring",
+    "An aldohexose in a six-membered (pyranose) ring",
+    "An aldopentose in a furanose ring",
+    "A ketopentose in a pyranose ring"], 0,
+   "Count the atoms: six carbons, and the ring has four C and one O (five members). The anomeric carbon is C-2, bonded to two carbons (C-1 CH₂OH and C-3), so the open form was a ketone: a ketohexose, β-D-fructofuranose (G&G §7.2c).",
+   ["", "A pyranose ring has five C and one O; this ring has only four C. An aldose's anomeric carbon (C-1) carries an H, but here it carries CH₂OH.",
+    "There are six carbons, not five, and the anomeric carbon carries a CH₂OH, which an aldose cannot have.",
+    "The ring is five-membered (furanose) and there are six carbons."], kind="structure")
+mc(L2, 2, "{M:sucrose}\n\nWhich disaccharide is drawn?",
+   ["Sucrose", "Lactose", "Maltose", "Cellobiose"], 0,
+   "One of the two rings is five-membered (a furanose): fructose. The only common disaccharide containing fructose is sucrose, Glcα1↔β2Fru (G&G §7.3a).",
+   ["", "Lactose (Galβ1→4Glc) is two six-membered pyranose rings.",
+    "Maltose (Glcα1→4Glc) is two pyranose rings.",
+    "Cellobiose (Glcβ1→4Glc) is two pyranose rings."], kind="structure")
+mc(L2, 3, "{M:sucrose}\n\nIs the disaccharide drawn a reducing sugar?",
+   ["No: both anomeric carbons are in the glycosidic bond, so neither ring can open",
+    "Yes: the glucose ring has a free anomeric carbon",
+    "Yes: the fructose ring has a free anomeric carbon",
+    "No: it has no free hydroxyl groups"], 0,
+   "This is sucrose: glucose C-1 and fructose C-2, both anomeric carbons, form the glycosidic bond. Neither ring can open to a carbonyl, so sucrose is nonreducing (G&G §7.3a).",
+   ["", "Glucose's C-1 is the carbon bonded to the bridging O; it is not free.",
+    "Fructose's anomeric carbon (C-2) also carries the bridging O.",
+    "It has many free –OH groups; reducing ability depends on a free anomeric carbon, not on OH groups in general."], kind="structure")
+mc(L1, 2, "{M:α-D-glucopyranose}\n\nThe ring form drawn arose from the open-chain sugar by which reaction?",
+   ["The C-5 hydroxyl attacked the C-1 aldehyde, forming a cyclic hemiacetal",
+    "The C-4 hydroxyl attacked the C-1 aldehyde, forming a cyclic acetal",
+    "The C-6 hydroxyl attacked the C-2 ketone, forming a hemiketal",
+    "Two glucose molecules condensed with loss of water"], 0,
+   "A six-membered ring (five C + O) forms when the C-5 OH adds to the C-1 aldehyde, giving a hemiacetal; C-1 becomes the anomeric carbon (G&G §7.2c).",
+   ["", "C-4 attack would give a five-membered furanose, and a single intramolecular addition gives a hemiacetal, not an acetal.",
+    "Glucose is an aldose: its carbonyl is the C-1 aldehyde, not a C-2 ketone.",
+    "The structure is a single monosaccharide; condensation of two sugars would give a disaccharide."], kind="structure")
