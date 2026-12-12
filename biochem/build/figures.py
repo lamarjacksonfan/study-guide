@@ -221,12 +221,14 @@ def titration(pkas, n_groups_label=None, title=None, marks=()):
         pts.append((eq_at(pH), pH))
         pH += 0.05
     n = len(pkas)
-    notes = []
+    notes, dots = [], []
     for k, pk in enumerate(sorted(pkas)):
-        notes.append((k + 0.5 + 0.06, pk + 0.5, f"pKa {pk:g}", "start"))
+        # label above-left of the midpoint: the curve is below pKa to the left, so the text stays clear of it
+        notes.append((k + 0.5 - 0.03 * n, pk + 0.9, f"pKa {pk:g}", "end"))
+        dots.append(dict(pts=[(k + 0.5, pk)], cls="s2", dots=True))
     for x, y, t in marks:
         notes.append((x, y, t, "start", "lab acc"))
-    return plot([dict(pts=pts, cls="s1")], "Equivalents of OH⁻ added", "pH", (0, n), (0, 14),
+    return plot([dict(pts=pts, cls="s1")] + dots, "Equivalents of OH⁻ added", "pH", (0, n), (0, 14),
                 xticks=list(range(n + 1)), yticks=[0, 2, 4, 6, 8, 10, 12, 14], notes=notes, title=title, legend=False)
 
 
