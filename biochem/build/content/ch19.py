@@ -546,7 +546,7 @@ mc(L2, 1, "Which TCA cycle steps release CO₂?",
 mc(L2, 1, "Which TCA cycle enzyme makes a nucleoside triphosphate directly?",
    ["Succinyl-CoA synthetase", "Succinate dehydrogenase", "Citrate synthase", "Malate dehydrogenase"],
    0, "It uses the thioester of succinyl-CoA to make GTP (mammals) by substrate-level phosphorylation (§19.4a).",
-   ["", "SDH reduces FAD.", "Citrate synthase hydrolyzes a thioester but captures no phosphate.", "MDH makes NADH."], pool="a")
+   ["", "SDH reduces FAD.", "Citrate synthase hydrolyzes a thioester but captures no phosphate.", "Malate dehydrogenase makes NADH by oxidizing malate; it makes no NTP."], pool="a")
 mc(L2, 2, "Which statement about succinate dehydrogenase is true?",
    ["It is an integral inner-membrane protein that is also Complex II of the electron-transport chain",
     "It reduces NAD⁺ to NADH", "It is a soluble matrix enzyme like the other seven",
@@ -598,7 +598,7 @@ mc(L2, 3, "Malate dehydrogenase has ΔG°′ = +29.7 kJ/mol. How does the cycle 
     "Malate dehydrogenase is coupled to ATP hydrolysis", "The step runs only in reverse in mitochondria",
     "NADH is kept higher than NAD⁺"],
    0, "Low product concentration makes Q tiny, so ΔG ≈ 0 even though ΔG°′ is positive (§19.4d, Table 19.1).",
-   ["", "No ATP is used in the cycle.", "It runs forward.", "The NAD⁺/NADH ratio in mitochondria is high (about 20), which also helps."], kind="graph", pool="a")
+   ["", "No ATP is used in the cycle.", "In the cycle MDH runs forward (malate → oxaloacetate); the low [OAA] kept by citrate synthase pulls it in that direction.", "The NAD⁺/NADH ratio in mitochondria is high (about 20), which also helps."], kind="graph", pool="a")
 num(L2, 3, "Acetyl-CoA labeled with ¹⁴C in the methyl carbon is fed to cells. What percentage of that label is still in cycle intermediates after four complete turns?",
     25, "None is lost in turns 1 and 2; half the remainder is lost in turn 3 (50% left) and half again in turn 4 (25% left) (§19.5a, Fig. 19.15).",
     unit="%", abs_tol=0.5, kind="graph", hints=["The methyl carbon survives two full turns."])
@@ -855,7 +855,7 @@ mc(L3, 3, "Compared with the TCA cycle, the glyoxylate cycle",
    ["releases no CO₂, uses 2 acetyl-CoA per turn and makes a net four-carbon unit",
     "releases 4 CO₂ per turn", "makes more NADH per acetyl-CoA", "occurs in animal liver mitochondria"],
    0, "Five steps, no CO₂-liberating reactions, net synthesis of succinate/oxaloacetate (§19.9b).",
-   ["", "It releases none.", "Its purpose is carbon conservation, not energy.", "Animals lack it."])
+   ["", "The glyoxylate cycle releases no CO₂; it bypasses both decarboxylation steps of the TCA cycle.", "Its purpose is carbon conservation, not energy.", "Animals lack isocitrate lyase and malate synthase, so they have no glyoxylate cycle; it runs in plants, bacteria and fungi."])
 mc(L3, 3, "Why must glyoxysomes cooperate with mitochondria?",
    ["They lack succinate dehydrogenase, fumarase and malate dehydrogenase, so succinate is converted to oxaloacetate in mitochondria",
     "They lack isocitrate lyase", "They can't make acetyl-CoA", "They have no membrane"],

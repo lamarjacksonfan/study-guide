@@ -581,7 +581,7 @@ mc(L2, 2, "Fatty acid oxidation and fatty acid synthesis run in different compar
    ["Oxidation in mitochondria; synthesis in the cytosol", "Oxidation in the cytosol; synthesis in mitochondria",
     "Both in mitochondria", "Both in the nucleus"],
    0, "G&G's example of compartmentation: β-oxidation in mitochondria, fatty acid synthesis in the cytosol, which keeps the opposing pathways from interfering (§17.3b).",
-   ["", "Reversed.", "Synthesis is cytosolic.", "Neither pathway is nuclear."])
+   ["", "This swaps them. β-Oxidation is mitochondrial, feeding acetyl-CoA and reduced carriers to the TCA cycle and ETC; fatty acid synthesis uses NADPH in the cytosol.", "Synthesis is cytosolic.", "Neither pathway is nuclear."])
 tf(L2, 2, "Anabolism and catabolism occur at the same time in the same cell.", True,
    "True. Both run simultaneously; the cell keeps them from interfering by regulating each separately and by placing competing pathways in different compartments (§17.3b).")
 mc(L2, 2, "In a dehydrogenase reaction, NAD⁺ accepts",

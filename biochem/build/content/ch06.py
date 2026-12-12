@@ -486,7 +486,7 @@ mc(L1, 1, "Rotation about which bond defines the angle φ?",
 mc(L1, 2, "Where are charged side chains usually found in a folded globular protein?",
    ["On the surface, interacting with water and ions", "Buried in the core", "Only at the N-terminus", "Inside β-sheets only"], 0,
    "§6.1c: charged residues are almost always on the surface.",
-   ["", "Burying a charge without water is very costly.", "Not restricted to the ends.", "Not a rule."], concept="Ionic interactions")
+   ["", "Burying a charge without water is very costly.", "Not restricted to the ends.", "No such rule exists. Charged side chains are mostly on the surface, whether they are in helices, sheets or loops."], concept="Ionic interactions")
 mc(L1, 2, "Why does adding NaCl weaken a Lys–Glu salt bridge on a protein surface?",
    ["Salt ions screen (damp) the charges", "Na⁺ covalently modifies Glu", "Cl⁻ protonates Lys", "Salt breaks peptide bonds"], 0,
    "§6.1c, Fig. 6.1: dissolved ions cluster around charged groups and damp the interaction.",
@@ -496,7 +496,7 @@ tf(L1, 2, "H bonds on the surface of a protein contribute as much to stability a
 mc(L1, 2, "Each van der Waals interaction is about 0.4–4.0 kJ/mol. Why do they matter for protein stability?",
    ["A tightly packed protein has very many of them", "Each one is covalent", "They act only between charged groups", "They are entropy-driven"], 0,
    "§6.1d: they are weak individually but numerous.",
-   ["", "They are noncovalent.", "They act between any closely packed atoms.", "That describes the hydrophobic effect."], concept="van der Waals")
+   ["", "Van der Waals interactions are noncovalent; that is why each one is so weak.", "They act between any closely packed atoms.", "That describes the hydrophobic effect."], concept="van der Waals")
 mc(L1, 3, "Which φ/ψ combination does G&G show is forbidden because the N–H hydrogens of adjacent peptide planes overlap?",
    ["φ = 180°, ψ = 0°", "φ = 0°, ψ = 180°", "φ = −60°, ψ = −47°", "φ = −135°, ψ = 140°"], 0,
    "At φ = 180°, ψ = 0° the two peptide planes flanking a Cα are oriented so that their amide hydrogens collide; at φ = 0°, ψ = 180° the carbonyl oxygens collide (G&G §6.3a, Fig. 6.3). Steric clashes like these leave only the allowed regions of the Ramachandran plot.",
@@ -504,7 +504,7 @@ mc(L1, 3, "Which φ/ψ combination does G&G show is forbidden because the N–H 
 mc(L1, 2, "Which residue can adopt the widest range of φ and ψ angles?",
    ["Glycine", "Proline", "Tryptophan", "Valine"], 0,
    "Fig. 6.4 legend: Gly is excluded from the plotted data because a wider range of angles is permitted for it.",
-   ["", "Its ring restricts φ.", "Bulky side chain restricts angles.", "β-branched; restricted."], concept="Ramachandran plot")
+   ["", "Its ring restricts φ.", "Bulky side chain restricts angles.", "Valine is β-branched, so its side chain crowds the backbone and narrows the allowed φ/ψ region. Glycine, with only an H side chain, has the widest range."], concept="Ramachandran plot")
 num(L1, 3, "Twisting a peptide bond by θ costs 88 sin²θ kJ/mol (G&G §6.3a). How much energy does a 30° twist cost?",
     22, "88 × sin²30° = 88 × 0.25 = 22 kJ/mol.", unit="kJ/mol", tol=0.03, concept="Amide plane")
 fill(L1, 1, "A plot of ψ against φ for the residues of a protein is called a ______ plot.", ["Ramachandran"], "§6.3a: first described by G. N. Ramachandran.", concept="Ramachandran plot")
@@ -526,7 +526,7 @@ mc(L2, 1, "How many residues are there per turn of an α-helix?",
 mc(L2, 1, "In an α-helix, the C=O of residue n is H bonded to the N–H of residue…",
    ["n + 4", "n + 3", "n + 2", "n on a neighbouring strand"], 0,
    "Each backbone C=O of residue n bonds to the N–H of residue n + 4, four residues along the chain, with the H bonds running nearly parallel to the helix axis (G&G §6.3b, Fig. 6.6). Every backbone C=O and N–H inside the helix is satisfied.",
-   ["", "That's a β-turn (residue 1 to residue 4).", "Too close.", "That's a β-sheet."], concept="α-helix", mistake="Confusing the helix n+4 with the β-turn 1→4 bond.", fixed=True)
+   ["", "That's a β-turn (residue 1 to residue 4).", "Residue n + 2 is too close; the groups can't line up across so short a stretch. With 3.6 residues per turn, the α-helix pairs C=O(n) with N–H(n + 4).", "That's a β-sheet."], concept="α-helix", mistake="Confusing the helix n+4 with the β-turn 1→4 bond.", fixed=True)
 num(L2, 2, "An α-helix rises 0.15 nm per residue. How long is a 20-residue helix?", 3.0,
     "20 × 0.15 nm = 3.0 nm.", unit="nm", tol=0.02, concept="α-helix")
 num(L2, 2, "How many backbone H bonds are there in an α-helix of 16 residues?", 12,
@@ -553,11 +553,11 @@ mc(L2, 2, "In a β-turn, which groups form the stabilizing H bond?",
 mc(L2, 2, "Which two residues are especially common in β-turns?",
    ["Gly and Pro", "Leu and Ile", "Asp and Glu", "Cys and Met"], 0,
    "§6.3e: Gly is sterically adaptable; Pro's fixed φ tends to force a turn.",
-   ["", "Typical of helices and sheet interiors.", "Not the turn-specific residues.", "Not turn-specific."], concept="β-turns")
+   ["", "Typical of helices and sheet interiors.", "Not the turn-specific residues.", "Cys and Met have no special role in turns. Gly (no side chain, flexible) and Pro (fixed φ, can adopt cis) are the residues that let a chain reverse direction."], concept="β-turns")
 mc(L2, 2, "What is the structure of α-keratin's rod domain?",
    ["Two right-handed α-helices wound into a left-twisted coiled coil", "Three left-handed chains in a right-handed triple helix", "Stacked antiparallel β-sheets", "A single long α-helix"], 0,
    "Two right-handed α-helices wrap around each other into a left-twisted coiled coil, held by a hydrophobic stripe of residues (heptad repeat) along each helix (G&G §6.4a, Fig. 6.13). Coiled coils assemble further into protofilaments and the intermediate filaments of hair.",
-   ["", "That's collagen.", "That's silk fibroin.", "Pairs of helices form coiled coils."], concept="Fibrous proteins")
+   ["", "That describes collagen's triple helix, not keratin. α-Keratin pairs two right-handed α-helices into a left-twisted coiled coil.", "That's silk fibroin.", "Pairs of helices form coiled coils."], concept="Fibrous proteins")
 mc(L2, 3, "In the α-keratin heptad repeat (a-b-c-d-e-f-g)ₙ, why are positions a and d usually nonpolar?",
    ["They form a hydrophobic stripe that the partner helix buries in the coiled coil", "They form disulfides", "They bind water", "They are always Gly"], 0,
    "§6.4a: with 3.6 residues per turn, a and d line up as an inclined stripe; pairing two helices buries both stripes.",
@@ -573,21 +573,21 @@ mc(L2, 2, "Why does every third residue of a collagen chain have to be glycine?"
 mc(L2, 2, "Which is NOT required by prolyl hydroxylase?",
    ["NADH", "O₂", "α-Ketoglutarate", "Ascorbic acid (vitamin C)"], 0,
    "§6.4a, Fig. 6.15: O₂, α-ketoglutarate and ascorbate; activated by Fe²⁺.",
-   ["", "Required.", "Required.", "Required; its lack causes scurvy."], concept="Collagen", fixed=True)
+   ["", "Required: one O atom of O₂ goes into 4-hydroxyproline and the other into succinate.", "Required: α-ketoglutarate is a co-substrate that is decarboxylated to succinate as proline is hydroxylated.", "Required; its lack causes scurvy."], concept="Collagen", fixed=True)
 mc(L2, 3, "A patient with poor diet has bleeding gums, skin lesions and poor wound healing. Which enzyme activity is most directly reduced?",
    ["Prolyl hydroxylase", "Lysyl oxidase inhibited by β-aminopropionitrile", "Pepsin", "Glycogen phosphorylase"], 0,
    "Scurvy: vitamin C deficiency → low prolyl hydroxylase activity → defective collagen.",
-   ["", "That's lathyrism, from sweet pea seeds, not diet deficiency.", "Unrelated.", "Unrelated."], kind="clinical", concept="Scurvy")
+   ["", "That's lathyrism, from sweet pea seeds, not diet deficiency.", "Pepsin is a stomach protease; losing it would affect digestion, not collagen. These signs point to scurvy, where low vitamin C reduces prolyl hydroxylase activity.", "Glycogen phosphorylase releases glucose from glycogen. Its loss causes glycogen storage problems, not bleeding gums and poor wound healing."], kind="clinical", concept="Scurvy")
 tf(L2, 2, "Collagen chains form α-helices that wind into a triple helix.", False,
    "Collagen's high Gly, Pro and Hyp content prevents α-helices. Each chain is a left-handed helix (0.29 nm per residue, ~3.3 residues/turn); three wind into a right-handed triple helix.", concept="Collagen")
 mc(L2, 3, "Silk fibroin has long stretches in which every other residue is Gly. What does this allow?",
    ["One face of each β-sheet is all Gly, so sheets pack tightly face to face", "It forms α-helices", "It forms a triple helix", "It makes the protein water soluble"], 0,
    "In a β-strand, side chains alternate above and below the sheet. With Gly at every other position, one face of the sheet carries only H atoms and the other Ala or Ser, so sheets stack Gly face to Gly face and Ala face to Ala face very closely (G&G §6.4a, Fig. 6.14).",
-   ["", "Fibroin is stacked antiparallel β-sheets.", "That's collagen (every third residue).", "Silk is insoluble."], pool="a", kind="application", concept="Fibrous proteins")
+   ["", "Fibroin is stacked antiparallel β-sheets.", "That's collagen (every third residue).", "Silk is insoluble. Its extended chains stack into tightly packed β-sheets held by interchain H bonds and close van der Waals contacts."], pool="a", kind="application", concept="Fibrous proteins")
 mc(L2, 3, "Spider capture silk must absorb the impact of flying insects. Compared with radial dragline silk, it contains…",
    ["More α-helix (flexibility)", "More β-sheet (strength)", "More collagen", "More disulfide bonds"], 0,
    "§6.3d, Fig. 6.11: β-sheets give strength, helices give flexibility.",
-   ["", "Radial strands have more β-sheet.", "Silk isn't collagen.", "Not the textbook's explanation."], pool="a", kind="application", concept="Composites")
+   ["", "Radial strands have more β-sheet.", "Silk proteins aren't collagen; spider silks are built from β-sheet and helical segments of the silk proteins themselves.", "G&G explains the difference by secondary structure: more α-helix for stretch in capture silk, more β-sheet for strength in dragline silk. Disulfides aren't part of it."], pool="a", kind="application", concept="Composites")
 short(L2, 4, "Explain why the interiors of globular proteins are built almost entirely of α-helices and β-sheets.",
       "The backbone N–H and C=O groups are polar and must be H bonded. In the nonpolar core there's no water to satisfy them, and an unpaired polar group is very costly. α-Helices and β-sheets are regular structures in which every backbone N–H and C=O has an H-bond partner (within the helix, or between strands), so they neutralize the backbone's polarity (§6.4c).",
       ["Backbone N–H and C=O are polar", "No water inside to H bond them", "Helices and sheets satisfy all backbone H bonds"], pool="a", concept="Secondary structure")
@@ -602,7 +602,7 @@ mc(L3, 1, "What did Anfinsen's ribonuclease experiment demonstrate?",
 mc(L3, 2, "In Anfinsen's experiment, β-mercaptoethanol was removed while urea remained, and the protein was exposed to air. Why was only ~1% of activity recovered?",
    ["Disulfides formed nearly at random in the still-unfolded chain", "Urea hydrolyzed peptide bonds", "Mercaptoethanol permanently modified Cys", "The protein precipitated"], 0,
    "§6.4h: with 8 Cys there are 105 pairings; ~1% matches 1 correct in 105.",
-   ["", "Urea doesn't break covalent bonds.", "Activity returned when both were removed together, so Cys wasn't permanently modified.", "Not the explanation."], concept="Anfinsen")
+   ["", "Urea doesn't break covalent bonds.", "Activity returned when both were removed together, so Cys wasn't permanently modified.", "Precipitation isn't the issue. Urea kept the chain unfolded while air oxidized its Cys residues, so disulfides formed at random (105 possible pairings, only one correct)."], concept="Anfinsen")
 num(L3, 2, "A protein has 8 Cys residues that form 4 disulfide bonds. How many different ways can the 4 disulfides be paired?", 105,
     "7 × 5 × 3 × 1 = 105 (§6.4h).", unit="", abs_tol=0.1, concept="Anfinsen")
 num(L3, 3, "Using Levinthal's assumptions (2 conformations per residue, 10⁻¹³ s per conformation), how many seconds would a 100-residue protein need to sample all conformations? Enter the answer as log₁₀(seconds).", 17.1,
@@ -614,7 +614,7 @@ mc(L3, 2, "What is the largest contribution to the stability of a folded protein
 mc(L3, 1, "What is the typical free energy change for folding a globular protein?",
    ["−20 to −40 kJ/mol", "−200 to −400 kJ/mol", "+20 to +40 kJ/mol", "About −2 kJ/mol"], 0,
    "§6.4j: folded proteins are only marginally stable.",
-   ["", "Ten times too large.", "Positive would mean unfolding is favored.", "Too small."], concept="Marginal stability", fixed=True)
+   ["", "Ten times too large.", "Positive would mean unfolding is favored.", "Too small. −2 kJ/mol is close to RT (2.5 kJ/mol), so about a third of the molecules would be unfolded at equilibrium. Folding ΔG is typically −20 to −40 kJ/mol."], concept="Marginal stability", fixed=True)
 mc(L3, 2, "Why is marginal stability thought to be an advantage?",
    ["It allows flexibility and motion needed for binding, catalysis and regulation", "It makes proteins resistant to proteases", "It prevents all denaturation", "It speeds up translation"], 0,
    "Folded proteins are only about 20–65 kJ/mol more stable than unfolded ones, about the energy of a few H bonds. G&G §6.4k–l argues this is useful: it lets proteins flex, bind and release ligands, change conformation during catalysis and regulation, and be turned over by degradation.",
@@ -622,19 +622,19 @@ mc(L3, 2, "Why is marginal stability thought to be an advantage?",
 mc(L3, 2, "Which statement about the molten globule is correct?",
    ["It is compact with much secondary structure but almost no precise tertiary structure", "It is the fully native state", "It is completely unfolded", "It is an aggregate of many chains"], 0,
    "The molten globule is an early folding intermediate: compact, with much of its native secondary structure, but with side chains not yet packed into the precise tertiary arrangement (G&G §6.4i).",
-   ["", "The native state has precise tertiary packing.", "It's compact.", "It's a single-chain folding intermediate."], concept="Folding pathway")
+   ["", "The native state has precise tertiary packing.", "A molten globule is compact, not unfolded. It already has most of its secondary structure, but its side chains aren't yet locked into precise tertiary packing.", "It's a single-chain folding intermediate."], concept="Folding pathway")
 mc(L3, 2, "Urea and guanidine hydrochloride denature proteins. What do they NOT do?",
    ["Break peptide bonds", "Bind to the protein directly", "Alter the structure of water", "Form H bonds"], 0,
    "§6.4g: denaturation leaves covalent bonds intact; urea and GdnHCl act directly and through water, and are good H-bond formers.",
-   ["", "They do.", "They do (indirect effect).", "They are good H-bond formers."], concept="Denaturation", fixed=True)
+   ["", "They do bind directly, and that binding favors the unfolded state. Breaking peptide bonds is the one thing on this list they don't do.", "They do (indirect effect).", "They are good H-bond formers."], concept="Denaturation", fixed=True)
 mc(L3, 2, "A protein unfolds over a narrow temperature range around its Tm. What does the sharpness indicate?",
    ["A cooperative, two-state (all-or-none) transition", "Many stable intermediates", "Covalent bond breakage", "The protein has no tertiary structure"], 0,
    "A sharp melting transition means the protein is essentially either fully folded or fully unfolded, with few molecules in between: cooperative, two-state unfolding (G&G §6.4g, Fig. 6.26). Loss of a few key interactions destabilizes the whole structure.",
-   ["", "Intermediates would broaden the transition.", "Denaturation is noncovalent.", "It must have structure to lose."], concept="Denaturation")
+   ["", "Intermediates would broaden the transition.", "Thermal denaturation breaks noncovalent interactions; no covalent bonds are broken, which is why it can be reversed.", "It must have structure to lose."], concept="Denaturation")
 mc(L3, 2, "Which class has α-helices and β-strands intermixed within a domain (as in β-α-β units)?",
    ["α/β", "α+β", "All-α", "All-β"], 0,
    "In α/β proteins helices and strands alternate along the chain, typically as β-α-β units forming a parallel sheet flanked by helices. In α+β proteins the helical and sheet regions are separate (G&G §6.4n, Fig. 6.35).",
-   ["", "α+β: largely separate helical and sheet regions.", "Helices only.", "Sheets only."], concept="Protein classes")
+   ["", "α+β: largely separate helical and sheet regions.", "All-α domains are built only from helices, so there are no β-strands to intermix.", "All-β domains are built only from β-strands (sheets and barrels), so there are no helices to intermix."], concept="Protein classes")
 mc(L3, 2, "What do molecular chaperones such as Hsp70 and GroEL do?",
    ["Help some proteins fold correctly and prevent aggregation in the crowded cell", "Supply the information that determines the final fold", "Hydrolyze misfolded proteins' peptide bonds", "Add disulfide bonds at specified positions"], 0,
    "Chaperones bind exposed hydrophobic surfaces of unfolded or partly folded chains, preventing aggregation in the crowded cytoplasm. GroEL also gives a chain a sheltered cage in which to fold. They do not change the final structure, which the sequence encodes (G&G §6.4o).",
@@ -642,26 +642,26 @@ mc(L3, 2, "What do molecular chaperones such as Hsp70 and GroEL do?",
 mc(L3, 3, "Which amino acid composition best predicts an intrinsically disordered region?",
    ["Rich in E, K, R, G, Q, S, P; poor in I, L, V, W, F, Y", "Rich in I, L, V, F; poor in charged residues", "Rich in Cys forming disulfides", "Rich in aromatic residues"], 0,
    "§6.4p: high net charge and low hydrophobicity.",
-   ["", "That describes a folded core.", "Not the textbook profile (Cys is depleted).", "Aromatics are depleted."], kind="application", concept="IDPs")
+   ["", "That describes a folded core.", "Not the textbook profile (Cys is depleted).", "Aromatic residues (W, F, Y) are depleted in disordered regions; they favor buried, folded cores."], kind="application", concept="IDPs")
 mc(L3, 2, "What is a protein domain?",
    ["A compact folded unit within a chain, usually stable on its own and often with its own function", "A separate polypeptide subunit", "A single α-helix", "The disordered part of a protein"], 0,
    "A domain is a compact, independently folding region of one chain, typically 40–400 residues, often with its own function (G&G §6.4f). Many proteins are built by combining domains, and the same domain recurs in many different proteins.",
-   ["", "That's a subunit.", "Too small.", "Domains are folded."], concept="Domains")
+   ["", "That's a subunit.", "A single helix is one element of secondary structure. A domain is a larger compact unit that usually combines several helices and/or strands.", "Domains are compact, folded units. Disordered regions are the parts that lack a stable fold."], concept="Domains")
 mc(L3, 2, "Which fraction of eukaryotic domains has been duplicated, according to genome analysis cited in G&G?",
    ["About 90%", "About 10%", "About 50%", "All of them"], 0, "G&G §6.4f: analysis of completed genomes shows that about 90% of eukaryotic domains have been duplicated. Evolution reuses successful folds by gene duplication and divergence instead of inventing new ones.",
    ["", "Far too low: genome analysis shows that most eukaryotic domains, not a small minority, arose by duplication.", "Still too low: the estimate cited by G&G is about 90%.", "G&G gives about 90%, not 100%; some domains have no detectable duplicated relative."], pool="a", concept="Domains")
 mc(L3, 2, "What is the typical packing density of a globular protein?",
    ["0.72–0.77, like a pile of solid spheres", "About 0.25", "Exactly 1.0, with no empty space", "About 0.5, like a liquid"], 0,
    "§6.4e: about 25% of the volume is unoccupied, mostly as tiny cavities.",
-   ["", "That's the empty fraction.", "Proteins have small cavities.", "Too low."], pool="a", concept="Packing")
+   ["", "That's the empty fraction.", "Proteins have small cavities.", "Too low: 0.5 would leave half the interior empty. Protein interiors are packed about as tightly as solids, at 0.72–0.77."], pool="a", concept="Packing")
 mc(L3, 3, "Mutant CFTR in cystic fibrosis fails to reach the plasma membrane. What mechanism does G&G give?",
    ["Its folding intermediates don't dissociate freely from chaperones", "It forms amyloid plaques", "It is hydrolyzed by elastase", "It seeds misfolding of normal CFTR like a prion"], 0,
    "Human Biochemistry: Diseases of Protein Folding.",
-   ["", "That's β-amyloid (Alzheimer's).", "Elastase destroys lung tissue in α1-antitrypsin deficiency.", "That's the prion mechanism."], pool="a", kind="clinical", concept="Folding diseases")
+   ["", "Amyloid plaques of β-amyloid are the hallmark of Alzheimer's disease. Mutant CFTR is held by chaperones and degraded before it reaches the membrane.", "Elastase destroys lung tissue in α1-antitrypsin deficiency.", "That's the prion mechanism."], pool="a", kind="clinical", concept="Folding diseases")
 mc(L3, 3, "In hereditary emphysema, mutant α1-antitrypsin folds slowly. Why does this damage the lungs?",
    ["Its target, elastase, is not inhibited and destroys lung tissue", "It aggregates into neuritic plaques", "It converts normal α1-antitrypsin to a prion form", "It blocks CFTR"], 0,
    "Human Biochemistry: Diseases of Protein Folding.",
-   ["", "That's Alzheimer's disease.", "That's the prion mechanism.", "Unrelated."], kind="clinical", concept="Folding diseases")
+   ["", "Neuritic plaques of β-amyloid occur in Alzheimer's disease. The lung damage in emphysema comes from uninhibited elastase.", "That's the prion mechanism.", "CFTR is the chloride channel defective in cystic fibrosis, a different disease. α1-antitrypsin's job is to inhibit elastase."], kind="clinical", concept="Folding diseases")
 order(L3, 3, "Put Anfinsen's experiment in order (the version that restored full activity).",
       ["Native RNase A (4 disulfides, active)", "Add 8 M urea + β-mercaptoethanol (unfold, reduce)", "Remove urea and β-mercaptoethanol together", "Chain refolds; correct disulfides form; activity returns"],
       "Urea unfolds the chain and β-mercaptoethanol reduces the four disulfides. Removing both together (by dialysis) lets the chain refold first, so the correct disulfides re-form and activity returns. Removing only the reductant first gives scrambled disulfides and little activity (G&G §6.4h, Fig. 6.28).", kind="concept", concept="Anfinsen")
@@ -688,23 +688,23 @@ num(L4, 2, "A dimer forms with 150 kJ/mol of favorable interactions and 95 kJ/mo
 mc(L4, 2, "Which is an open quaternary structure that can polymerize indefinitely?",
    ["Tubulin forming microtubules", "Hemoglobin", "Alcohol dehydrogenase", "An antibody"], 0,
    "Tubulin αβ dimers keep adding to the ends of a microtubule, so the assembly has no fixed size: an open quaternary structure. Hemoglobin, antibodies and alcohol dehydrogenase are closed assemblies with a fixed number of subunits (G&G §6.5c).",
-   ["", "Closed tetramer.", "Closed dimer.", "Closed tetramer."], concept="Open vs closed")
+   ["", "Hemoglobin is a closed α₂β₂ tetramer. Once four subunits assemble, no free binding surface remains for further growth.", "Alcohol dehydrogenase is a closed dimer. Its two subunits pair off and leave no free interface for further polymerization.", "An antibody is a closed tetramer (two heavy and two light chains). Once those four chains assemble, no free binding surface remains for further growth."], concept="Open vs closed")
 mc(L4, 2, "HIV protease is a homodimer that does the job of cellular enzymes made of one chain twice as long. Which advantage of oligomers does this illustrate?",
    ["Genetic economy", "Cooperativity", "Open polymerization", "Substrate channeling"], 0,
    "Genetic economy: the virus encodes one short chain and uses two copies of it to build the active site, instead of encoding a chain twice as long (G&G §6.5d). A small genome benefits most.",
-   ["", "Not the point of this example.", "It's a closed dimer.", "That's tryptophan synthase."], concept="Oligomer advantages")
+   ["", "Cooperativity means binding at one site changes affinity at another; HIV protease shows a different advantage, getting a large enzyme from a small gene.", "It's a closed dimer.", "That's tryptophan synthase."], concept="Oligomer advantages")
 mc(L4, 2, "In tryptophan synthase (α₂β₂), indole made by the α subunit passes directly to the β subunit. Which advantage does this illustrate?",
    ["Bringing catalytic sites together", "Genetic economy", "Lower surface-to-volume ratio", "Negative cooperativity"], 0,
    "§6.5d: different subunits catalyze consecutive reactions; indole is never free.",
-   ["", "HIV protease is the economy example.", "That's stability.", "Not the point here."], concept="Oligomer advantages")
+   ["", "HIV protease is the economy example.", "A lower surface-to-volume ratio is the stability advantage of oligomers. Tryptophan synthase shows a different one: channeling indole between adjacent active sites.", "Not the point here."], concept="Oligomer advantages")
 mc(L4, 2, "What is cooperativity?",
    ["Ligand binding at one site changes affinity at other sites on the protein", "Two enzymes working in sequence", "Binding of two different ligands to one site", "Subunits made from one gene"], 0,
    "§6.5d: allostery = action at another site; increases are positive, decreases negative cooperativity.",
-   ["", "That's channeling or a pathway.", "Not the definition.", "That's genetic economy."], concept="Cooperativity")
+   ["", "That's channeling or a pathway.", "Two ligands competing for one site is competition, not cooperativity, which links binding at different sites.", "That's genetic economy."], concept="Cooperativity")
 mc(L4, 3, "Why does insulin aspart act faster than regular insulin after injection?",
    ["An Asp replacing Pro at the subunit interface repels neighbouring subunits, so hexamers dissociate faster into active monomers", "It binds the receptor covalently", "It forms more stable hexamers", "It lacks disulfide bonds"], 0,
    "Faster-Acting Insulin box.",
-   ["", "Binding is noncovalent.", "The opposite: it favors monomers.", "Insulin's disulfides are retained."], kind="clinical", concept="Insulin aspart")
+   ["", "Insulin–receptor binding is noncovalent. Aspart differs in how fast its hexamers come apart, not in how it binds.", "The opposite: it favors monomers.", "Insulin's disulfides are retained."], kind="clinical", concept="Insulin aspart")
 mc(L4, 3, "Gel filtration gives a native mass of 240 kDa. SDS-PAGE with β-mercaptoethanol shows bands at 50 kDa and 70 kDa of equal intensity per mole. What is the most likely structure?",
    ["α₂β₂ (2 × 50 + 2 × 70 = 240 kDa)", "α₄ of 60 kDa", "αβ (120 kDa)", "α₃β₃"], 0,
    "Combine native size (gel filtration) with subunit sizes (SDS-PAGE).",
@@ -714,7 +714,7 @@ tf(L4, 2, "Typical dissociation constants for simple dimers are 10⁻⁸ to 10�
 mc(L4, 2, "How are the four chains of an antibody held together?",
    ["Noncovalent interactions plus interchain disulfide bonds", "Peptide bonds between chains", "Only hydrophobic interactions", "Metal ions"], 0,
    "§6.5b, Fig. 6.41: two disulfides join the heavy chains; one joins each light chain to a heavy chain.",
-   ["", "Chains are separate polypeptides.", "Disulfides also contribute.", "Not the textbook's description."], pool="a", concept="Subunit association")
+   ["", "Chains are separate polypeptides.", "Hydrophobic contacts help, but interchain disulfide bonds also covalently link the heavy and light chains.", "Antibody chains aren't bridged by metal ions; they are held by noncovalent contacts plus interchain disulfides."], pool="a", concept="Subunit association")
 short(L4, 4, "List the four advantages of oligomeric proteins given by G&G, with one example or explanation each.",
       "1. Stability: smaller surface-to-volume ratio, buried hydrophobic surface. 2. Genetic economy: a small gene encodes a self-assembling subunit (HIV protease homodimer). 3. Bringing catalytic sites together: active sites at subunit interfaces (glutamine synthetase) or consecutive reactions on different subunits (tryptophan synthase). 4. Cooperativity: binding at one subunit changes affinity at others (allostery; hemoglobin).",
       ["Stability", "Genetic economy", "Catalytic sites together", "Cooperativity"], concept="Oligomer advantages")

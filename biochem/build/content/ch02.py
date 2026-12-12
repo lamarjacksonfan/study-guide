@@ -381,7 +381,7 @@ mc(L1, 1, "What is the H–O–H bond angle in a water molecule (G&G Fig. 2.1)?"
 mc(L1, 1, "How many hydrogen bonds can one water molecule form (as in ice)?",
    ["Four: it donates two and accepts two", "Two: one from each H", "One", "Six"], 0,
    "Each H can be donated, and the O's two lone pairs can each accept: four H bonds, tetrahedrally arranged (§2.1b).",
-   ["", "Ignores the two acceptor lone pairs on O.", "Far too few.", "Six-membered rings appear in hexagonal ice, but each molecule still makes four H bonds."], concept="H bonding in water")
+   ["", "Ignores the two acceptor lone pairs on O.", "Far too few. Each water has two H atoms to donate and two lone pairs on O to accept, so it can make four H bonds.", "Six-membered rings appear in hexagonal ice, but each molecule still makes four H bonds."], concept="H bonding in water")
 mc(L1, 2, "Why does ice float on liquid water?",
    ["Straight, directional H bonds hold molecules apart in an open lattice; melting lets them pack more closely.", "Ice has fewer H bonds than liquid water, so it is lighter.", "Ice contains trapped air.", "Liquid water molecules are heavier."], 0,
    "Ice's density is only 57% of a close-packed arrangement. Melting breaks some H bonds and molecules fill the gaps (§2.1c).",
@@ -391,7 +391,7 @@ tf(L1, 2, "Most of the hydrogen bonds in ice are broken when it melts.", False,
 mc(L1, 2, "Why does water dissolve NaCl even though Na⁺ and Cl⁻ attract each other strongly in the crystal?",
    ["Water dipoles form hydration shells around the ions, and water's high dielectric constant (78.5) weakens the attraction between them.", "Water forms covalent bonds to Na⁺ and Cl⁻.", "NaCl is nonpolar.", "Water's low dielectric constant pulls ions apart."], 0,
    "F = e₁e₂/(Dr²): a large D means a small attractive force. Oriented water dipoles stabilize each ion separately (§2.1e).",
-   ["", "Hydration is electrostatic, not covalent.", "NaCl is ionic.", "Water's dielectric constant is high, not low."], concept="Dielectric constant and hydration")
+   ["", "Hydration is electrostatic, not covalent.", "NaCl is an ionic crystal, the opposite of nonpolar. It dissolves because water hydrates and screens the ions.", "Water's dielectric constant is high, not low."], concept="Dielectric constant and hydration")
 fill(L1, 2, "The ordered, cage-like arrangement of water around a nonpolar solute is called a ______ structure.", ["clathrate"],
      "Clathrate cages form because water straddles the nonpolar solute to keep its own H bonds, at the cost of entropy (§2.1e, Fig. 2.5).", concept="Hydrophobic effect")
 mc(L1, 3, "Why do liver and muscle cells store glucose as glycogen rather than as free glucose?",
@@ -403,7 +403,7 @@ num(L1, 3, "Using G&G's value of 22.4 atm for a 1 m solution of an ideal, nonper
 mc(L1, 2, "Colligative properties of a solution depend on which of the following?",
    ["The number of solute particles per amount of solvent", "The chemical identity of the solute", "The color of the solute", "Whether the solute is polar"], 0,
    "Freezing point depression, boiling point elevation, vapor pressure lowering and osmotic pressure depend only on how many particles are present.",
-   ["", "By definition they do not depend on identity.", "Irrelevant.", "Polar and nonpolar solutes both order water and have colligative effects."], pool="a", concept="Colligative properties")
+   ["", "By definition they do not depend on identity.", "Color is an optical property tied to a solute's chemistry. Colligative properties (freezing-point depression, boiling-point elevation, osmotic pressure) depend only on how many particles are dissolved.", "Polar and nonpolar solutes both order water and have colligative effects."], pool="a", concept="Colligative properties")
 mc(L1, 3, "Which solvent from Table 2.1 would be best for dissolving an ionic salt, based only on its dielectric constant?",
    ["Water (D = 78.5)", "Ethyl alcohol (D = 24.3)", "Chloroform (D = 5.0)", "Hexane (D = 1.9)"], 0,
    "The higher D, the more the solvent weakens attraction between opposite charges. Among these, water is highest. (Formamide, D = 109, is higher still but wasn't offered.)",
@@ -413,20 +413,20 @@ tf(L1, 2, "G&G prefer the term 'hydrophobic bond' because nonpolar molecules for
 mc(L1, 4, "A water molecule in the inner hydration shell of Na⁺ is replaced every 2–4 ns, while a water–water H bond lasts about 10 ps. What does this comparison show?",
    ["Ions hold water several hundred times longer than the H-bonded network does, yet hydration shells are still dynamic.", "Hydration shells are permanent covalent structures.", "Ions hold water more weakly than water holds itself.", "Water molecules never exchange between shells and bulk."], 0,
    "2–4 ns ÷ 10 ps ≈ 200–400. Ions trap water much longer, but exchange still happens billions of times per second (§2.1e).",
-   ["", "They exchange in nanoseconds.", "The numbers show the opposite.", "Exchange is constant."], pool="a", concept="Hydration shells")
+   ["", "They exchange in nanoseconds.", "The numbers show the opposite.", "The 2–4 ns figure is itself an exchange time: shell waters are constantly swapping with bulk water, just more slowly than water–water H bonds turn over."], pool="a", concept="Hydration shells")
 short(L1, 4, "Sodium palmitate is added to water and forms micelles. Explain the structure of a micelle and the forces that drive its formation.",
       "Sodium palmitate is **amphiphilic**: a charged carboxylate head and a long nonpolar hydrocarbon tail. In water the tails cluster in the micelle's interior, away from water, and the charged heads face outward where they are hydrated. The main driving force is the **hydrophobic effect**: buried tails no longer need ordered clathrate cages of water, so water's entropy increases. The heads are stabilized by hydration (ion–dipole interactions). Negative surface charge makes neighboring micelles repel, so they stay dispersed (Fig. 2.7).",
       ["Identifies the molecule as amphiphilic (polar head, nonpolar tail)", "Tails inside, heads outside facing water", "Hydrophobic effect = entropy gain of released water", "Heads hydrated; charged surfaces keep micelles apart"], pool="a", concept="Amphiphiles and micelles")
 mc(L1, 3, "Water has an unusually high heat of vaporization (2.24 kJ/g). Which biological advantage does G&G connect to this?",
    ["Organisms can remove metabolic heat efficiently by evaporation (e.g., sweating).", "It lets ice form at the bottom of lakes.", "It makes water a poor solvent.", "It lowers the boiling point of blood."], 0,
    "Evaporating water carries away a lot of heat per gram, which helps regulate body temperature (§2.4).",
-   ["", "Ice forms on top; that relates to density, not heat of vaporization.", "Unrelated.", "Unrelated, and solutes raise the boiling point."], concept="Thermal properties of water")
+   ["", "Ice forms on top; that relates to density, not heat of vaporization.", "Water is an excellent solvent for polar and ionic solutes. That comes from its polarity and H-bonding ability, not from its heat of vaporization.", "Unrelated, and solutes raise the boiling point."], concept="Thermal properties of water")
 
 # ================================================================== questions: c2-ph
 mc(L2, 1, "What is the ion product of water, Kw, at 25 °C?",
    ["10⁻¹⁴ M²", "10⁻⁷ M", "55.5 M", "1.8 × 10⁻¹⁶ M"], 0,
    "Kw = [H⁺][OH⁻] = (10⁻⁷)(10⁻⁷) = 10⁻¹⁴ M² (§2.1f).",
-   ["", "That is [H⁺] (or [OH⁻]) in pure water.", "That is [H₂O].", "That is Keq before multiplying by [H₂O] = 55.5 M."], concept="Ion product of water")
+   ["", "That is [H⁺] (or [OH⁻]) in pure water.", "55.5 M is the concentration of water itself ([H₂O] in pure water), not the ion product [H⁺][OH⁻].", "That is Keq before multiplying by [H₂O] = 55.5 M."], concept="Ion product of water")
 num(L2, 1, "What is the pH of a 5 × 10⁻⁴ M HCl solution?", 3.30,
     "HCl is a strong acid, so [H⁺] = 5 × 10⁻⁴ M. pH = −log(5 × 10⁻⁴) = 3.30.", abs_tol=0.02, concept="pH of a strong acid",
     hints=["Strong acids dissociate completely: [H⁺] = [HCl].", "−log(5 × 10⁻⁴) = 4 − log 5."])
@@ -484,7 +484,7 @@ mc(L3, 2, "Over roughly what pH range is a buffer effective?",
 mc(L3, 2, "Which pairing of buffer system and location matches G&G?",
    ["Phosphate and histidine inside cells; bicarbonate/carbonic acid in blood plasma", "Bicarbonate inside cells; phosphate in plasma", "HEPES in plasma; Tris inside cells", "Acetate inside cells; ammonium in plasma"], 0,
    "§2.3: phosphate (pK₂ 7.20) and histidine are intracellular; HCO₃⁻/H₂CO₃ buffers extracellular fluid.",
-   ["", "Reversed.", "HEPES and Tris are synthetic lab buffers.", "These aren't the physiological systems."], concept="Biological buffers")
+   ["", "This swaps the locations: phosphate and histidine side chains buffer the cell interior, while the bicarbonate/carbonic acid system buffers blood plasma.", "HEPES and Tris are synthetic lab buffers.", "These aren't the physiological systems."], concept="Biological buffers")
 num(L3, 3, "Total cellular phosphate is 20 mM and the pH is 7.4. Using pK₂ = 7.20, what is [HPO₄²⁻] in mM?", 12.25,
     "Ratio [HPO₄²⁻]/[H₂PO₄⁻] = 10^0.2 = 1.58. [HPO₄²⁻] = 20 × 1.58/2.58 = 12.25 mM (G&G p. 43).", unit="mM", tol=0.02, concept="Phosphate buffer",
     hints=["Find the ratio first with HH.", "Then split 20 mM in that ratio: base = total × r/(1 + r)."])
@@ -497,7 +497,7 @@ mc(L3, 3, "The bicarbonate system's pKa (3.57) is far from blood pH, yet it buff
 mc(L3, 4, "A patient with meningitis hyperventilates. Which change in blood chemistry do you expect?",
    ["CO₂ and H₂CO₃ fall, [H⁺] falls and pH rises: respiratory alkalosis", "CO₂ rises and pH falls: respiratory acidosis", "No change, because bicarbonate buffers everything", "Bicarbonate rises sharply and pH falls"], 0,
    "Excessive exhalation lowers CO₂, which pulls H⁺ + HCO₃⁻ → H₂CO₃ → CO₂ + H₂O. [H⁺] can fall from 40 nM to 18 nM (pH 7.74) (Human Biochemistry box).",
-   ["", "That describes hypoventilation.", "Breathing changes the CO₂ side of the system.", "[HCO₃⁻] falls too in this acute picture."], kind="clinical", concept="Blood pH and respiration")
+   ["", "Rising CO₂ and falling pH is respiratory acidosis, which comes from hypoventilation. Hyperventilation blows off CO₂, so pH rises.", "Breathing changes the CO₂ side of the system.", "[HCO₃⁻] falls too in this acute picture."], kind="clinical", concept="Blood pH and respiration")
 mc(L3, 4, "A patient arrives after an opioid overdose with slow, shallow breathing. What acid–base disturbance is most likely?",
    ["Respiratory acidosis from CO₂ retention", "Respiratory alkalosis from CO₂ loss", "No disturbance, because phosphate buffers plasma", "Metabolic alkalosis from excess bicarbonate intake"], 0,
    "Narcotics cause hypoventilation. CO₂ accumulates → H₂CO₃ → H⁺ + HCO₃⁻, so pH falls (Human Biochemistry box).",

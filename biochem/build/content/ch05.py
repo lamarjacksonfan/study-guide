@@ -443,13 +443,13 @@ mc(L1, 1, "Which property is typical of globular proteins?",
 mc(L1, 2, "Which forces mainly stabilize secondary, tertiary and quaternary structure?",
    ["Noncovalent interactions: H bonds and ionic, van der Waals and hydrophobic interactions", "Peptide bonds only", "Disulfide bonds only", "Phosphodiester bonds"], 0,
    "§5.1c. 1° structure is covalent; higher levels depend mainly on weak forces (disulfides contribute in some proteins).",
-   ["", "Peptide bonds define 1° structure.", "Disulfides help some proteins but aren't the main force.", "Those link nucleotides."], concept="Forces in protein structure")
+   ["", "Peptide bonds define 1° structure.", "Disulfides help some proteins but aren't the main force.", "Phosphodiester bonds link nucleotides in nucleic acids; they don't occur in proteins."], concept="Forces in protein structure")
 tf(L1, 2, "Changing a protein from one conformation to another requires breaking covalent bonds.", False,
    "Conformations interconvert by rotation about single bonds. Changing **configuration** requires breaking covalent bonds (§5.1d).", concept="Conformation vs configuration")
 mc(L1, 2, "According to G&G, which biological role do proteins NOT fill?",
    ["Information storage", "Catalysis", "Transport", "Structural support"], 0,
    "§5.7a: proteins do essentially everything except store genetic information (that's DNA/RNA).",
-   ["", "Enzymes are proteins.", "Transport proteins.", "Structural proteins."], concept="Protein functions")
+   ["", "Enzymes are proteins.", "Proteins do transport: hemoglobin carries O₂ in blood, and membrane transporters move solutes across membranes. Information storage is the role proteins don't fill.", "Proteins do provide structural support (collagen, keratin, the cytoskeleton). Information storage is the job of nucleic acids."], concept="Protein functions")
 mc(L1, 3, "A protein unfolded in 8 M urea refolds into an active form when the urea is removed. What principle does this support?",
    ["All the information needed to reach the native 3-D structure is in the amino acid sequence.", "Folding requires an external template protein.", "Urea forms covalent bonds that guide folding.", "The 1° structure changed during unfolding."], 0,
    "§5.1c: the 1° structure contains all the information for the protein's architecture (explored further in Ch 6).",
@@ -457,13 +457,13 @@ mc(L1, 3, "A protein unfolded in 8 M urea refolds into an active form when the u
 mc(L1, 3, "Why are membrane proteins usually insoluble in water but soluble in detergent?",
    ["Their membrane-facing surfaces are hydrophobic; detergent covers those surfaces.", "They have no hydrophobic residues.", "They are covalently attached to water.", "They are always fibrous."], 0,
    "§5.1a: membrane proteins orient hydrophobic side chains outward in their membrane-associated regions.",
-   ["", "The opposite.", "Not a real interaction.", "Shape class is separate."], pool="a", concept="Membrane proteins")
+   ["", "The opposite is true: their membrane-facing surfaces are rich in hydrophobic residues. That is exactly why they need detergent, not water, to stay in solution.", "Not a real interaction.", "Shape class is separate."], pool="a", concept="Membrane proteins")
 fill(L1, 1, "A protein made of two or more polypeptide chains has ______ structure.", ["quaternary", "4°", "4"], "Subunit organization is 4° structure.", concept="Quaternary structure")
 short(L1, 4, "Explain the difference between conformation and configuration, and give an example of a change in each.",
       "**Configuration** is a fixed arrangement of atoms that can only be changed by breaking and remaking covalent bonds: converting L-alanine to D-alanine, or D- to L-glyceraldehyde. **Conformation** is the 3-D shape reached by rotation about single bonds without breaking any: unfolding and refolding a protein, or rotating about the C–C bond of 1,2-dichloroethane (Fig. 5.6).",
       ["Configuration requires breaking covalent bonds", "Conformation changes by bond rotation", "A correct example of each"], pool="a", concept="Conformation vs configuration")
 mc(L1, 2, "Which protein does G&G identify as the most abundant protein in mammals?",
-   ["Collagen", "Hemoglobin", "Myoglobin", "Insulin"], 0, "Collagen, the fibrous structural protein of skin, tendon, cartilage and bone, is the most abundant protein in mammals (G&G Fig. 5.1a). Structural proteins are made in bulk; hemoglobin dominates only one tissue (blood).", ["", "Abundant in blood but not the most abundant overall.", "Muscle only.", "A small hormone."], pool="a", concept="Fibrous proteins")
+   ["Collagen", "Hemoglobin", "Myoglobin", "Insulin"], 0, "Collagen, the fibrous structural protein of skin, tendon, cartilage and bone, is the most abundant protein in mammals (G&G Fig. 5.1a). Structural proteins are made in bulk; hemoglobin dominates only one tissue (blood).", ["", "Abundant in blood but not the most abundant overall.", "Myoglobin is confined to muscle, where it stores O₂. Collagen, found in skin, tendon, bone and cartilage, is far more abundant.", "Insulin is a small peptide hormone present at very low concentrations in blood."], pool="a", concept="Fibrous proteins")
 
 # ================================================================== questions: c5-purify
 mc(L2, 1, "In size-exclusion (gel filtration) chromatography, which proteins elute first?",
@@ -477,14 +477,14 @@ mc(L2, 2, "A protein with pI 6.5 is in a buffer at pH 8.5. Which column will bin
 mc(L2, 2, "At what pH is a protein typically least soluble?",
    ["At its isoelectric point", "At pH 7 always", "At pH 1", "At pH 14"], 0,
    "With no net charge, molecules don't repel each other and tend to aggregate (§5.2a).",
-   ["", "Depends on the protein's pI.", "Strongly charged (positive), so more soluble.", "Strongly charged (negative)."], concept="Solubility")
+   ["", "Depends on the protein's pI.", "Strongly charged (positive), so more soluble.", "At pH 14 a protein is strongly negatively charged, and like charges repel, so it stays soluble."], concept="Solubility")
 mc(L2, 2, "What happens to most globular proteins as salt concentration rises above about 1 M?",
    ["They salt out: ions compete for water of solvation and the protein precipitates.", "They salt in and become more soluble.", "They are hydrolyzed.", "Nothing."], 0,
-   "At high ionic strength the salt ions bind so much water that too little is left to solvate the protein's surface. Protein–protein interactions then win and the protein precipitates (salting out, G&G §5.2a). Ammonium sulfate fractionation uses this, because proteins salt out at different salt concentrations.", ["", "Salting in happens at lower salt.", "Salt doesn't break peptide bonds.", "Solubility changes."], concept="Salting out")
+   "At high ionic strength the salt ions bind so much water that too little is left to solvate the protein's surface. Protein–protein interactions then win and the protein precipitates (salting out, G&G §5.2a). Ammonium sulfate fractionation uses this, because proteins salt out at different salt concentrations.", ["", "Salting in happens at lower salt.", "Salt doesn't break peptide bonds.", "Solubility does change. It first rises at low salt (salting in), then falls sharply at high salt (salting out), which is the basis of ammonium sulfate fractionation."], concept="Salting out")
 mc(L2, 2, "Why is SDS-PAGE able to separate proteins by molecular weight?",
    ["SDS unfolds chains and coats them with negative charge in proportion to length, so only size affects mobility through the gel.", "SDS gives each protein its natural charge.", "SDS separates proteins by pI.", "SDS cross-links proteins of the same size."], 0,
    "Mobility is inversely proportional to log(MW). A reducing agent breaks disulfides so chains run separately.",
-   ["", "SDS swamps the native charge.", "That is isoelectric focusing.", "SDS doesn't cross-link."], concept="SDS-PAGE")
+   ["", "SDS swamps the native charge.", "That is isoelectric focusing.", "SDS is a detergent that binds and unfolds proteins; it forms no covalent links between chains."], concept="SDS-PAGE")
 mc(L2, 3, "A purified protein runs as a single 40 kDa band on SDS-PAGE but elutes from gel filtration as 160 kDa. What is the most likely explanation?",
    ["It is a tetramer of identical 40 kDa subunits held together noncovalently.", "SDS-PAGE overestimates mass fourfold.", "It contains four disulfide bonds.", "It is a 160 kDa monomer that SDS cuts into pieces."], 0,
    "Gel filtration measures native size; SDS-PAGE measures individual denatured chains.",
@@ -521,7 +521,7 @@ mc(L3, 1, "Trypsin cleaves peptide bonds on the C-terminal side of which residue
 mc(L3, 1, "Cyanogen bromide (CNBr) cleaves on the C-terminal side of:",
    ["Met", "Cys", "Arg", "Trp"], 0,
    "The Met sulfur attacks CNBr; the product leaves a C-terminal homoserine lactone (Fig. 5.11).",
-   ["", "Cys is not a CNBr target; the reaction requires the thioether sulfur of Met, which Cys (a thiol) does not have.", "Trypsin and clostripain.", "Chymotrypsin."], concept="CNBr")
+   ["", "Cys is not a CNBr target; the reaction requires the thioether sulfur of Met, which Cys (a thiol) does not have.", "Trypsin and clostripain.", "Cutting after aromatic residues such as Trp, Phe and Tyr is chymotrypsin's specificity. CNBr reacts only with the thioether sulfur of Met."], concept="CNBr")
 mc(L3, 2, "Why must reduction of disulfides with DTT be followed by alkylation with iodoacetate?",
    ["To block the free –SH groups so disulfides can't re-form", "To cleave peptide bonds", "To label the N-terminus", "To remove the C-terminal residue"], 0,
    "Reduction converts each disulfide into two free –SH groups, which reoxidize in air to re-form disulfides, possibly wrong ones. Iodoacetate alkylates each –SH to a stable carboxymethyl derivative, so the chains stay separated for sequencing (G&G §5.3d, Fig. 5.9b).", ["", "Iodoacetate doesn't cleave the backbone.", "That is Edman reagent.", "That is carboxypeptidase."], concept="Disulfide cleavage")
@@ -540,7 +540,7 @@ order(L3, 3, "Put the steps of the classical sequencing strategy in order.",
 mc(L3, 3, "Trypsin fragments of a peptide are: GYK, AFR, LMR. Chymotrypsin fragments: AF, RLMRGY, K. What is the sequence?",
    ["A-F-R-L-M-R-G-Y-K", "G-Y-K-A-F-R-L-M-R", "L-M-R-A-F-R-G-Y-K", "A-F-R-G-Y-K-L-M-R"], 0,
    "AF ends the first chymotryptic piece, so AFR is first. RLMRGY then shows LMR follows AFR and GY(K) follows LMR. K is last.",
-   ["", "Chymotrypsin piece AF must be N-terminal.", "Doesn't match RLMRGY.", "Doesn't match RLMRGY."], kind="application", concept="Overlap reconstruction",
+   ["", "Chymotrypsin piece AF must be N-terminal.", "This contains no stretch R-L-M-R-G-Y, so it can't produce the chymotrypsin fragment RLMRGY. It also puts LMR first, but chymotrypsin fragment AF must be N-terminal.", "This puts GYK in the middle, so chymotrypsin couldn't release the single K and the fragment RLMRGY isn't present."], kind="application", concept="Overlap reconstruction",
    hints=["Find the chymotrypsin fragment that ends in an aromatic residue at the N-terminus.", "Use RLMRGY to bridge the trypsin pieces."])
 num(L3, 4, "An ESI-MS peak at m/z 1001 corresponds to a protein carrying 20 protons. Using m/z = (M + n)/n with a proton mass of 1, what is M (in Da)?", 20000,
     "M = n(m/z) − n = 20 × 1001 − 20 = 20,000 Da.", unit="Da", tol=0.005, pool="a", concept="ESI-MS")
@@ -564,38 +564,38 @@ mc(L4, 1, "Myoglobin, α-globin and β-globin within humans are best described a
    ["", "Orthologs are in different species.", "They share sequence and structure.", "They differ in sequence."], concept="Paralogs")
 mc(L4, 1, "Cytochrome c from humans and from yeast is an example of:",
    ["Orthologous proteins", "Paralogous proteins", "Prosthetic groups", "Post-translational modifications"], 0,
-   "Same protein, different species, common ancestral gene (§5.4a).", ["", "Paralogs are in one species.", "Not a protein relationship.", "Not related."], concept="Orthologs")
+   "Same protein, different species, common ancestral gene (§5.4a).", ["", "Paralogs are in one species.", "Not a protein relationship.", "Post-translational modifications are chemical changes made to a protein after synthesis. They don't describe how the versions of one protein in two species are related."], concept="Orthologs")
 mc(L4, 2, "How many residues differ between human and carp cytochrome c (G&G)?",
    ["18", "0", "10", "> 40"], 0, "§5.4a: chimp 0, sheep 10, rattlesnake 14, carp 18, snail 29, moth 31, yeast/cauliflower > 40.",
    ["", "Zero differences is the chimpanzee, our closest relative in G&G's list.", "Ten differences is the sheep, a fellow mammal; a fish (carp) is more distant.", "More than 40 differences is the distance to yeast or cauliflower, far more distant relatives than a fish."], concept="Cytochrome c")
 mc(L4, 2, "In Merrifield solid-phase synthesis, which end of the peptide is attached to the resin?",
    ["The C-terminus; residues are added at the free N-terminus", "The N-terminus", "A side chain", "Both ends"], 0,
-   "The C-terminal amino acid is anchored to the resin through its carboxyl. Each new N-protected amino acid is coupled to the free α-amino group, so the chain grows C → N, opposite to ribosomal synthesis. Washing away excess reagent after each step is what makes the solid support useful (G&G §5.5b).", ["", "The opposite.", "Side chains are protected, not anchored.", "Only one end is anchored."], concept="Solid-phase synthesis")
+   "The C-terminal amino acid is anchored to the resin through its carboxyl. Each new N-protected amino acid is coupled to the free α-amino group, so the chain grows C → N, opposite to ribosomal synthesis. Washing away excess reagent after each step is what makes the solid support useful (G&G §5.5b).", ["", "Backwards. In Merrifield synthesis, the C-terminal residue is anchored to the resin and the chain grows toward the N-terminus, one protected amino acid at a time.", "Side chains are protected, not anchored.", "Only one end is anchored."], concept="Solid-phase synthesis")
 mc(L4, 2, "Which modification is attached to Ser, Thr or Tyr?",
    ["Phosphorylation", "Prenylation", "Methylation", "Adenylylation"], 0,
-   "Kinases transfer the γ-phosphate of ATP to the hydroxyl of Ser, Thr or Tyr (G&G Table 5.4). The three are the only common residues with a side-chain –OH, which is why they are the phosphorylation sites; the added 2− charge is what switches protein activity.", ["", "Cys (e.g., Ras).", "Lys and Arg.", "Tyr only (glutamine synthetase)."], concept="PTMs")
+   "Kinases transfer the γ-phosphate of ATP to the hydroxyl of Ser, Thr or Tyr (G&G Table 5.4). The three are the only common residues with a side-chain –OH, which is why they are the phosphorylation sites; the added 2− charge is what switches protein activity.", ["", "Cys (e.g., Ras).", "Methylation (Table 5.4) modifies Lys and Arg, not Ser, Thr or Tyr.", "Tyr only (glutamine synthetase)."], concept="PTMs")
 mc(L4, 2, "Heme in hemoglobin and FAD in flavoproteins are examples of:",
    ["Prosthetic groups in conjugated proteins", "Post-translational cleavage", "Amino acid side chains", "Signal sequences"], 0,
    "Nonprotein parts that participate in function are prosthetic groups (Table 5.5).",
-   ["", "Not cleavage.", "Not amino acids.", "Not targeting sequences."], concept="Prosthetic groups")
+   ["", "Post-translational cleavage removes part of a polypeptide (e.g., proinsulin → insulin). Heme and FAD are non-protein groups bound to the protein, not pieces cut from it.", "Heme and FAD aren't amino acids; they are non-protein prosthetic groups bound to the polypeptide.", "Signal sequences are short peptide segments that target proteins to compartments. Heme and FAD are non-peptide groups."], concept="Prosthetic groups")
 tf(L4, 2, "The human proteome contains roughly the same number of distinct proteins as there are protein-coding genes (about 20,000).", False,
    "Estimates run to hundreds of thousands or more, because one gene can give many products through processing and modification (§5.8a).", concept="Proteome")
 mc(L4, 3, "Lysozyme and α-lactalbumin are identical at 48 positions and have similar 3-D structures but different functions. What does this illustrate?",
    ["Proteins with common ancestry can diverge in function.", "Similar structure always means identical function.", "They are unrelated by evolution.", "They are orthologs with identical activities."], 0,
    "§5.4d: 'apparently different proteins may share a common ancestry'.",
-   ["", "Counterexample here.", "Their similarity is far beyond chance.", "Their activities differ."], concept="Divergent evolution")
+   ["", "This pair is the counterexample. Lysozyme and α-lactalbumin share a fold, yet one is a glycosidase and the other regulates lactose (milk sugar) synthesis.", "Their similarity is far beyond chance.", "Their activities differ: lysozyme hydrolyzes bacterial cell walls, while α-lactalbumin regulates lactose synthesis."], concept="Divergent evolution")
 mc(L4, 3, "Why does a sequence-alignment program impose a gap penalty?",
    ["Otherwise any two sequences could be made to look similar by inserting enough gaps.", "Gaps never occur in evolution.", "Gaps always mean the proteins are unrelated.", "To speed up the computation."], 0,
    "§5.4b. Gaps model real indels but must be justified by improved matching.",
-   ["", "Indels do occur.", "Related proteins often have gaps.", "Not the purpose."], pool="a", concept="Sequence alignment")
+   ["", "Insertions and deletions do occur in evolution, so gaps are allowed; the penalty only makes each one cost something.", "Related proteins often have gaps.", "Speed isn't the purpose. The penalty keeps the program from inserting unlimited gaps to force a match between unrelated sequences."], pool="a", concept="Sequence alignment")
 mc(L4, 3, "In the BLOSUM62 matrix, the V ↔ I substitution scores +3 and N ↔ W scores −4. What do these scores mean?",
    ["V ↔ I is a common, conservative substitution in related proteins; N ↔ W is rare.", "V and I are identical amino acids.", "N ↔ W is the most common substitution.", "The scores are molecular weights."], 0,
    "Scores reflect observed substitution frequencies in conserved blocks (§5.4b).",
-   ["", "They are different residues.", "Negative = unlikely.", "Not masses."], pool="a", concept="BLOSUM62")
+   ["", "They are different residues.", "A negative score means the substitution is seen less often than chance in related proteins. N ↔ W at −4 is rare.", "BLOSUM entries are log-odds scores for how often one residue replaces another in aligned related proteins, not masses. Positive means more often than chance; negative means less often."], pool="a", concept="BLOSUM62")
 mc(L4, 4, "A cytosolic protein is found attached to the plasma membrane only after a Cys near its C-terminus is modified. Which Table 5.4 modification best fits?",
    ["Prenylation (as in Ras p21) or palmitoylation of Cys", "Phosphorylation of Ser", "Methylation of Arg", "Adenylylation of Tyr"], 0,
    "Lipid groups on Cys (prenyl, palmitoyl) anchor proteins to membranes.",
-   ["", "Phosphate doesn't anchor to membranes.", "Not a lipid.", "Not a lipid, and Tyr."], pool="a", kind="application", concept="Lipid modifications")
+   ["", "Phosphate doesn't anchor to membranes.", "A methyl group is too small and is not a lipid anchor, and the modification is on Arg, not Cys.", "Adenylylation adds AMP to Tyr (as in glutamine synthetase). It isn't a lipid, and it doesn't modify Cys."], pool="a", kind="application", concept="Lipid modifications")
 short(L4, 4, "Explain how the number of amino acid differences in cytochrome c can be used to build a phylogenetic tree, and what the 28 invariant residues tell you.",
       "Mutations accumulate in each lineage after species diverge. Changes that don't destroy function are kept, so the number of differences between two cytochrome c sequences grows with the time since the species shared an ancestor (human–chimp 0, human–sheep 10, human–yeast > 40). Grouping species by fewest differences builds a tree (Fig. 5.21). The 28 invariant positions are residues where any substitution would disrupt function, so selection eliminated changes there.",
       ["Differences accumulate with time since divergence", "Fewer differences = closer relationship", "Tree built from pairwise differences", "Invariant residues are functionally essential"], pool="a", concept="Molecular evolution")

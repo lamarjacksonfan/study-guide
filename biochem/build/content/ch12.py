@@ -586,12 +586,12 @@ mc(L2, 2, "Starting from one copy, about how many copies of the target exist aft
 mc(L2, 1, "Which blotting technique identifies a specific protein using an antibody probe?",
    ["Western blotting", "Southern blotting", "Northern blotting", "Colony hybridization"], 0,
    "Western = protein (antibody probe). Southern = DNA, Northern = RNA (§12.2d box).",
-   ["", "Southern detects DNA.", "Northern detects RNA.", "Colony hybridization screens bacterial colonies for a DNA sequence."],
+   ["", "Southern blotting detects DNA with a nucleic acid probe, not proteins.", "Northern blotting detects RNA with a nucleic acid probe, not proteins.", "Colony hybridization screens bacterial colonies for a DNA sequence."],
    concept="Blotting")
 mc(L2, 2, "Which enzyme is used to make cDNA from mRNA?",
    ["Reverse transcriptase", "DNA ligase", "Taq polymerase", "Restriction endonuclease"], 0,
    "Reverse transcriptase copies RNA into DNA; oligo(dT) primes synthesis on the poly(A) tail (§12.2e).",
-   ["", "Ligase seals nicks.", "Taq copies DNA, not RNA.", "Restriction enzymes cut DNA."],
+   ["", "DNA ligase seals nicks between DNA ends; it can't copy an RNA template.", "Taq copies DNA, not RNA.", "Restriction enzymes cut DNA."],
    pool="a", concept="cDNA")
 mc(L2, 3, "Why must a eukaryotic gene usually be supplied as cDNA (not genomic DNA) to be expressed in E. coli?",
    ["Bacteria cannot splice out introns, but cDNA has none", "Genomic DNA is too GC-rich for bacteria", "cDNA replicates faster than genomic DNA", "Bacteria destroy double-stranded DNA"], 0,
@@ -709,7 +709,7 @@ mc(L4, 2, "In RNA interference, what does Dicer produce, and what does RISC then
 mc(L4, 2, "Which best distinguishes a gene knockdown from a knockout?",
    ["Knockdown destroys the mRNA (gene intact); knockout disrupts the gene itself", "Knockdown disrupts the gene; knockout destroys the mRNA", "They are the same thing", "Knockdown adds a gene; knockout deletes a chromosome"], 0,
    "RNAi knockdown lowers expression by destroying mRNA while the gene remains; a knockout disrupts the gene (§12.4).",
-   ["", "Reversed.", "They are different techniques.", "Neither adds a gene nor deletes a chromosome."],
+   ["", "The definitions are swapped. A knockout disrupts the gene itself; a knockdown (e.g., RNAi) destroys or blocks the mRNA and leaves the gene intact.", "They are different techniques.", "Neither adds a gene nor deletes a chromosome."],
    concept="RNAi")
 mc(L4, 2, "Which vector integrates into the host genome, making it suitable for stably modifying dividing cells in gene therapy?",
    ["A lentivirus (a retrovirus)", "An adenovirus", "A plasmid", "A liposome"], 0,

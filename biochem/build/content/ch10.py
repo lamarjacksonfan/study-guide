@@ -351,7 +351,7 @@ Why does mild acid strip purines but leave the backbone? Under these gentle cond
 # ================================================================== questions: c10-bases
 mc(L1, 1, "Which bases are purines?",
    ["Adenine and guanine", "Cytosine and thymine", "Uracil and cytosine", "Adenine and cytosine"], 0, "Purines have a fused two-ring (pyrimidine + imidazole) skeleton: adenine and guanine. Cytosine, thymine and uracil are single-ring pyrimidines (G&G §10.1a).",
-   ["", "Pyrimidines.", "Pyrimidines.", "Cytosine is a pyrimidine."], concept="Bases", fixed=True)
+   ["", "Cytosine and thymine are pyrimidines, with a single six-membered ring. Purines have a fused two-ring system.", "Uracil and cytosine are both single-ring pyrimidines. The purines are adenine and guanine.", "Cytosine is a pyrimidine."], concept="Bases", fixed=True)
 mc(L1, 1, "Thymine differs from uracil by…",
    ["A methyl group at C-5", "An amino group at C-4", "A second ring", "A hydroxyl at C-2′"], 0, "Thymine is 5-methyluracil: the same pyrimidine ring with a methyl group at C-5 (G&G §10.1a). DNA uses T while RNA uses U.",
    ["", "That makes cytosine.", "Both are one-ring pyrimidines.", "That's a sugar position, not a base."], concept="Bases", fixed=True)
@@ -360,25 +360,25 @@ mc(L1, 2, "To which base atom is C-1′ of the sugar attached in a purine nucleo
    ["", "That's the pyrimidine attachment site.", "Not the glycosidic N.", "N-7 is in the imidazole ring but isn't the attachment site."], concept="Nucleosides", mistake="Using N-1 for purines.")
 mc(L1, 2, "Which compound is a nucleoside?",
    ["Adenosine", "Adenine", "AMP", "ATP"], 0, "A nucleoside is a base joined to a pentose by an N-glycosidic bond, with no phosphate: adenosine (G&G §10.2). Adding phosphate makes a nucleotide (AMP, ATP).",
-   ["", "Just the base.", "A nucleotide (has phosphate).", "A nucleotide."], concept="Nucleosides")
+   ["", "Just the base.", "A nucleotide (has phosphate).", "ATP is a nucleotide: the nucleoside adenosine carrying three phosphates. A nucleoside has no phosphate."], concept="Nucleosides")
 mc(L1, 2, "At pH 7, which statement about tautomers is correct?",
    ["The keto forms of U, T and G strongly predominate", "The enol forms predominate", "Cytosine is mainly in its imino form", "Tautomers have identical H-bonding patterns"], 0, "At neutral pH the keto (lactam) forms of uracil, thymine and guanine and the amino forms of adenine and cytosine strongly predominate (G&G §10.1b). Watson–Crick pairing depends on these forms; a rare tautomer would mispair.",
-   ["", "The opposite.", "The amino form predominates (N-3 pKa 4.5).", "Different tautomers have different donor/acceptor patterns."], concept="Tautomers")
+   ["", "The opposite. The keto (lactam) forms predominate at pH 7; the rare enol tautomers pair wrongly and can cause mutations.", "The amino form predominates (N-3 pKa 4.5).", "Different tautomers have different donor/acceptor patterns."], concept="Tautomers")
 mc(L1, 2, "Why do nucleic acid solutions absorb UV light near 260 nm?",
    ["The aromatic purine and pyrimidine rings absorb there", "The phosphate groups absorb there", "Ribose absorbs there", "The phosphodiester bonds absorb there"], 0, "The aromatic, conjugated rings of the purines and pyrimidines absorb strongly near 260 nm (G&G §10.1b). This is the basis of measuring DNA concentration at A₂₆₀ and of the hyperchromic effect on melting.",
-   ["", "Phosphate doesn't absorb near 260 nm.", "Sugars don't absorb there.", "Not the chromophore."], concept="UV absorbance")
+   ["", "Phosphate doesn't absorb near 260 nm.", "Sugars don't absorb there.", "Phosphodiester bonds have no conjugated π system, so they don't absorb near 260 nm; the aromatic bases do."], concept="UV absorbance")
 mc(L1, 2, "What is the net charge of a nucleoside 5′-monophosphate at pH 7.4?",
    ["About −2", "0", "−1", "+1"], 0, "§10.3: pK₁ ≤ 1, pK₂ ≈ 6, so both phosphate protons are mostly off above pH 6.",
-   ["", "The phosphate is ionized.", "Above pK₂ ≈ 6, the second proton is mostly off too.", "Phosphate is negative."], concept="Nucleotides")
+   ["", "The phosphate is ionized.", "Above pK₂ ≈ 6, the second proton is mostly off too.", "The only ionizable group that matters at pH 7.4 is the phosphate, which is negative; nothing carries a positive charge."], concept="Nucleotides")
 mc(L1, 2, "In ATP, which bonds are phosphoric anhydride bonds?",
    ["α–β and β–γ phosphate linkages", "The sugar–α-phosphate bond", "The N-glycosidic bond", "The 3′-OH ester"], 0, "The α-phosphate is esterified to the 5′-OH of ribose; the α–β and β–γ linkages join two phosphoric acids and are anhydrides (G&G §10.3b). Their hydrolysis releases the large free energy used in metabolism.",
    ["", "That's a phosphate ester.", "That joins base and sugar.", "ATP's phosphates are on 5′."], concept="NTPs")
 mc(L1, 2, "Which NTP is used mainly to drive protein synthesis?",
    ["GTP", "ATP", "CTP", "UTP"], 0, "G&G §10.3d: ATP is the central energy currency, GTP powers protein synthesis (and signaling G proteins), UTP activates sugars (UDP-glucose), and CTP drives lipid synthesis (CDP-intermediates).",
-   ["", "Central energy metabolism.", "Phospholipid synthesis.", "Activated sugars."], concept="NTPs")
+   ["", "Central energy metabolism.", "CTP is the NTP essential for phospholipid synthesis. GTP is the one that drives protein synthesis.", "UTP forms activated sugar intermediates (UDP-sugars) for polysaccharide synthesis. GTP is the NTP that drives protein synthesis."], concept="NTPs")
 mc(L1, 3, "Why are pyrimidine nucleosides always in the anti conformation?",
    ["The 2-O of the pyrimidine would clash with the sugar in syn", "Pyrimidines lack N-9", "Anti is required for phosphorylation", "Pyrimidines are not planar"], 0, "In the syn orientation the C-2 carbonyl O of a pyrimidine would sit over the sugar and clash with it, so pyrimidine nucleosides adopt anti (G&G Fig. 10.9). Purines can rotate to syn, as G does in Z-DNA.",
-   ["", "True but not the reason.", "Not the reason.", "Pyrimidines are planar."], pool="a", concept="Nucleosides")
+   ["", "Pyrimidines do lack N-9 (they attach through N-1), but that doesn't explain anti. The steric clash of the C-2 O with the sugar does.", "Phosphorylation happens on the sugar's 5′-OH, which is unaffected by syn/anti. The reason is steric: the pyrimidine's C-2 O would clash with the sugar in syn.", "Pyrimidines are planar."], pool="a", concept="Nucleosides")
 fill(L1, 1, "A nucleotide in which one phosphate is esterified to both the 3′- and 5′-OH groups of ribose is a ______ nucleotide.", ["cyclic"], "A single phosphate esterified to both the 3′- and 5′-OH forms a ring: a cyclic nucleotide such as cAMP or cGMP, the classic second messengers (G&G §10.3a).", concept="Cyclic nucleotides")
 num(L1, 3, "Using G&G's pKa of 4.5 for N-3 of cytosine, what fraction of cytosine is protonated at N-3 at pH 7.5? (Enter as a percentage.)", 0.1,
     "Ratio protonated/unprotonated = 10^(pKa − pH) = 10⁻³, so ≈ 0.1%. N-3 is essentially unprotonated and acts as an H-bond acceptor.", unit="%", abs_tol=0.02, pool="a", concept="Tautomers")
@@ -391,33 +391,33 @@ short(L1, 4, "Explain why ATP, GTP, CTP and UTP have similar energy content yet 
 # ================================================================== questions: c10-na
 mc(L2, 1, "Nucleotides in a nucleic acid are joined by…",
    ["3′→5′ phosphodiester bridges", "Peptide bonds", "Glycosidic bonds between bases", "2′→5′ anhydride bonds"], 0, "Each phosphate is esterified to the 3′-OH of one nucleotide's sugar and the 5′-OH of the next, a 3′→5′ phosphodiester bridge that forms the sugar–phosphate backbone (G&G §10.4).",
-   ["", "Proteins.", "Bases aren't linked to each other covalently.", "Not the standard linkage."], concept="Backbone", fixed=True)
+   ["", "Peptide bonds join amino acids in proteins. Nucleotides are joined through phosphate ester bonds.", "Bases aren't linked to each other covalently.", "Nucleic acids join the 3′-OH of one sugar to the 5′-phosphate of the next. The bridge is a phosphodiester (an ester), not an anhydride, and it is 3′→5′, not 2′→5′."], concept="Backbone", fixed=True)
 mc(L2, 1, "By convention, nucleic acid sequences are written…",
    ["5′ → 3′", "3′ → 5′", "N → C", "Either way, unlabeled"], 0, "Sequences are written from the 5′ end (free 5′-phosphate) to the 3′ end (free 3′-OH), the direction in which nucleic acids are synthesized (G&G §10.4).",
-   ["", "Opposite of convention.", "That's proteins.", "The convention is 5′ → 3′."], concept="Backbone")
+   ["", "Opposite of convention.", "N → C is the convention for protein sequences. Nucleic acids have 5′ and 3′ ends and are written 5′ → 3′.", "The convention is 5′ → 3′."], concept="Backbone")
 num(L2, 2, "A double-stranded DNA contains 22% guanine. What percentage is adenine?", 28,
     "G = C = 22%, so G + C = 44%; A + T = 56%; A = 28%.", unit="%", abs_tol=0.2, concept="Chargaff")
 mc(L2, 2, "Which ratio is NOT expected to be 1.0 for double-stranded DNA?",
    ["A/G", "A/T", "G/C", "Purines/pyrimidines"], 0, "Table 10.1: A/G varies by species (1.56 in human, 1.05 in E. coli).",
-   ["", "Chargaff's rule.", "Chargaff's rule.", "Chargaff's rule."], concept="Chargaff", fixed=True)
+   ["", "A/T = 1.0 by Chargaff's rule, because every A pairs with a T on the other strand.", "G/C = 1.0 by Chargaff's rule, because every G pairs with a C.", "Purines/pyrimidines = 1.0, because each base pair has one purine and one pyrimidine. Only ratios like A/G vary between species."], concept="Chargaff", fixed=True)
 mc(L2, 2, "Why must base pairs in the double helix be one purine with one pyrimidine?",
    ["Only purine–pyrimidine pairs give the constant ~1.1 nm backbone-to-backbone distance", "Purines can't form H bonds with each other", "Pyrimidines are charged", "Purines only exist in RNA"], 0, "§10.5a: A:T 1.11 nm, G:C 1.08 nm.",
    ["", "Purines can H bond, but a Pur–Pur pair is too wide.", "Bases are uncharged at pH 7.", "Both nucleic acids contain purines."], concept="Base pairing")
 mc(L2, 2, "Every tRNA ends at its 3′ terminus with…",
    ["-CCA, with the amino acid esterified to the 3′-OH of the terminal A", "A poly(A) tail", "A 5′ cap", "-UUU"], 0, "All tRNAs end in 3′-CCA, and the amino acid is attached as an ester to the 3′-OH (or 2′-OH) of the terminal adenosine (G&G §10.5b).",
-   ["", "That's eukaryotic mRNA.", "Not described for tRNA here.", "There is no –UUU end on tRNAs; all tRNAs share the 3′-CCA acceptor sequence."], concept="tRNA")
+   ["", "That's eukaryotic mRNA.", "A cap would be on the 5′ end, not the 3′ end, and capping is a feature of eukaryotic mRNA, not tRNA.", "There is no –UUU end on tRNAs; all tRNAs share the 3′-CCA acceptor sequence."], concept="tRNA")
 mc(L2, 2, "How does a miRNA differ from an siRNA?",
    ["miRNA blocks translation without degrading the mRNA; siRNA leads to mRNA degradation", "miRNA is much longer (> 200 nt)", "miRNA catalyzes peptide bonds", "siRNA acts only on DNA"], 0, "Both are ~22-nt RNAs loaded into RNA-induced silencing complexes. miRNAs pair imperfectly with mRNA and mainly block translation; siRNAs pair perfectly and direct cleavage of the target mRNA (G&G §10.5b).",
-   ["", "Both are ~21–23 nt; lncRNAs are > 200.", "That's rRNA.", "siRNAs target mRNAs."], concept="Regulatory RNA")
+   ["", "Both are ~21–23 nt; lncRNAs are > 200.", "Peptide-bond formation is catalyzed by rRNA in the ribosome. miRNAs are small regulators of mRNA translation.", "siRNAs target mRNAs."], concept="Regulatory RNA")
 mc(L2, 2, "Which RNA makes up more than 80% of cellular RNA?",
    ["rRNA", "mRNA", "tRNA", "snRNA"], 0, "Ribosomal RNA accounts for more than 80% of total cellular RNA, because each cell has very many ribosomes (G&G §10.5b). mRNA is a few percent despite its central role.",
-   ["", "A small fraction.", "Abundant but less than rRNA.", "1–10% of ribosome numbers."], concept="RNA classes")
+   ["", "mRNA is only a few percent of cellular RNA, because each message is short-lived; rRNA dominates.", "Abundant but less than rRNA.", "1–10% of ribosome numbers."], concept="RNA classes")
 mc(L2, 3, "Why does DNA contain thymine rather than uracil?",
    ["So that U arising from cytosine deamination can be recognized and repaired", "Thymine pairs with G", "Uracil can't be made by cells", "Thymine absorbs more UV"], 0, "Cytosine spontaneously deaminates to uracil. Because DNA normally uses T, any U found in DNA is recognized as damage and repaired; if U were a normal DNA base, these mutations could not be told apart (G&G §10.5c).",
-   ["", "T pairs with A.", "Cells make uracil (RNA).", "Not the reason."], concept="DNA vs RNA")
+   ["", "T pairs with A.", "Cells make uracil (RNA).", "UV absorbance has nothing to do with it. The methyl on T lets repair enzymes treat any U in DNA as damage from cytosine deamination."], concept="DNA vs RNA")
 mc(L2, 3, "Which feature makes RNA susceptible to alkaline hydrolysis?",
    ["The 2′-OH, which attacks the adjacent phosphorus", "Uracil", "Single-strandedness", "The 5′-phosphate"], 0, "In base the 2′-OH of RNA is deprotonated and attacks the neighboring phosphorus, forming a 2′,3′-cyclic phosphate and cutting the chain. DNA has no 2′-OH and is stable in base (G&G §10.5c, Fig. 10.26).",
-   ["", "Bases aren't involved.", "Not the chemical reason.", "Not the attacking group."], concept="DNA vs RNA")
+   ["", "Bases aren't involved.", "Being single-stranded isn't the chemical cause; single-stranded DNA is still stable in base. The 2′-OH, absent from DNA, is what attacks the phosphate.", "The phosphate is the group being attacked, not the attacker. The nucleophile is RNA's 2′-OH."], concept="DNA vs RNA")
 mc(L2, 2, "How do histones bind DNA?",
    ["Their many Arg and Lys residues interact electrostatically with the phosphates", "Covalent bonds to bases", "Hydrophobic insertion between base pairs", "Disulfide bonds to the sugars"], 0, "Histones are rich in Arg and Lys, whose positive side chains pair with the negatively charged phosphate backbone, so about 150 bp of DNA can wrap around each histone octamer (G&G §10.5a).",
    ["", "Histone–DNA binding is noncovalent, so nucleosomes can be remodeled.", "Histones do not intercalate between base pairs; they wrap DNA around their surface.", "DNA sugars have no thiols, so disulfide bonds to them are impossible."], pool="a", concept="Chromosomes")
@@ -435,19 +435,19 @@ short(L2, 4, "Explain how Chargaff's rules follow from the double-helix structur
 # ================================================================== questions: c10-hydro
 mc(L3, 1, "What happens when RNA is treated with dilute NaOH?",
    ["It is hydrolyzed to a mixture of 2′- and 3′-nucleotides", "Nothing; RNA is stable in base", "Its purines are removed", "It forms a double helix"], 0, "The 2′-OH attacks the adjacent phosphate, forming 2′,3′-cyclic nucleotides that open to a mixture of 2′- and 3′-nucleotides (G&G §10.6a, Fig. 10.26). DNA lacks the 2′-OH and survives the same treatment.",
-   ["", "That's DNA.", "That's mild acid on DNA.", "Base does not make RNA pair into a double helix; it breaks the backbone."], concept="Alkaline hydrolysis", fixed=True)
+   ["", "DNA is the one that is stable in base. RNA's 2′-OH attacks the neighboring phosphate, forming a 2′,3′-cyclic intermediate and cleaving the chain.", "That's mild acid on DNA.", "Base does not make RNA pair into a double helix; it breaks the backbone."], concept="Alkaline hydrolysis", fixed=True)
 mc(L3, 2, "Gentle treatment of DNA with 1 mM HCl produces…",
    ["Apurinic acid (purines removed, backbone intact)", "Free nucleotides", "Apyrimidinic acid", "2′,3′-cyclic phosphates"], 0, "Mild acid hydrolyzes the purine N-glycosidic bonds of DNA, releasing purines and leaving the sugar–phosphate backbone intact: apurinic acid (G&G §10.6a).",
    ["", "The backbone stays intact.", "Pyrimidine glycosidic bonds are unaffected.", "That's RNA in base."], concept="Acid hydrolysis")
 mc(L3, 2, "Why are type II restriction enzymes the ones used for cloning?",
    ["They cut at specific recognition sequences without needing ATP or methylating DNA", "They cut randomly", "They require ATP", "They only act on RNA"], 0, "Type II enzymes cut within or right at their recognition site, need only Mg²⁺ (no ATP), and have no methylase activity, so they give reproducible, predictable fragments (G&G §10.6d–e).",
-   ["", "That's type I.", "Types I and III need ATP.", "They cut dsDNA."], concept="Restriction enzymes")
+   ["", "That's type I.", "Types I and III need ATP.", "Restriction enzymes cut double-stranded DNA; they don't act on RNA."], concept="Restriction enzymes")
 mc(L3, 2, "PstI recognizes 5′-CTGCAG-3′ and cuts between A and G. What ends result?",
    ["3′ overhangs (sticky)", "5′ overhangs (sticky)", "Blunt ends", "No cut"], 0, "§10.6e: cutting near the 3′ end of the site on both strands leaves 3′ protrusions.",
-   ["", "EcoRI gives 5′ overhangs.", "SmaI gives blunt ends.", "It does cut."], concept="Sticky ends", mistake="Assuming every sticky end is a 5′ overhang.")
+   ["", "EcoRI gives 5′ overhangs.", "SmaI gives blunt ends.", "PstI does cut this site; the question is only where the cut leaves the overhang."], concept="Sticky ends", mistake="Assuming every sticky end is a 5′ overhang.")
 mc(L3, 2, "What does it mean that the EcoRI site GAATTC has twofold symmetry?",
    ["The sequence read 5′→3′ is the same on both strands", "It contains two G residues", "It is cut twice on each strand", "It is found twice in every gene"], 0, "GAATTC read 5′→3′ on the top strand is also GAATTC 5′→3′ on the bottom strand: the site is a palindrome with a twofold rotation axis (G&G §10.6e). The homodimeric enzyme uses one subunit per strand.",
-   ["", "Not the meaning.", "Each strand is cut once.", "Not a property of the site."], concept="Palindromes")
+   ["", "Counting residues doesn't define symmetry. Twofold (palindromic) symmetry means both strands read the same 5′→3′.", "Each strand is cut once.", "How often a site occurs depends on the DNA sequence; symmetry is a property of the site itself."], concept="Palindromes")
 num(L3, 2, "Assuming random sequence with equal base frequencies, on average how often (in bp) does a given 4-bp recognition site occur?", 256,
     "4⁴ = 256 bp (§10.6e).", unit="bp", abs_tol=0.5, concept="Fragment size")
 num(L3, 3, "On average, how many cuts would a 6-cutter make in a 50-kbp DNA with random sequence?", 12.2,

@@ -416,7 +416,7 @@ mc(L1, 1, "Which set lists only amino acids G&G classify as nonpolar?",
 mc(L1, 1, "Which amino acid does G&G place in the polar, uncharged class even though its side chain is only a hydrogen?",
    ["Glycine", "Alanine", "Proline", "Valine"], 0,
    "Gly's H doesn't H-bond well, so its polar amino and carboxyl groups dominate its solubility (§4.1c).",
-   ["", "Ala is nonpolar (methyl side chain).", "Pro is nonpolar.", "Val is nonpolar."], concept="Glycine classification", mistake="Using another textbook's classification of glycine.")
+   ["", "Ala is nonpolar (methyl side chain).", "G&G places Pro with the nonpolar amino acids; its side chain is a hydrocarbon ring.", "Val's isopropyl side chain makes it nonpolar."], concept="Glycine classification", mistake="Using another textbook's classification of glycine.")
 fill(L1, 1, "The one-letter code for arginine is ______ (from 'Rginine').", ["R"], "G&G note R, F (Fenylalanine) and D (asparDic) are phonetic.", concept="One-letter codes")
 fill(L1, 1, "The one-letter code for phenylalanine is ______.", ["F"], "'Fenylalanine' (§4.1c).", concept="One-letter codes")
 mc(L1, 2, "At pH 7, roughly what fraction of free histidine side chains is protonated (pKa 6.0)?",
@@ -426,7 +426,7 @@ mc(L1, 2, "At pH 7, roughly what fraction of free histidine side chains is proto
 mc(L1, 2, "Which modified amino acid is found in calcium-binding proteins?",
    ["γ-Carboxyglutamic acid", "Hydroxyproline", "Pyroglutamic acid", "Selenocysteine"], 0,
    "§4.1f: γ-carboxyglutamate is found in calcium-binding proteins. Hydroxyproline and hydroxylysine are in collagen; pyroglutamate in bacteriorhodopsin.",
-   ["", "Collagen and gelatin.", "Bacteriorhodopsin.", "Selenoproteins; it is inserted during synthesis, not made by modification."], concept="Rare amino acids")
+   ["", "Hydroxyproline is found in collagen and gelatin, where it stabilizes the triple helix; it can't chelate Ca²⁺.", "Pyroglutamic acid is the modified residue G&G mentions in bacteriorhodopsin. Ca²⁺ binding needs the extra carboxylate that γ-carboxyglutamate provides.", "Selenoproteins; it is inserted during synthesis, not made by modification."], concept="Rare amino acids")
 tf(L1, 2, "Selenocysteine is made by modifying cysteine residues after the protein has been synthesized.", False,
    "Selenocysteine and pyrrolysine are incorporated **during** protein synthesis by special modifications of that process (§4.1e).", concept="Amino acids 21 and 22")
 mc(L1, 3, "Why is the cysteine thiolate described by G&G as the most potent nucleophile among the 20 amino acids?",
@@ -436,7 +436,7 @@ mc(L1, 3, "Why is the cysteine thiolate described by G&G as the most potent nucl
 mc(L1, 3, "Selenocysteine's Se–H pKa is 5.2, compared with 8.3 for cysteine's S–H. What does this mean at pH 7.4?",
    ["Sec is essentially fully deprotonated (selenolate), whereas most Cys is still protonated.", "Both are fully protonated.", "Cys is more ionized than Sec.", "Neither can act as a nucleophile."], 0,
    "pH 7.4 is 2.2 units above 5.2 (Sec >99% ionized) but 0.9 below 8.3 (Cys ~11% ionized).",
-   ["", "Sec's low pKa means it is ionized.", "Opposite.", "Both can; Sec's ionized form is more available."], pool="a", concept="Selenocysteine")
+   ["", "Sec's low pKa means it is ionized.", "The opposite: the lower pKa means more ionization at a given pH. At pH 7.4, Sec (pKa 5.2) is about 99% selenolate, while Cys (pKa 8.3) is only about 11% thiolate.", "Both can; Sec's ionized form is more available."], pool="a", concept="Selenocysteine")
 mc(L1, 2, "What does the Edman reagent (phenylisothiocyanate) react with?",
    ["The free α-amino group, forming a PTH derivative", "The α-carboxyl group", "Disulfide bonds", "Aromatic side chains only"], 0,
    "Nucleophilic attack by the α-N, then cyclization, gives a phenylthiohydantoin (PTH) amino acid (§4.3, Fig. 4.8a).",
@@ -461,7 +461,7 @@ mc(L2, 1, "What is the net charge of glycine at pH 1?",
 mc(L2, 1, "Typical pKa values of the α-COOH and α-NH₃⁺ groups of amino acids are, respectively:",
    ["about 2 and about 9–10", "about 4.8 and about 7", "about 9 and about 2", "about 7 and about 14"], 0,
    "G&G Table 4.1: pK₁ (α-COOH) is 2.0–2.4 and pK₂ (α-NH₃⁺) is 9.0–9.8. The nearby positive α-amino group makes the carboxyl far more acidic than acetic acid (pKa 4.76). At pH 7 both groups are therefore ionized and free amino acids are zwitterions.",
-   ["", "4.76 is acetic acid; α-COOH is much more acidic.", "Reversed.", "Not amino acid values."], concept="pKa values")
+   ["", "4.76 is acetic acid; α-COOH is much more acidic.", "The values are swapped. The carboxyl group is the stronger acid (pKa ≈ 2); the protonated amino group gives up its proton only near pH 9–10.", "Neither value fits. An α-COOH with pKa 7 would be only half ionized at neutral pH, and no α-amino group has a pKa near 14. The measured values are about 2 and 9–10."], concept="pKa values")
 num(L2, 2, "Calculate the isoelectric point of glycine (pK₁ 2.3, pK₂ 9.6).", 5.95,
     "pI = (2.3 + 9.6)/2 = 5.95.", abs_tol=0.03, concept="pI", hints=["No ionizable side chain: average the two pKa values."])
 num(L2, 2, "Calculate the pI of aspartic acid (pK₁ 2.1, pKR 3.9, pK₂ 9.8).", 3.0,
@@ -477,7 +477,7 @@ mc(L2, 2, "Why is the α-COOH of an amino acid (pKa ≈ 2) so much more acidic t
 mc(L2, 3, "What is the approximate net charge of glutamic acid at pH 7?",
    ["−1", "0", "+1", "−2"], 0,
    "α-COO⁻ (−1) + side-chain COO⁻ (−1) + α-NH₃⁺ (+1) = −1.",
-   ["", "Forgets the side-chain carboxylate.", "Sign error.", "Forgets the α-NH₃⁺."], concept="Net charge", fixed=True)
+   ["", "Forgets the side-chain carboxylate.", "A positive net charge would need more protonated amines than ionized carboxylates. At pH 7, Glu has two carboxylates (−2) and one α-NH₃⁺ (+1), so the net charge is −1.", "Forgets the α-NH₃⁺."], concept="Net charge", fixed=True)
 num(L2, 3, "A glycine solution has its α-NH₃⁺ group one-third dissociated (pK₂ = 9.6). What is the pH?", 9.3,
     "One part Gly⁻ for every two parts Gly⁰: pH = 9.6 + log(1/2) = 9.3 (G&G example).", abs_tol=0.03, concept="HH with amino acids")
 num(L2, 4, "What is the pH of a 0.3 M solution of leucine hydrochloride (pK₁ 2.4)?", 1.46,
@@ -524,17 +524,17 @@ mc(L3, 3, "Most L-amino acids are (S), but L-cysteine is (R). Why?",
 mc(L3, 1, "Which amino acids are mainly responsible for proteins' absorbance at 280 nm?",
    ["Tyrosine and tryptophan", "Leucine and isoleucine", "Aspartate and glutamate", "Glycine and alanine"], 0,
    "Only aromatic amino acids absorb significantly above 250 nm; A280 comes mainly from Tyr and Trp (§4.5).",
-   ["", "Aliphatic, no UV absorbance there.", "No aromatic ring.", "No aromatic ring."], concept="UV absorbance")
+   ["", "Aliphatic, no UV absorbance there.", "Asp and Glu have carboxylate side chains, not aromatic rings, so they don't absorb near 280 nm.", "Gly and Ala have no aromatic ring, so they don't absorb near 280 nm."], concept="UV absorbance")
 tf(L3, 2, "Some amino acids absorb visible light, which is why protein solutions can be colored.", False,
    "None of the amino acids absorb visible light (§4.5). Colored proteins owe their color to bound groups such as heme.", concept="Spectroscopy")
 mc(L3, 2, "Which amino acids have two chiral centers?",
    ["Isoleucine, threonine, hydroxyproline and hydroxylysine", "Glycine and alanine", "Serine and cysteine", "Leucine and valine"], 0,
    "Isoleucine and threonine have a second stereocenter at Cβ (four different groups there), and the modified residues 4-hydroxyproline and 5-hydroxylysine gain one where the OH is added (G&G §4.4b). Leu and Val have two identical methyls at the branch, so only Cα is chiral.",
-   ["", "Gly has none; Ala has one.", "One each.", "One each: Leu's and Val's β/γ carbons carry identical methyl groups."], concept="Stereoisomers")
+   ["", "Gly has none; Ala has one.", "Ser and Cys each have only one chiral center (Cα). Their β-carbons carry two H atoms, so they are not stereocenters.", "One each: Leu's and Val's β/γ carbons carry identical methyl groups."], concept="Stereoisomers")
 mc(L3, 3, "Which method does G&G describe for identifying the PTH-amino acids released in Edman sequencing?",
    ["Reversed-phase HPLC with UV detection", "Optical rotation", "NMR of the intact protein", "Mass spectrometry of the whole cell"], 0,
    "Fig. 4.12: gradient separation of PTH-amino acids by reversed-phase HPLC, monitored by UV absorbance.",
-   ["", "Doesn't separate mixtures.", "Not used for individual PTH derivatives.", "Not the method described."], pool="a", concept="Chromatography")
+   ["", "Optical rotation measures one chiral property of a pure sample; it can't separate or identify the different PTH derivatives.", "Not used for individual PTH derivatives.", "A whole-cell measurement can't identify the single PTH derivative released in each Edman cycle; G&G uses reversed-phase HPLC with UV detection."], pool="a", concept="Chromatography")
 short(L3, 4, "Assign R or S to L-alanine and explain each step.",
       "Priorities by atomic number: –NH₃⁺ (N) is highest; –COO⁻ (C bonded to O, O, O) is second; –CH₃ (C bonded to H, H, H) is third; H is lowest. With H pointing away from the viewer, the path NH₃⁺ → COO⁻ → CH₃ runs counterclockwise, so L-alanine is (S).",
       ["Correct priority order N > COO⁻ > CH₃ > H", "Lowest priority pointed away", "Counterclockwise → S"], pool="a", concept="R/S assignment")
@@ -547,21 +547,21 @@ mc(L3, 4, "A protein contains no Trp and no Phe. A 1-cm sample of known concentr
 mc(L4, 1, "About how much double-bond character does G&G assign to the peptide C–N bond?",
    ["About 40%", "0%", "100%", "About 10%"], 0,
    "The peptide C–N (0.133 nm) is between a single (0.145) and double (0.125) C–N bond: about 40% double-bond character.",
-   ["", "It has partial double-bond character.", "It is not a full double bond.", "Too low."], concept="Peptide bond")
+   ["", "It has partial double-bond character.", "It is not a full double bond.", "Too low. The C–N bond is much shorter than a normal C–N single bond, and resonance gives it about 40% double-bond character, enough to hold the peptide group planar."], concept="Peptide bond")
 mc(L4, 2, "Which statement about the six atoms of the peptide group is correct?",
    ["They lie in one plane, with the carbonyl O and amide H usually trans.", "They are arranged tetrahedrally.", "They rotate freely about the C–N bond.", "They are always cis."], 0,
    "Resonance makes the group planar; trans minimizes steric hindrance (Fig. 4.14, 4.16).",
-   ["", "sp² atoms, so planar.", "Rotation is restricted (~88 kJ/mol barrier).", "Trans is favored."], concept="Amide plane")
+   ["", "sp² atoms, so planar.", "Rotation is restricted (~88 kJ/mol barrier).", "Trans is strongly favored, because cis brings the neighboring Cα substituents into clash; cis occurs mainly in bonds to Pro."], concept="Amide plane")
 mc(L4, 2, "How many backbone rotational degrees of freedom does each amino acid residue have?",
    ["Two: about N–Cα and about Cα–C", "Three: N–Cα, Cα–C and C–N", "One", "None"], 0,
    "The C–N peptide bond can't rotate freely, leaving N–Cα and Cα–C (§4.7a). These are φ and ψ in Ch 6.",
-   ["", "The C–N bond is restricted.", "There are two.", "Two bonds rotate."], concept="Backbone flexibility")
+   ["", "The C–N bond is restricted.", "There are two: φ about N–Cα and ψ about Cα–C. The C–N peptide bond is the one that can't rotate.", "The backbone does rotate: φ (N–Cα) and ψ (Cα–C) are free bonds; only the peptide C–N bond is locked."], concept="Backbone flexibility")
 tf(L4, 1, "In water, the equilibrium for peptide bond formation favors hydrolysis, so making peptide bonds requires energy input.", True,
    "True. Forming a peptide bond releases water, and in aqueous solution the equilibrium lies toward hydrolysis (G&G §4.1b). Cells therefore pay for peptide bonds with energy input (activated aminoacyl-tRNAs on the ribosome). Peptides persist anyway because uncatalyzed hydrolysis is extremely slow.", concept="Peptide bond thermodynamics")
 mc(L4, 3, "A protein is hydrolyzed in 6 N HCl at 110 °C for 24 h. Which result is expected?",
    ["Asn and Gln appear as Asp and Glu, with released NH₄⁺, and Trp is destroyed.", "All 20 amino acids are recovered unchanged.", "Asp is converted to Asn.", "Val–Ile bonds hydrolyze fastest."], 0,
    "§4.7d: amide side chains are acid-labile; Trp is destroyed; Ser/Thr are slowly destroyed; Val and Ile bonds hydrolyze slowly.",
-   ["", "There are several artifacts.", "The reverse happens.", "They hydrolyze slowly."], concept="Amino acid analysis")
+   ["", "There are several artifacts.", "The reverse happens: acid hydrolyzes the amides of Asn and Gln, giving Asp, Glu and NH₄⁺.", "Bonds between bulky β-branched residues such as Val and Ile hydrolyze slowest, which is why longer hydrolysis times are sometimes needed."], concept="Amino acid analysis")
 mc(L4, 2, "Hemoglobin has two α chains and two β chains. How is it classified?",
    ["Heteromultimer (α₂β₂)", "Homomultimer", "Monomeric protein", "Oligopeptide"], 0,
    "Two kinds of polypeptide → heteromultimeric (§4.7e).",
@@ -569,13 +569,13 @@ mc(L4, 2, "Hemoglobin has two α chains and two β chains. How is it classified?
 mc(L4, 3, "Why is the polypeptide backbone polar even though it carries no net charge between the termini?",
    ["Resonance puts partial charges of about +0.28 on the amide N and −0.28 on the carbonyl O, giving each peptide group a permanent dipole.", "Every residue's side chain is charged.", "Peptide bonds are ionic.", "The α-carbons carry negative charges."], 0,
    "Resonance gives the C–N bond partial double-bond character and separates charge: about +0.28 on the amide N and −0.28 on the carbonyl O (G&G §4.7). Each peptide group is a permanent dipole, so the backbone is polar along its whole length, and these dipoles are what form backbone H bonds in helices and sheets.",
-   ["", "Many side chains are nonpolar.", "They are covalent.", "α-carbons are not charged."], concept="Backbone polarity")
+   ["", "Many side chains are nonpolar.", "Peptide bonds are covalent amide bonds. The backbone is polar because resonance puts partial charges on N and O, not full ionic charges.", "α-carbons are not charged."], concept="Backbone polarity")
 num(L4, 2, "Using G&G's numbers, by how many nanometers is the peptide C–N bond shorter than a typical C–N single bond?", 0.012,
     "0.145 − 0.133 = 0.012 nm.", unit="nm", tol=0.05, pool="a", concept="Bond lengths")
 mc(L4, 4, "Amino acid analysis of a protein gives large amounts of Gly and Pro, and much of the chain has the pattern Gly–X–Pro. Which protein is this most like?",
    ["Collagen", "Histone", "Hemoglobin", "Titin"], 0,
    "§4.7d names collagen's Gly–X–Pro repeats as an exception to non-repetitive composition.",
-   ["", "Histones are rich in Arg and Lys.", "No such repeats.", "Not described this way."], pool="a", concept="Composition")
+   ["", "Histones are rich in Arg and Lys.", "Hemoglobin is a globular protein with no repeating Gly–X–Pro pattern; that repeat is the hallmark of collagen.", "Titin, a giant muscle protein, is not characterized by Gly–X–Pro repeats. That repeat is the hallmark of collagen."], pool="a", concept="Composition")
 short(L4, 4, "Explain why the peptide bond is planar and how that constrains protein folding.",
       "Resonance between C=O/C–N and C–O⁻/C=N⁺ gives the C–N bond about 40% double-bond character (0.133 nm, between single and double). π overlap requires the p orbitals of C and N to stay parallel, so rotation costs about 88 kJ/mol and the six atoms Cα, C, O, N, H, Cα stay coplanar, usually trans. The chain can rotate only about N–Cα and Cα–C, so each residue has two degrees of freedom. The backbone becomes a chain of rigid planes linked at the α-carbons, which limits possible conformations and makes regular structures like helices and sheets possible.",
       ["Resonance → partial double bond", "Evidence: bond length / ~88 kJ/mol barrier", "Six coplanar atoms; trans favored", "Only two rotatable bonds per residue → limited conformations"], pool="a", concept="Peptide plane")

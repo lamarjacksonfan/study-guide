@@ -195,7 +195,7 @@ tf(L1, 2, "Polysaccharides such as glycogen carry as much sequence information a
 mc(L1, 2, "Which feature is found in eukaryotic but not prokaryotic cells?",
    ["A membrane-bound nucleus and organelles such as mitochondria", "Ribosomes", "A plasma membrane", "DNA as the genetic material"], 0,
    "§1.5: prokaryotes (Bacteria, Archaea) lack a nucleus and membrane-bound organelles. Both cell types have ribosomes, plasma membranes and DNA.",
-   ["", "Both have ribosomes (of different sizes).", "All cells have a plasma membrane.", "Both use DNA."], concept="Cell organization")
+   ["", "Both have ribosomes (of different sizes).", "All cells have a plasma membrane.", "Both prokaryotes and eukaryotes store their genetic information in DNA, so it can't distinguish them."], concept="Cell organization")
 mc(L1, 2, "Why does G&G not consider viruses to be alive?",
    ["They can't reproduce or carry out metabolism on their own: they rely on a host cell's machinery.", "They contain no nucleic acid.", "They are made only of lipids.", "They are too small to have structure."], 0,
    "§1.6: viruses are complexes of nucleic acid and protein that act as cellular parasites.",
@@ -232,7 +232,7 @@ fill(L2, 1, "G&G's 'defining concept of biochemistry' is molecular recognition t
 mc(L2, 2, "Why are van der Waals interactions significant in biology even though each one is only 0.4–4 kJ/mol?",
    ["Many atoms on complementary surfaces interact at once, and the small energies add up.", "They act over very long distances.", "They are covalent.", "They are stronger than hydrogen bonds."], 0,
    "They work only over 0.3–0.6 nm and need close packing of many atoms. The sum can be large (about 60 kJ/mol for lysozyme–substrate).",
-   ["", "They are very short-range.", "They are noncovalent.", "They are the weakest of the forces."], concept="van der Waals")
+   ["", "They are very short-range.", "Van der Waals interactions are noncovalent attractions between transient dipoles; no electrons are shared.", "They are the weakest of the forces."], concept="van der Waals")
 tf(L2, 2, "Because weak forces are only a few times stronger than thermal energy, individual weak interactions are constantly forming and breaking at physiological temperature.", True,
    "RT ≈ 2.5 kJ/mol at 25 °C, while weak forces are about 4–30 kJ/mol each (§1.4d).", concept="Weak forces and thermal energy")
 mc(L2, 3, "Cells oxidize glucose in many small steps rather than releasing 2870 kJ/mol at once. Why does Ch 1 say this is necessary?",
@@ -246,10 +246,10 @@ mc(L2, 3, "A protein is heated until it loses activity. Its amino acid sequence 
 mc(L2, 4, "An antibody binds its antigen through 12 hydrogen bonds, 3 ionic interactions and extensive van der Waals contacts. A mutation replaces an antigen Lys (contacting an antibody Asp) with Glu. Predict the effect on binding.",
    ["Binding weakens: the salt bridge becomes a repulsion between two negative charges, and complementarity is lost at that spot.", "Binding strengthens, because Glu is larger.", "No change, because one interaction out of many doesn't matter.", "Binding becomes covalent."], 0,
    "Complementarity means + faces −. Replacing + with − turns an attraction into a repulsion. Small changes can shift affinity greatly because binding depends on many weak contacts that must all fit.",
-   ["", "Size doesn't compensate for charge reversal.", "Losing one interaction and adding a repulsion can change affinity many-fold.", "Still noncovalent."], kind="application", concept="Structural complementarity")
+   ["", "Size doesn't compensate for charge reversal.", "Losing one interaction and adding a repulsion can change affinity many-fold.", "Swapping one side chain cannot create a covalent bond. Antibody–antigen binding stays entirely noncovalent (H bonds, ionic and van der Waals contacts); the only question is how much the affinity changes."], kind="application", concept="Structural complementarity")
 mc(L2, 2, "What is the approximate distance range of van der Waals interactions (Table 1.2)?",
    ["0.3–0.6 nm", "3–6 nm", "0.03–0.06 nm", "30–60 nm"], 0, "Van der Waals interactions are effective only at close contact, 0.3–0.6 nm.",
-   ["", "Ten times too long.", "Shorter than a covalent bond.", "Protein-sized distances."], pool="a", concept="Weak force distances")
+   ["", "Ten times too long.", "Shorter than a covalent bond.", "30–60 nm is the size of whole proteins, 100 times longer than the van der Waals range. These attractions fall off steeply with distance and are negligible well before 1 nm."], pool="a", concept="Weak force distances")
 short(L2, 4, "Explain why an enzyme that binds its substrate through many weak interactions can still release its product quickly, and why this matters for catalysis.",
       "Each weak interaction (H bonds, ionic, van der Waals, hydrophobic) is only a few times stronger than thermal energy, so contacts are constantly breaking and re-forming. Total binding is the sum of many contacts, enough for specific binding but still reversible. Once the substrate is converted, the product's shape no longer fits as well, fewer contacts form, and it dissociates. If binding were covalent or extremely tight, the enzyme would be blocked by its own product and couldn't turn over.",
       ["Weak forces are individually reversible at body temperature", "Binding strength = sum of many contacts (specific but reversible)", "Product fits less well, so it is released", "Turnover requires release; covalent binding would stall the enzyme"], pool="a", concept="Reversible recognition")

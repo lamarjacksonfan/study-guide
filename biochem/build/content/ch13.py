@@ -330,7 +330,7 @@ mc(L1, 3, "Which statement about a coenzyme versus a cofactor is correct?",
     "Coenzymes and cofactors are two words for exactly the same thing",
     "A coenzyme is always a metal ion; a cofactor is always organic"],
    0, "Cofactor is the umbrella term; it includes metal ions and organic coenzymes. So coenzymes are a subset of cofactors, and metal ions are cofactors that are not coenzymes.",
-   ["", "Reversed: coenzymes are the organic subset, not the whole set.", "They are not synonyms; cofactor is broader.", "Reversed definitions."])
+   ["", "Reversed: coenzymes are the organic subset, not the whole set.", "They are not synonyms; cofactor is broader.", "Reversed. Coenzymes are organic molecules, often vitamin-derived; cofactor is the broader term that also includes metal ions."])
 tf(L1, 1, "Adding an enzyme shifts the reaction's equilibrium toward products.", False,
    "False. A catalyst lowers ΔG‡ and speeds both directions equally; it does not change ΔG or Keq. The equilibrium position is unchanged — it is just reached faster.",
    pool="a")
@@ -519,7 +519,7 @@ mc(L2, 3, "Two enzymes act on the same substrate. Enzyme X has kcat/Km = 2×10�
 mc(L2, 2, "On a Lineweaver–Burk plot, the x-intercept and y-intercept are",
    ["−1/Km and 1/Vmax", "1/Km and −1/Vmax", "−Km and Vmax", "Km/Vmax and Vmax/Km"],
    0, "1/v = (Km/Vmax)(1/[S]) + 1/Vmax: x-intercept −1/Km, y-intercept 1/Vmax, slope Km/Vmax.",
-   ["", "Signs reversed.", "These are not reciprocals.", "Km/Vmax is the slope, not an intercept."],
+   ["", "The signs are swapped. The line crosses the x-axis at −1/Km, left of the origin, and the y-axis at +1/Vmax; 1/v can't be negative.", "These are not reciprocals.", "Km/Vmax is the slope, not an intercept."],
    pool="a")
 mc(L2, 2, "An enzyme shows a clearly non-linear (curved) Lineweaver–Burk plot. The most likely explanation is that it",
    ["is a regulatory (allosteric) enzyme that disobeys Michaelis–Menten",
