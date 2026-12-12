@@ -279,15 +279,18 @@ def energy_diagram(profiles, labels, title=None, w=460, h=260):
     return "".join(p)
 
 
-def bars(rows, unit="", title=None, w=440):
-    """Horizontal bar chart as SVG: rows [(label, value, cls)] (values may be negative)."""
+def bars(rows, unit="", title=None, w=440, lw=170):
+    """Horizontal bar chart as SVG: rows [(label, value, cls)] (values may be negative).
+    lw = width of the label column. When values are negative, room is kept left of
+    the longest bar for its value label so it never runs into the row label."""
     rowh = 24
     h = len(rows) * rowh + (40 if title else 20)
     top = 28 if title else 8
     vals = [v for _, v, _ in rows]
     lo, hi = min(0, min(vals)), max(0, max(vals))
-    L = 170
-    pw = w - L - 60
+    pad = 46 if lo < 0 else 0
+    L = lw + pad
+    pw = w - L - (60 if hi > 0 else 14)
     X = lambda v: L + (v - lo) / (hi - lo) * pw
     p = [f"<svg class='fig plot' viewBox='0 0 {w} {h}' role='img' aria-label='{escape(title or 'bar chart')}'>"]
     if title:
@@ -296,7 +299,7 @@ def bars(rows, unit="", title=None, w=440):
         y = top + i * rowh
         a, b = sorted((X(0), X(v)))
         p.append(f"<rect x='{a:.1f}' y='{y + 4}' width='{max(1, b - a):.1f}' height='{rowh - 9}' class='bar {cls}'/>")
-        p.append(_t(L - 8, y + 16, escape(lab), anchor="end", size=11.5))
+        p.append(_t(lw - 8, y + 16, escape(lab), anchor="end", size=11.5))
         p.append(_t((b + 4) if v >= 0 else (a - 4), y + 16, f"{v:g}{unit}", anchor="start" if v >= 0 else "end", size=11, cls="lab m"))
     p.append(f"<line x1='{X(0):.1f}' y1='{top}' x2='{X(0):.1f}' y2='{top + len(rows) * rowh}' class='ax'/>")
     p.append("</svg>")

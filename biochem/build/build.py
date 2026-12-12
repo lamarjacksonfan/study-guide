@@ -119,6 +119,10 @@ def md(text, where="", inline=False):
     # Python-Markdown only starts a table after a blank line: insert one where a table
     # directly follows a paragraph or list line.
     t = re.sub(r"(?m)^((?!\|)[^\n]*\S[^\n]*)\n(\|[^\n]*\|\s*\n\|[ :\-|]+\|)", r"\1\n\n\2", t)
+    # Likewise a list only starts after a blank line. Where a list item directly follows an
+    # unindented, non-list line (a paragraph, a reaction, "Two kinds:"), insert the blank line
+    # so the items render as a list instead of running into the paragraph.
+    t = re.sub(r"(?m)^((?![-*+][ \t]|\d+\.[ \t])\S[^\n]*)\n(?=(?:[-*+]|\d+\.)[ \t])", r"\1\n\n", t)
     if "{" in re.sub(r"\{\{c::.*?\}\}", "", t) and re.search(r"\{[a-zA-Z]+:", t):
         warnings.append(f"{where}: unprocessed token in {t[:60]!r}")
     MD.reset()

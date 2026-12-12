@@ -98,6 +98,16 @@ test("no unrendered authoring tokens leak into the app", () => {
   fail(bad, "fields with raw tokens");
 });
 
+test("markdown lists render as lists, not as dashes inside a paragraph", () => {
+  // Python-Markdown needs a blank line before a list; build.py inserts it. A "- item"
+  // line left inside a <p> means a list ran into the preceding paragraph.
+  const bad = [];
+  const scan = (h, where) => { for (const p of (typeof h === "string" && h.match(/<p>[^]*?<\/p>/g)) || []) if (/\n(- |\d+\. )/.test(p)) bad.push(where); };
+  for (const l of D.lessons) for (const k of ["big", "found", "detail", "why", "visual", "clinical"]) scan(l[k], `${l.id}.${k}`);
+  for (const q of D.questions) scan(q.why, `${q.id}.why`);
+  fail(bad, "collapsed lists");
+});
+
 test("lesson cross-references resolve (prerequisites, related, concept map, pathways)", () => {
   const bad = [];
   const pending = id => { const m = /^c(\d+)-/.exec(id); return m && !chaptersWithLessons.has(+m[1]); };
