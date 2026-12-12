@@ -8,7 +8,7 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 2 | Water: The Medium of Life | 3 | 2,955 | 31 | 14 | 6/16/14/9 | 31 | built |
 | 4 | Amino Acids and the Peptide Bond | 4 | 3,224 | 36 | 15 | 12/18/12/9 | 34 | built |
 | 5 | Proteins: Primary Structure and Biological Functions | 4 | 3,512 | 33 | 16 | 8/19/13/9 | 32 | built |
-| 6 | Proteins: Secondary, Tertiary, and Quaternary Structure | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 6 | Proteins: Secondary, Tertiary, and Quaternary Structure | 4 | 2,963 | 53 | 15 | 8/39/16/5 | 41 | built |
 | 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 10 | Nucleotides and Nucleic Acids | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 11 | Structure of Nucleic Acids | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 13 lessons · 166 questions (51 held out for chapter assessments) · 111 flashcards · 20 amino acids · 5 pathways · 16 formulas with 17 problem generators · 68 rendered structures · 10 figures.
+**Totals:** 17 lessons · 234 questions (66 held out for chapter assessments) · 152 flashcards · 20 amino acids · 5 pathways · 16 formulas with 17 problem generators · 68 rendered structures · 13 figures.

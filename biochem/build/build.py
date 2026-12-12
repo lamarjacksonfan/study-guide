@@ -116,6 +116,9 @@ def md(text, where="", inline=False):
         return hold(f"<span class='fg' data-f='{k}'></span>")
 
     t = re.sub(r"\{fig:([^}]*)\}", figtok, t)
+    # Python-Markdown only starts a table after a blank line: insert one where a table
+    # directly follows a paragraph or list line.
+    t = re.sub(r"(?m)^((?!\|)[^\n]*\S[^\n]*)\n(\|[^\n]*\|\s*\n\|[ :\-|]+\|)", r"\1\n\n\2", t)
     if "{" in re.sub(r"\{\{c::.*?\}\}", "", t) and re.search(r"\{[a-zA-Z]+:", t):
         warnings.append(f"{where}: unprocessed token in {t[:60]!r}")
     MD.reset()
