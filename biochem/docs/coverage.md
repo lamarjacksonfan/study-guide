@@ -15,7 +15,7 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 4 | 3,824 | 34 | 25 | 12/35/11/1 | 43 | built |
 | 13 | Enzymes: Kinetics and Specificity | 5 | 4,465 | 50 | 22 | 14/37/16/5 | 69 | built |
 | 14 | Mechanisms of Enzyme Action | 4 | 3,563 | 34 | 13 | 11/23/11/2 | 45 | built |
-| 15 | Enzyme Regulation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 15 | Enzyme Regulation | 4 | 3,899 | 30 | 15 | 12/19/11/3 | 53 | built |
 | 3 | Thermodynamics of Biological Systems | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 17 | Metabolism: An Overview | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 18 | Glycolysis | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 41 lessons · 594 questions (175 held out for chapter assessments) · 428 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 97 rendered structures · 37 figures.
+**Totals:** 45 lessons · 639 questions (190 held out for chapter assessments) · 481 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 98 rendered structures · 44 figures.
