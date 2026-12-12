@@ -18,9 +18,9 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 15 | Enzyme Regulation | 4 | 3,899 | 30 | 15 | 12/19/11/3 | 53 | built |
 | 3 | Thermodynamics of Biological Systems | 3 | 3,946 | 45 | 16 | 10/25/16/10 | 54 | built |
 | 17 | Metabolism: An Overview | 2 | 2,590 | 29 | 8 | 6/18/10/3 | 39 | built |
-| 18 | Glycolysis | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 18 | Glycolysis | 3 | 3,491 | 39 | 13 | 7/23/17/5 | 56 | built |
 | 19 | The Tricarboxylic Acid Cycle | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 50 lessons · 753 questions (214 held out for chapter assessments) · 574 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 101 rendered structures · 51 figures.
+**Totals:** 53 lessons · 805 questions (227 held out for chapter assessments) · 630 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 105 rendered structures · 54 figures.
