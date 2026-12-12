@@ -12,7 +12,7 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 7 | Carbohydrates and the Glycoconjugates of Cell Surfaces | 4 | 3,402 | 45 | 13 | 8/37/9/4 | 38 | built |
 | 10 | Nucleotides and Nucleic Acids | 3 | 2,509 | 32 | 9 | 6/26/5/4 | 25 | built |
 | 11 | Structure of Nucleic Acids | 4 | 4,753 | 56 | 27 | 13/51/15/4 | 56 | built |
-| 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
+| 12 | Recombinant DNA, Cloning, Gene Editing, and Synthetic Biology | 4 | 3,824 | 34 | 25 | 12/35/11/1 | 43 | built |
 | 13 | Enzymes: Kinetics and Specificity | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 14 | Mechanisms of Enzyme Action | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 15 | Enzyme Regulation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
@@ -23,4 +23,4 @@ Built 2026-12-12. Every number below is counted from the content files, not esti
 | 20 | Electron Transport and Oxidative Phosphorylation | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 | 22 | Pentose Phosphate Pathway (§22.6 only) | 0 | 0 | 0 | 0 | 0/0/0/0 | 0 | **not yet built** |
 
-**Totals:** 28 lessons · 416 questions (115 held out for chapter assessments) · 271 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 94 rendered structures · 23 figures.
+**Totals:** 32 lessons · 475 questions (140 held out for chapter assessments) · 314 flashcards · 20 amino acids · 5 pathways · 19 formulas with 20 problem generators · 95 rendered structures · 26 figures.
