@@ -44,6 +44,14 @@ function viewChapter(ch) {
   }).join("")}</tbody></table></div></section>
   <p class="muted small">${qs.filter(q => q.pool === "p").length} practice questions and ${qs.filter(q => q.pool === "a").length} held-out assessment questions for this chapter.</p>`;
 }
+// Edge label kept inside the map: anchored at its end near the right edge, at its start near the left.
+const elabText = (t, x, y, W) => {
+  const anchor = x > W * 0.7 ? "end" : x < W * 0.3 ? "start" : "middle";
+  const xx = anchor === "end" ? Math.min(x + 60, W - 6) : anchor === "start" ? Math.max(x - 60, 6) : x;
+  return `<text x="${xx}" y="${y}" class="elab" style="text-anchor:${anchor}">${esc(t)}</text>`;
+};
+// Short column headings for the concept map (full module names overlap at this width).
+const MAP_HEADS = {A: "Foundations", B: "Proteins", C: "Carbohydrates", D: "Nucleic acids & DNA", E: "Enzymes", F: "Metabolism"};
 const prioTag = p => tag({high: "Prof: emphasized", low: "Prof: light", skip: "Prof: not covered", new: "Prof: new material"}[p] || p, "prio-" + p);
 
 function viewLesson(l) {
@@ -120,9 +128,9 @@ function drawMap() {
     const on = sel ? (e.a === sel || e.b === sel) : spine ? (spine.has(e.a) && spine.has(e.b)) : false;
     const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - (a.x === b.x ? 0 : 20);
     const d = a.x === b.x ? `M${a.x + 70},${a.y} C${a.x + 110},${a.y} ${b.x + 110},${b.y} ${b.x + 70},${b.y}` : `M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
-    return `<path d="${d}" class="edge ${e.pre ? "pre" : "rel"} ${on ? "on" : sel || spine ? "dim" : ""}"/>` + (on && !e.pre ? `<text x="${mx}" y="${my - 4}" class="elab">${esc(e.lab)}</text>` : "");
+    return `<path d="${d}" class="edge ${e.pre ? "pre" : "rel"} ${on ? "on" : sel || spine ? "dim" : ""}"/>` + (on && !e.pre ? elabText(e.lab, mx, my - 4, W) : "");
   }).join("");
-  const heads = mods.map((m, i) => `<text x="${95 + i * ((W - 190) / (mods.length - 1))}" y="28" class="mhead">${esc(D.modules[m].split(":")[0])}</text>`).join("");
+  const heads = mods.map((m, i) => `<text x="${95 + i * ((W - 190) / (mods.length - 1))}" y="28" class="mhead">${esc(MAP_HEADS[m] || D.modules[m].split(":")[0])}</text>`).join("");
   const nodes = D.lessons.map(l => {
     const p = pos[l.id], lab = lessonLabel(l.id).replace(" ", "-");
     const dim = (sel && !near.has(l.id)) || (spine && !spine.has(l.id));

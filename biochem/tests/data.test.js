@@ -165,3 +165,16 @@ test("syllabus coverage: every assigned chapter has lessons", t => {
   if (missing.length) t.todo(`not yet written: ${missing.join(", ")}`);
   else assert.ok(true);
 });
+
+test("the concept map links every lesson to another chapter, with a label", () => {
+  const D = loadD();
+  const cross = D.links.filter(k => !k.pre);
+  const ids = new Set(D.lessons.map(l => l.id));
+  for (const k of cross) {
+    assert.ok(ids.has(k.a) && ids.has(k.b), `${k.a} -> ${k.b}: unknown lesson`);
+    assert.ok(k.lab && k.lab.length > 10, `${k.a} -> ${k.b}: missing label`);
+  }
+  const linked = new Set(cross.flatMap(k => [k.a, k.b]));
+  const missing = D.lessons.filter(l => !linked.has(l.id)).map(l => l.id);
+  assert.deepEqual(missing, [], "lessons with no cross-chapter link");
+});
