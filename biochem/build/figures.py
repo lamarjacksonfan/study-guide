@@ -77,14 +77,21 @@ def haworth(ring, subs, title=None, ring_o_label="O"):
     parts.append(f"<rect x='{ox - 8}' y='{oy + dy - 9}' width='16' height='17' class='knock'/>")
     parts.append(_t(ox, oy + dy + 5, ring_o_label, size=14, cls="lab o"))
     for pos, (up, down) in subs.items():
-        x, y = P[pos]
-        y += dy
+        x, y0 = P[pos]
+        y = y0 + dy
+        # Substituents that point into the ring (down from the back edge, up from the
+        # front edge) get short stems so labels from opposite edges don't collide.
+        up_in, down_in = y0 > 100, y0 < 60
+        # side vertices: anchor labels outward, away from the ring
+        anc, dxl = ("start", -5) if pos == 1 else (("end", 5) if pos == min((k for k in P if k != "O"), key=lambda k: P[k][0]) else ("middle", 0))
         if up:
-            parts.append(f"<line x1='{x}' y1='{y}' x2='{x}' y2='{y - 26}' class='ax'/>")
-            parts.append(_t(x, y - 30, chem_label(up), size=13))
+            L = 12 if up_in else 26
+            parts.append(f"<line x1='{x}' y1='{y}' x2='{x}' y2='{y - L}' class='ax'/>")
+            parts.append(_t(x + dxl, y - L - 4, chem_label(up), anchor=anc, size=12 if up_in else 13))
         if down:
-            parts.append(f"<line x1='{x}' y1='{y}' x2='{x}' y2='{y + 26}' class='ax'/>")
-            parts.append(_t(x, y + 40, chem_label(down), size=13))
+            L = 12 if down_in else 26
+            parts.append(f"<line x1='{x}' y1='{y}' x2='{x}' y2='{y + L}' class='ax'/>")
+            parts.append(_t(x + dxl, y + L + (11 if down_in else 14), chem_label(down), anchor=anc, size=12 if down_in else 13))
     parts.append("</svg>")
     return "".join(parts)
 
