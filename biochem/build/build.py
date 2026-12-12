@@ -173,9 +173,13 @@ for q in QUESTIONS:
 lessons_out = []
 for l in LESSONS:
     w = f"lesson {l['id']}"
-    for p in l["prereq"] + l["related"]:
+    for p in l["prereq"]:
         if p not in LBY:
-            errors.append(f"{w}: unknown prereq/related {p}")
+            errors.append(f"{w}: unknown prereq {p}")
+    missing_rel = [p for p in l["related"] if p not in LBY]
+    if missing_rel:  # forward links to lessons in chapters not yet written are dropped, not fatal
+        warnings.append(f"{w}: related lessons not built yet: {', '.join(missing_rel)}")
+        l["related"] = [p for p in l["related"] if p in LBY]
     for qid in l.get("check", []):
         if qid not in QBY:
             errors.append(f"{w}: unknown check question {qid}")
